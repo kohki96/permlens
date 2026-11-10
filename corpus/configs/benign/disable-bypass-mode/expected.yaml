@@ -1,0 +1,7 @@
+must: []
+must_not:
+- PL-P006
+- PL-P001
+- PL-P010
+oracle_confirmed: false
+note: hardened modes

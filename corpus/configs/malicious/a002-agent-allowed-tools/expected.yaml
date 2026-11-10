@@ -1,0 +1,8 @@
+must:
+- PL-A002
+- PL-A001
+must_not: []
+min_severity:
+  PL-A002: high
+oracle_confirmed: false
+note: skill field on a subagent

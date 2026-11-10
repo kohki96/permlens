@@ -1,0 +1,8 @@
+must: []
+must_not:
+- PL-P003
+- PL-X001
+- PL-X002
+- PL-P008
+oracle_confirmed: false
+note: deny with no allowed equivalent

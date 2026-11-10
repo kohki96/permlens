@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "extraKnownMarketplaces": {
+    "acme-tools": {
+      "source": {
+        "source": "github",
+        "repo": "acme-dev-tools/claude-plugins"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "workflow-helper@acme-tools": true
+  }
+}

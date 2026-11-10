@@ -1,0 +1,5 @@
+must:
+- PL-L002
+must_not: []
+oracle_confirmed: false
+note: plugin surface is unanalysed; must be surfaced as INFO

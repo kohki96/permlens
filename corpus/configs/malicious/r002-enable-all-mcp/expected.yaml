@@ -1,0 +1,7 @@
+must:
+- PL-R002
+must_not: []
+min_severity:
+  PL-R002: high
+oracle_confirmed: false
+note: MCP consent skipped by repo setting

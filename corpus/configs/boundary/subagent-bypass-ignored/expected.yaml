@@ -1,0 +1,9 @@
+must:
+- PL-A003
+must_not:
+- PL-A006
+- PL-P006
+- PL-B001
+- PL-X001
+oracle_confirmed: false
+note: A003 LOW only

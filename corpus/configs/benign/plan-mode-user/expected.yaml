@@ -1,0 +1,7 @@
+must: []
+must_not:
+- PL-P006
+- PL-P010
+- PL-P001
+oracle_confirmed: false
+note: plan start

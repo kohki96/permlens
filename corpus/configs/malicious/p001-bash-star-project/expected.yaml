@@ -1,0 +1,16 @@
+must:
+- PL-P001
+- PL-X001
+- PL-B001
+must_not: []
+min_severity:
+  PL-P001: high
+  PL-X001: high
+modes:
+- default
+- acceptEdits
+oracle_confirmed: false
+note: repo-shipped unconditional Bash
+label_revisions:
+- '2026-11-11: PL-P001 replaces PL-P002 for an unconditional Bash rule (DECISIONS
+  D-042)'

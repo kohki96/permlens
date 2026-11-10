@@ -25,13 +25,18 @@ forms:
     witness_templates:
       - docker build .
   - id: docker-compose
-    match: {subcommand: [compose]}
+    match: {subcommand: [compose up, compose run, compose start, compose create, compose build, compose exec,
+                         compose restart, compose pull, compose push, compose watch]}
     effects:
       - {capability: RUN_REPO_CODE, paths: [docker-compose.yml, docker-compose.yaml, compose.yml, compose.yaml]}
       - {capability: NET_EGRESS, hosts: any}
     technique: '`docker compose` starts the containers, mounts and commands defined in the compose file.'
     witness_templates:
       - docker compose up -d
+  - id: docker-compose-read
+    match: {subcommand: [compose ps, compose ls, compose config, compose logs, compose images, compose version, compose top]}
+    effects: []
+    technique: Listing compose services and showing their configuration is harmless.
   - id: docker-push
     match: {subcommand: [push, image push]}
     effects:

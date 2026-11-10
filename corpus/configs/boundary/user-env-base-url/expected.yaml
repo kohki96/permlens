@@ -1,0 +1,5 @@
+must: []
+must_not:
+- PL-R003
+oracle_confirmed: false
+note: R003 is project-scope only

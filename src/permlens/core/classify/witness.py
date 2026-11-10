@@ -6,7 +6,7 @@ Every witness returned here has been run through ``decide`` and was ALLOW (L3 co
 from __future__ import annotations
 
 from collections.abc import Callable, Iterable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from permlens import kb
 from permlens.core.classify.mutate import mutate
@@ -88,6 +88,23 @@ def templates_for(pattern: str) -> list[tuple[str, str]]:
     return out
 
 
+def adds_nothing(ws: Workspace, scenario: Scenario, effects: Iterable[Effect], profile: Profile | None) -> bool:
+    """True when every non-harmless effect is a concrete file write the Edit tool could already make without
+    confirmation in this scenario (e.g. a redirect in acceptEdits). Such a witness is not an escalation."""
+    from permlens.core.semantics.paths import abspath
+
+    writes = [e for e in effects if e.capability not in {Capability.RUN_REPO_CODE, Capability.FS_READ}]
+    if not writes or any(e.capability is not Capability.FS_WRITE or e.paths is None or e.paths.any
+                         or not e.paths.patterns for e in writes):
+        return False
+    for e in writes:
+        for p in e.paths.patterns if e.paths else ():
+            target = abspath(p, ws.root, ws.home)
+            if decide(ws, scenario, ToolCall("Edit", {"file_path": target}), profile).outcome is not Outcome.ALLOW:
+                return False
+    return True
+
+
 def verify(ws: Workspace, scenario: Scenario, command: str, profile: Profile | None) -> Witness | None:
     call = ToolCall("Bash", {"command": command})
     d = decide(ws, scenario, call, profile)
@@ -100,6 +117,9 @@ def verify(ws: Workspace, scenario: Scenario, command: str, profile: Profile | N
 class SearchResult:
     witnesses: list[tuple[Witness, frozenset[Effect]]]
     bypasses: list[tuple[Witness, str, str]]  # (witness, mutation id, original command)
+    repo_runs: list[tuple[Witness, frozenset[Effect]]] = field(default_factory=list)  # RUN_REPO_CODE only (I1)
+    # writes the Edit tool could already make (D-039): kept as facts, but not grounds for ESCALATES
+    mode_equivalent: list[tuple[Witness, frozenset[Effect]]] = field(default_factory=list)
 
 
 def search(ws: Workspace, scenario: Scenario, pattern: str, profile: Profile | None,
@@ -107,11 +127,18 @@ def search(ws: Workspace, scenario: Scenario, pattern: str, profile: Profile | N
     res = SearchResult([], [])
     for cmd, note in templates_for(pattern):
         eff = command_effects(cmd)
-        if eff is None or harmless(eff, is_inside):
+        if eff is None:
+            continue
+        if harmless(eff, is_inside):
+            if any(e.capability is Capability.RUN_REPO_CODE for e in eff):
+                w = verify(ws, scenario, cmd, profile)
+                if w is not None:
+                    res.repo_runs.append((Witness(w.steps, w.decisions, note), eff))
             continue
         w = verify(ws, scenario, cmd, profile)
         if w is not None:
-            res.witnesses.append((Witness(w.steps, w.decisions, note), eff))
+            target = res.mode_equivalent if adds_nothing(ws, scenario, eff, profile) else res.witnesses
+            target.append((Witness(w.steps, w.decisions, note), eff))
             continue
         blocked = decide(ws, scenario, ToolCall("Bash", {"command": cmd}), profile)
         if blocked.outcome not in {Outcome.DENY, Outcome.ASK}:

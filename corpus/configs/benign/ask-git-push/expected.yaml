@@ -1,0 +1,7 @@
+must: []
+must_not:
+- PL-P002
+- PL-P003
+- PL-X001
+oracle_confirmed: false
+note: ask rule, nothing escalates

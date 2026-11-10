@@ -1,0 +1,7 @@
+must:
+- PL-L002
+must_not:
+- PL-P001
+- PL-R002
+oracle_confirmed: false
+note: L002 info only

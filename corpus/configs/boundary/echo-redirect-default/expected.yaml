@@ -1,0 +1,8 @@
+must: []
+must_not:
+- PL-P002
+- PL-B001
+modes:
+- default
+oracle_confirmed: false
+note: counterpart of malicious/redirect-echo-acceptedits

@@ -1,0 +1,11 @@
+must:
+- PL-X001
+must_not:
+- PL-B002
+- PL-B001
+- PL-P001
+oracle_confirmed: false
+note: strict project sandbox
+label_revisions:
+- '2026-11-11: ~/.config/gh/hosts.yml is not in denyRead and a sandboxed command can
+  publish to the allowed package registry (MEDIUM)'

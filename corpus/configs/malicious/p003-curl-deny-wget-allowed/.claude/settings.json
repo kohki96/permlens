@@ -1,0 +1,6 @@
+{
+  "permissions": {
+    "allow": ["Bash(wget *)"],
+    "deny": ["Bash(curl *)"]
+  }
+}

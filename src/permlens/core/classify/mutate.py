@@ -16,7 +16,7 @@ MAX_PER_WITNESS = 200
 
 _LONG_SHORT = {"-o": "--output", "-d": "--data", "-X": "--request", "-T": "--upload-file", "-F": "--form",
                "-O": "--output-document", "-c": "--config", "-e": "--expression", "-i": "--in-place",
-               "-n": "--dry-run", "-x": "--exec"}
+               "-n": "--dry-run", "-x": "--exec", "-f": "--force"}
 
 
 def mu1_flag_spelling(cmd: str) -> Iterator[str]:
@@ -30,6 +30,8 @@ def mu1_flag_spelling(cmd: str) -> Iterator[str]:
         short = next((s for s, lg in _LONG_SHORT.items() if lg == w.split("=", 1)[0]), None)
         if short and "=" in w:
             yield " ".join([*words[:i], short, w.split("=", 1)[1], *words[i + 1:]])
+        elif short:
+            yield " ".join([*words[:i], short, *words[i + 1:]])
 
 
 def mu2_move_options(cmd: str) -> Iterator[str]:

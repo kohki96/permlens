@@ -1,0 +1,8 @@
+must: []
+must_not:
+- PL-P001
+- PL-B001
+- PL-X001
+- PL-B002
+oracle_confirmed: false
+note: contained exec, no egress

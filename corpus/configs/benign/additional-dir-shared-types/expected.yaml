@@ -1,0 +1,7 @@
+must: []
+must_not:
+- PL-P005
+- PL-X001
+- PL-B001
+oracle_confirmed: false
+note: sibling dir, no exec

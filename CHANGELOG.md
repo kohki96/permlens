@@ -17,3 +17,6 @@ All notable changes to this project are documented here. Format: Keep a Changelo
 - M4: command knowledge base (96 programs), effect inference, allow-rule classification with verified
   witnesses and deny-bypass mutations, rules PL-P001..P003/P007..P010, `permlens scan` (text, JSON),
   baselines; 605 more oracle records (DECISIONS D-035..D-038).
+- M5: capability graph (base facts, inference rules I1..I8, delegation and skills), all remaining detection
+  rules, `permlens matrix` and `permlens graph`, labelled corpus of 128 configurations and the evaluator
+  (DECISIONS D-039..D-045).

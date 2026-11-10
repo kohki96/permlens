@@ -237,6 +237,28 @@ def _render(ns: argparse.Namespace, rs: list[ScanResult]) -> str:
     raise UsageError(f"--format {fmt} is not available yet")
 
 
+def _analyse_all(ns: argparse.Namespace) -> list[ScanResult]:
+    from permlens.scan import analyse
+
+    profile = ns_profile(ns)
+    opts = scan_options(ns)
+    return [analyse(load_ns_workspace(ns, r), opts, profile) for r in _roots(ns)]
+
+
+def _cmd_matrix(ns: argparse.Namespace) -> int:
+    from permlens.reporters.mermaid import render_matrix
+
+    print(render_matrix(_analyse_all(ns), lang(ns)))
+    return EXIT_OK
+
+
+def _cmd_graph(ns: argparse.Namespace) -> int:
+    from permlens.reporters.mermaid import render_graph
+
+    print(render_graph(_analyse_all(ns), ns.format))
+    return EXIT_OK
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="permlens", description="Static analysis of Claude Code permissions")
     p.add_argument("--version", action="version", version=f"permlens {__version__}")
@@ -254,6 +276,16 @@ def build_parser() -> argparse.ArgumentParser:
     sc.add_argument("--write-baseline", metavar="FILE", help="write the current fingerprints to FILE")
     sc.add_argument("--output", metavar="FILE")
     sc.set_defaults(handler=_cmd_scan)
+
+    mx = sub.add_parser("matrix", help="principal x capability table")
+    mx.add_argument("path", nargs="?", default=".")
+    add_common(mx)
+    mx.set_defaults(handler=_cmd_matrix)
+    gr = sub.add_parser("graph", help="capability graph with derivations")
+    gr.add_argument("path", nargs="?", default=".")
+    gr.add_argument("--format", choices=["mermaid", "dot", "json"], default="mermaid")
+    add_common(gr)
+    gr.set_defaults(handler=_cmd_graph)
 
     ex = sub.add_parser("explain", help="explain the decision for one tool call")
     ex.add_argument("call", help='tool call, e.g. "Bash(git push origin main)"')

@@ -1,0 +1,9 @@
+must: []
+must_not:
+- PL-P005
+- PL-P001
+- PL-X001
+modes:
+- default
+oracle_confirmed: false
+note: runner without unprompted writes

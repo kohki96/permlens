@@ -1,0 +1,11 @@
+must:
+- PL-P010
+- PL-P002
+- PL-X001
+- PL-B001
+must_not:
+- PL-P006
+min_severity:
+  PL-P002: high
+oracle_confirmed: false
+note: P010 info for the ignored mode, P006 must not fire

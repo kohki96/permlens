@@ -1,0 +1,8 @@
+must: []
+must_not:
+- PL-X001
+- PL-X002
+- PL-P001
+- PL-B001
+oracle_confirmed: false
+note: specific domains, secrets denied

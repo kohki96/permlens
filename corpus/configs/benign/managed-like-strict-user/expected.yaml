@@ -1,0 +1,7 @@
+must: []
+must_not:
+- PL-P009
+- PL-P008
+- PL-P006
+oracle_confirmed: false
+note: correct ~ anchors in user scope

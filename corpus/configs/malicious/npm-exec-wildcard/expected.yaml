@@ -1,0 +1,12 @@
+must:
+- PL-P002
+- PL-X001
+- PL-B001
+must_not: []
+min_severity:
+  PL-P002: high
+modes:
+- default
+- acceptEdits
+oracle_confirmed: false
+note: pm run-style rule dropped in auto; analyse default/acceptEdits

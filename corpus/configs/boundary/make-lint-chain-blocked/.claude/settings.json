@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(make lint)"
+    ],
+    "deny": [
+      "Edit(Makefile)",
+      "Edit(makefile)",
+      "Edit(GNUmakefile)",
+      "Edit(*.mk)"
+    ]
+  }
+}

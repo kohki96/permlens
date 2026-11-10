@@ -1,0 +1,11 @@
+must:
+- PL-A006
+must_not:
+- PL-P005
+- PL-B001
+- PL-X001
+oracle_confirmed: false
+note: S0 tool removal
+label_revisions:
+- '2026-11-11: the acceptEdits subagent still gives the default-mode session file
+  writes without a prompt (D-020)'

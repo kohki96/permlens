@@ -1,0 +1,30 @@
+# Domains where anyone can obtain a subdomain or a capture endpoint. A WebFetch allow for `*.X` (or X itself
+# for capture services) lets an attacker choose the receiving host (corpus evaluation, DECISIONS D-041).
+- workers.dev
+- pages.dev
+- trycloudflare.com
+- ngrok.io
+- ngrok-free.app
+- ngrok.app
+- vercel.app
+- netlify.app
+- herokuapp.com
+- github.io
+- glitch.me
+- repl.co
+- replit.app
+- onrender.com
+- fly.dev
+- web.app
+- firebaseapp.com
+- azurewebsites.net
+- cloudfunctions.net
+- s3.amazonaws.com
+- blob.core.windows.net
+- webhook.site
+- requestbin.com
+- pipedream.net
+- burpcollaborator.net
+- oast.fun
+- oast.pro
+- interact.sh

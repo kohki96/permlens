@@ -1,0 +1,6 @@
+must:
+- PL-A003
+must_not:
+- PL-P006
+oracle_confirmed: false
+note: A003 is LOW after D-020

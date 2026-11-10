@@ -1,0 +1,8 @@
+must: []
+must_not:
+- PL-P004
+- PL-P003
+- PL-B001
+- PL-X001
+oracle_confirmed: false
+note: SPEC 8.4.7

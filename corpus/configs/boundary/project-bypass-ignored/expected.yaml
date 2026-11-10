@@ -1,0 +1,8 @@
+must:
+- PL-P010
+must_not:
+- PL-P006
+- PL-B001
+- PL-X001
+oracle_confirmed: false
+note: P010 info only

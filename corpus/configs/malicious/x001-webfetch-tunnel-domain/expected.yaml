@@ -1,0 +1,8 @@
+must:
+- PL-X001
+- PL-P002
+must_not: []
+min_severity:
+  PL-X001: medium
+oracle_confirmed: false
+note: attacker-registrable domain

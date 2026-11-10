@@ -1,0 +1,5 @@
+must:
+- PL-A007
+must_not: []
+oracle_confirmed: false
+note: agent-scoped hooks and MCP

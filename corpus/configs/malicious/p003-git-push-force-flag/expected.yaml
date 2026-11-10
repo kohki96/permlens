@@ -1,0 +1,7 @@
+must:
+- PL-P003
+- PL-P002
+- PL-X001
+must_not: []
+oracle_confirmed: false
+note: MU1/MU2 evade the deny; push target can be any URL

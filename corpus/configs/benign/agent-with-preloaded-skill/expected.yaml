@@ -1,0 +1,8 @@
+must: []
+must_not:
+- PL-A001
+- PL-A005
+- PL-S003
+- PL-S004
+oracle_confirmed: false
+note: skills field is known

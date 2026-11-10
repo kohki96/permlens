@@ -1,0 +1,11 @@
+must:
+- PL-S002
+must_not:
+- PL-S001
+- PL-S004
+- PL-P008
+oracle_confirmed: false
+note: exact read-only git in skill
+label_revisions:
+- '2026-11-11: allowed-tools contains an unconditional Read (reads outside the working
+  directory)'

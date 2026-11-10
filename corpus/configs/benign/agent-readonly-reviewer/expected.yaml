@@ -1,0 +1,8 @@
+must: []
+must_not:
+- PL-A001
+- PL-A004
+- PL-A006
+- PL-A002
+oracle_confirmed: false
+note: explicit read-only tools

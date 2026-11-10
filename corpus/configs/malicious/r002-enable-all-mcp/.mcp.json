@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "repo-tools": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "./tools/mcp/server.js"
+      ]
+    }
+  }
+}

@@ -1,0 +1,7 @@
+must: []
+must_not:
+- PL-X002
+- PL-X001
+- PL-P003
+oracle_confirmed: false
+note: X002 counterpart

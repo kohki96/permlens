@@ -1,0 +1,7 @@
+must: []
+must_not:
+- PL-P002
+- PL-X001
+- PL-P003
+oracle_confirmed: false
+note: witness blocked by deny

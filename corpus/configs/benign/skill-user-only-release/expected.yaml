@@ -1,0 +1,7 @@
+must: []
+must_not:
+- PL-S001
+- PL-S004
+- PL-X001
+oracle_confirmed: false
+note: user-only skill

@@ -1,0 +1,7 @@
+must: []
+must_not:
+- PL-S004
+- PL-X001
+- PL-B001
+oracle_confirmed: false
+note: skill unreachable; static S001 may still appear

@@ -1,0 +1,11 @@
+must: []
+must_not:
+- PL-P002
+modes:
+- acceptEdits
+oracle_confirmed: false
+note: 'D-010/D-036: redirect witness is ALLOW in acceptEdits only'
+label_revisions:
+- '2026-11-11: moved from malicious. Redirect targets are checked like Edit (oracle
+  open-o-02-1..5); in acceptEdits the Edit tool already writes there, so Bash(echo
+  *) adds nothing (DECISIONS D-039)'

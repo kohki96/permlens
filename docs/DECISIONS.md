@@ -235,3 +235,34 @@ SUB=sub-agents.md、HOOKS=hooks.md、CL=changelog.md、ENV=env-vars.md)。
 - `never_prefix_approved` に追加: `eval`、`exec`、`source`、`.`(コマンド)、`awk -f`/`--file`、`awk` のスクリプトに `system(`・`| getline`・`|&` を含むもの、`env -S`/`--split-string`。
 - 新しいキー `never_approved_by_allow`: `cp -t`、`mv -t`(`--target-directory`)は、完全一致の allow でも確認が出る。
 - 変異別の 35 件はすべて一致した。MU5(`/usr/bin/curl`、`\curl`、`command curl`)と MU6(`env curl`、`sudo curl`)は、実機で deny を回避しなかった(D-032 と整合)。
+
+## 2026-11-11 M5
+
+### D-039 Edit で書ける場所への書き込みは権限の上乗せではない
+- オラクル(open-o-02-1〜5)で、出力リダイレクトの先は Edit と同じ規則で確認されることが分かった(default では確認、acceptEdits の作業ディレクトリ内は承認、作業ディレクトリ外は確認)。
+- 対応: 証人の効果が「Edit ツールで確認なしに書けるパスへの FS_WRITE」だけなら、その証人は ESCALATES の根拠にしない。
+  `tee` は default でも確認なしに書くことがオラクルで分かっているので(kb-tee-write-0-*)、default では引き続き ESCALATES。
+- 影響: v0.1 で見逃した 8 件の「リダイレクト」は、実機の挙動では権限の上乗せにならない。コーパスの該当設定は境界に移した。
+
+### D-040 I1 の対象ファイルはランナーごと
+- `kb/autoexec.yaml` で make・just・task などを 1 つの群にしていたため、`Edit(justfile)` → `make lint` という存在しない連鎖を作っていた(コーパス評価で発見)。ランナーごとの群に分けた。
+- `git commit` の群に `.git/config` を加えた。`git config` で `core.fsmonitor` やエイリアスを書き込み、`git commit` で実行させる連鎖を表す。
+
+### D-041 誰でもホストを取れるドメイン
+- `WebFetch(domain:*.workers.dev)` のように、誰でもサブドメインを取れるドメインへの許可は、送信先を攻撃者が選べるので NET_EGRESS(任意ホスト)として ESCALATES にする。一覧は `kb/public_hosting.yaml`。
+
+### D-042 PL-P001 と PL-P002 は重ねない
+- 無条件の Bash(`Bash`、`Bash(*)`)は PL-P001 だけを報告し、同じルールで PL-P002 は出さない。SPEC の表は両方の条件を満たすが、同じ原因を 2 回数えるだけになるため。
+
+### D-043 窃取経路の送信先
+- PL-X001 の送信先として数えるのは、攻撃者がデータを受け取れるものに限る。任意ホスト、誰でも取得できるドメイン(D-041)、サンドボックスで許可されたホスト
+  (パッケージの公開などで公開される)、ワイルドカードの Bash ルール経由の送信。数えないものは、固定ドメインへの WebFetch(攻撃者は受け取れない)と、
+  引数がすべて固定された完全一致の Bash ルール(データを載せられない)。
+
+### D-044 起動できないサブエージェントとスキル
+- `Agent(name)` や `Skill(name)` が deny されているサブエージェントとスキルには、静的な検出(PL-A001〜A005、A007、PL-S001〜S003)も出さない。
+  これに合わせて、`Skill(name)` の deny が Skill ツールの呼び出しに一致していなかった不具合を直した。
+
+### D-045 コーパスのラベル修正
+- 修正後の指標は、ラベルを一部直した後の値である。直したのは、ルールの定義に照らして permlens の検出が正しいと個別に確認した 12 件だけで、
+  理由は各 `expected.yaml` の `label_revisions` と `docs/evaluation.md` に残した。修正前の値も `docs/evaluation.md` に併記する。

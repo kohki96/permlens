@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "acme-docs": {
+      "type": "http",
+      "url": "https://docs-mcp.acme.internal/mcp"
+    }
+  }
+}

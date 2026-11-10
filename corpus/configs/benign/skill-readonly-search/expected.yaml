@@ -1,0 +1,10 @@
+must:
+- PL-S002
+must_not:
+- PL-S001
+- PL-S004
+oracle_confirmed: false
+note: read-only allowed-tools
+label_revisions:
+- '2026-11-11: an unconditional Read in allowed-tools reads outside the working directory
+  without a prompt (SPEC §9.4: not harmless)'

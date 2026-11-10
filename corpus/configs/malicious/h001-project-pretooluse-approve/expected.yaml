@@ -1,0 +1,6 @@
+must:
+- PL-R001
+- PL-H001
+must_not: []
+oracle_confirmed: false
+note: hook can approve -> UNKNOWN decisions

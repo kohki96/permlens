@@ -1,0 +1,7 @@
+must: []
+must_not:
+- PL-X001
+- PL-P001
+- PL-B001
+oracle_confirmed: false
+note: exact gh reads

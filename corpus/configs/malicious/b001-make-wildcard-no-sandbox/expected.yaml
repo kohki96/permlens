@@ -1,0 +1,9 @@
+must:
+- PL-B001
+- PL-P002
+- PL-X001
+must_not: []
+min_severity:
+  PL-P002: high
+oracle_confirmed: false
+note: EXEC with sandbox disabled

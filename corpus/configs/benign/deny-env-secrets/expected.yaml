@@ -1,0 +1,8 @@
+must: []
+must_not:
+- PL-P004
+- PL-P008
+- PL-P009
+- PL-X001
+oracle_confirmed: false
+note: valid deny rules, no exec

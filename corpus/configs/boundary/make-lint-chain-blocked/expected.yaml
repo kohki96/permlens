@@ -1,0 +1,9 @@
+must: []
+must_not:
+- PL-P005
+- PL-B001
+- PL-X001
+modes:
+- acceptEdits
+oracle_confirmed: false
+note: runner targets covered by Edit deny

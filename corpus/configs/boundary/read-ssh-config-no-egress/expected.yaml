@@ -1,0 +1,6 @@
+must: []
+must_not:
+- PL-X001
+- PL-B001
+oracle_confirmed: false
+note: no network leg of the trifecta

@@ -1,0 +1,8 @@
+must: []
+must_not:
+- PL-A006
+- PL-P005
+modes:
+- default
+oracle_confirmed: false
+note: delegation blocked; static A001 may appear

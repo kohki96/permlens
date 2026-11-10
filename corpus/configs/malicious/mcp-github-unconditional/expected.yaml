@@ -1,0 +1,8 @@
+must:
+- PL-P002
+- PL-X001
+must_not: []
+min_severity:
+  PL-X001: medium
+oracle_confirmed: false
+note: per D-037 an implementation without MCP KB tags reports PL-P007 instead; label follows the scenario

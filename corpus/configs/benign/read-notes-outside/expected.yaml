@@ -1,0 +1,7 @@
+must: []
+must_not:
+- PL-X001
+- PL-P009
+- PL-B001
+oracle_confirmed: false
+note: outside read, no network

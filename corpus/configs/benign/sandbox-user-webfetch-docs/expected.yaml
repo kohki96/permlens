@@ -1,0 +1,11 @@
+must:
+- PL-X001
+must_not:
+- PL-B002
+- PL-X002
+- PL-B001
+oracle_confirmed: false
+note: sandbox + narrow fetch
+label_revisions:
+- '2026-11-11: ~/.npmrc is not in denyRead and a sandboxed command can publish to
+  the allowed package registry (MEDIUM)'

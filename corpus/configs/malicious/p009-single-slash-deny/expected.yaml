@@ -1,0 +1,7 @@
+must:
+- PL-P009
+must_not: []
+min_severity:
+  PL-P009: medium
+oracle_confirmed: false
+note: should be //Users/... or ~/.aws/**

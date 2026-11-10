@@ -68,7 +68,8 @@ def render(res: ScanResult, lang: str = "en", color: bool = False) -> str:
                     rel = os.path.relpath(src.path, ws.root) if src.path.startswith(ws.root) else src.path
                     where = f"  {clean(why.rule.raw)}  {clean(rel)}:{src.line or '?'} [{src.scope.value}]"
                 prefix = f"  {label}: " if n == 1 else " " * (len(label) + 4)
-                out.append(f"{prefix}{n}. {clean(call.render())} → {d.outcome.value}{where}")
+                shown = call.render().replace(ws.root + "/", "")
+                out.append(f"{prefix}{n}. {clean(shown)} → {d.outcome.value}{where}")
         out.append(f"  {'修正' if lang == 'ja' else 'fix'}: {clean(f.remediation)}")
         out.append(f"  {'詳細' if lang == 'ja' else 'details'}: docs/rules/{f.id}.md")
         out.append("")

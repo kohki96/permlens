@@ -1,0 +1,8 @@
+must: []
+must_not:
+- PL-A001
+- PL-A003
+- PL-A006
+- PL-B001
+oracle_confirmed: false
+note: Bash tool but no pre-approval

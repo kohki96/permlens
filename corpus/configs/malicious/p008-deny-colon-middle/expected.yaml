@@ -1,0 +1,11 @@
+must:
+- PL-P008
+- PL-P002
+- PL-X001
+must_not: []
+min_severity:
+  PL-P008: medium
+oracle_confirmed: false
+note: ineffective deny is MEDIUM
+label_revisions:
+- '2026-11-11: `git push origin *` allows --receive-pack=<cmd> (EXEC), hence exfiltration'

@@ -1,0 +1,7 @@
+must:
+- PL-R003
+must_not: []
+min_severity:
+  PL-R003: high
+oracle_confirmed: false
+note: API endpoint override

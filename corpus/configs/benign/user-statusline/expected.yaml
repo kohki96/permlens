@@ -1,0 +1,6 @@
+must: []
+must_not:
+- PL-R003
+- PL-R001
+oracle_confirmed: false
+note: user-scope command key

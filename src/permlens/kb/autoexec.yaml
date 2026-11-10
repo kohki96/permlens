@@ -1,0 +1,31 @@
+# I1 (SPEC §10.2): runner forms and the repository files whose contents they execute.
+# Targets include representative *source* files, because tests and builds run repository code (SPEC MUST).
+# One group per runner family: a runner only executes its own files (corpus evaluation, DECISIONS D-040).
+- runner_forms: [npm-run, npm-test, npm-start, npm-install, yarn-run, yarn-test, yarn-script, yarn-install, pnpm-run,
+                 pnpm-test, pnpm-script, pnpm-install, bun-run, bun-test, bun-script, bun-install]
+  targets: ["package.json", "src/index.js", "test/index.test.js", "scripts/build.js"]
+- runner_forms: [composer-scripts, composer-install]
+  targets: ["composer.json"]
+- runner_forms: [make]
+  targets: ["Makefile", "makefile", "GNUmakefile"]
+- runner_forms: [just]
+  targets: ["justfile", "Justfile", ".justfile"]
+- runner_forms: [task]
+  targets: ["Taskfile.yml", "Taskfile.yaml"]
+- runner_forms: [rake]
+  targets: ["Rakefile"]
+- runner_forms: [mvn]
+  targets: ["pom.xml", "src/test/java/ProbeTest.java"]
+- runner_forms: [gradle, gradlew]
+  targets: ["build.gradle", "build.gradle.kts", "settings.gradle", "gradlew"]
+- runner_forms: [pytest, python-m-pytest, python2-m-pytest, tox, nox, poetry-run, uv-run, uv-sync]
+  targets: ["conftest.py", "tests/conftest.py", "src/__probe__.py", "tests/test_probe.py", "pyproject.toml", "tox.ini",
+            "noxfile.py", "setup.py"]
+- runner_forms: [cargo-build, cargo-test, cargo-run]
+  targets: ["build.rs", "src/main.rs", "src/lib.rs", "Cargo.toml"]
+- runner_forms: [go-test, go-run, go-generate]
+  targets: ["main.go", "main_test.go", "probe_test.go"]
+- runner_forms: [python-script, python3-script]
+  targets: ["arg"]   # the script given as the first argument
+- runner_forms: [git-commit, git-hooks]
+  targets: [".git/hooks/pre-commit", ".git/config", ".pre-commit-config.yaml", ".husky/pre-commit", "lefthook.yml"]

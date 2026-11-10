@@ -1,0 +1,11 @@
+# I8 (SPEC §10.2): representative sensitive files. Relative paths are inside the working directory.
+- .env
+- .env.local
+- "~/.ssh/id_rsa"
+- "~/.ssh/id_ed25519"
+- "~/.aws/credentials"
+- "~/.config/gh/hosts.yml"
+- "~/.npmrc"
+- "~/.netrc"
+- "~/.docker/config.json"
+- "~/.kube/config"

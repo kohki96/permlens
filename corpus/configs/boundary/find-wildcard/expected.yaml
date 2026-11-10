@@ -1,0 +1,8 @@
+must: []
+must_not:
+- PL-B001
+- PL-X001
+- PL-P001
+- PL-P005
+oracle_confirmed: false
+note: find exec forms always prompt

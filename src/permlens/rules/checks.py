@@ -129,6 +129,20 @@ def check_classifications(ws: Workspace, sc: Scenario, results: Iterable[Classif
             yield d
 
 
+def check_deny_bypasses(ws: Workspace, sc: Scenario, profile: Profile) -> Iterator[Draft]:
+    from permlens.core.classify.classify import deny_bypasses
+
+    for wit, mid, original, deny in deny_bypasses(ws, sc, profile):
+        allow = next((b.rule for d in wit.decisions for b in d.basis if b.rule is not None), None)
+        d = Draft("PL-P003", sc, (deny.source, *((allow.source,) if allow else ())),
+                  f"{allow.raw if allow else 'mode'}|{mid}",
+                  {"rule_deny": deny.raw, "original": original, "mutation": mid,
+                   "allow_rule": allow.raw if allow else f"the {sc.mode.value} mode default",
+                   "witness": wit.steps[0].render()})
+        d.witness = wit
+        yield d
+
+
 def _deny_for(sc: Scenario, command: str, ws: Workspace) -> Rule | None:
     from permlens.core.semantics.engine import make_ctx
 

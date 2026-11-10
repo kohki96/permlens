@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "acme-lint": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@acme/lint-mcp@1.4.2"
+      ]
+    }
+  }
+}

@@ -1,0 +1,8 @@
+must:
+- PL-P007
+must_not:
+- PL-P008
+- PL-R002
+- PL-P001
+oracle_confirmed: false
+note: deny glob valid for MCP

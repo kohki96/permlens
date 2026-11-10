@@ -115,7 +115,15 @@ def rule_matches_call(ctx: Ctx, rule: Rule, call: ToolCall) -> bool:
         return fnmatch.fnmatchcase(tool, rule.tool) and rule.specifier is None
     if rule.tool != tool:
         return False
-    return rule.specifier is None or rule.specifier in {"*", call.args.get("pattern", "\0")}
+    if rule.specifier is None or rule.specifier.strip() == "*":
+        return True
+    if tool == "Skill":  # Skill(name), Skill(name *), Skill(skill:name)
+        from permlens.core.semantics import bash_match
+
+        name = call.args.get("skill", "")
+        spec = rule.specifier.removeprefix("skill:")
+        return bash_match.matches(spec, name) or name.split(":")[-1] == spec
+    return rule.specifier == call.args.get("pattern", "\0")
 
 
 def read_deny_key(ctx: Ctx, rule: Rule, call: ToolCall) -> str | None:

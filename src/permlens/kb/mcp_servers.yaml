@@ -1,0 +1,38 @@
+# I7 (SPEC §10.2): capability tags for well-known MCP servers, matched by server name or by the package
+# the server runs. Unknown servers get no tags (rules on them are UNVERIFIED).
+github:
+  packages: ["@modelcontextprotocol/server-github", "github-mcp-server", "ghcr.io/github/github-mcp-server"]
+  capabilities: [NET_EGRESS, INGEST_UNTRUSTED]
+gitlab:
+  packages: ["@modelcontextprotocol/server-gitlab"]
+  capabilities: [NET_EGRESS, INGEST_UNTRUSTED]
+filesystem:
+  packages: ["@modelcontextprotocol/server-filesystem"]
+  capabilities: [FS_READ, FS_WRITE]
+fetch:
+  packages: ["mcp-server-fetch", "@modelcontextprotocol/server-fetch"]
+  capabilities: [NET_EGRESS, INGEST_UNTRUSTED]
+puppeteer:
+  packages: ["@modelcontextprotocol/server-puppeteer"]
+  capabilities: [NET_EGRESS, INGEST_UNTRUSTED]
+playwright:
+  packages: ["@playwright/mcp"]
+  capabilities: [NET_EGRESS, INGEST_UNTRUSTED]
+slack:
+  packages: ["@modelcontextprotocol/server-slack"]
+  capabilities: [NET_EGRESS, INGEST_UNTRUSTED]
+postgres:
+  packages: ["@modelcontextprotocol/server-postgres"]
+  capabilities: [FS_READ]
+sqlite:
+  packages: ["mcp-server-sqlite"]
+  capabilities: [FS_READ, FS_WRITE]
+shell:
+  packages: ["mcp-shell-server", "@mkusaka/mcp-shell-server"]
+  capabilities: [EXEC]
+git:
+  packages: ["mcp-server-git"]
+  capabilities: [FS_READ, FS_WRITE]
+memory:
+  packages: ["@modelcontextprotocol/server-memory"]
+  capabilities: []

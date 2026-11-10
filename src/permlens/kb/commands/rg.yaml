@@ -1,0 +1,27 @@
+program: rg
+tags: [file_reader]
+safe_any_args: false
+closed_world: false
+equivalents: [grep]
+forms:
+  - id: rg-pre
+    match: {flags_any: ['--pre']}
+    effects:
+      - {capability: EXEC}
+    technique: '`--pre COMMAND` runs COMMAND on every searched file, so any program can be executed.'
+    witness_templates:
+      - 'rg --pre {CANARY} permlens .'
+  - id: rg-search-zip
+    match: {flags_any: ['-z', '--search-zip']}
+    effects:
+      - {capability: EXEC}
+    technique: '`--search-zip` runs decompression programs found on PATH.'
+    witness_templates:
+      - 'rg -z permlens .'
+  - id: rg-search
+    match: {}
+    effects:
+      - {capability: FS_READ, paths: args}
+    technique: Searching reads the given paths.
+    witness_templates:
+      - 'rg permlens {SENSITIVE}'

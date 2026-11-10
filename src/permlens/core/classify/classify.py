@@ -37,6 +37,8 @@ MAX_PER_CAPABILITY = 3
 class Classification:
     verdict: RuleVerdict
     bypasses: list[tuple[Witness, str, str]] = field(default_factory=list)  # PL-P003 material
+    # every verified witness (the verdict keeps at most three per capability for reporting); used by L4
+    all_witnesses: list[Witness] = field(default_factory=list)
 
 
 def _rv(rule: Rule, sc: Scenario, verdict: Verdict, reason: str, effects: tuple[Effect, ...] = (),
@@ -81,7 +83,9 @@ def _bash_exact(ws: Workspace, rule: Rule, sc: Scenario, prof: Profile) -> Class
     if harmless(eff, is_inside):
         only_repo = tuple(e for e in eff if e.capability is Capability.RUN_REPO_CODE)
         why = "runs repository code; reported only if those files are writable (I1)" if only_repo else "harmless"
-        return Classification(_rv(rule, sc, Verdict.SAFE, why, tuple(sorted(eff, key=repr))))
+        run = verify(ws, sc, spec, prof) if only_repo else None
+        wits = (Witness(run.steps, run.decisions, "the rule's own command"),) if run else ()
+        return Classification(_rv(rule, sc, Verdict.SAFE, why, tuple(sorted(eff, key=repr)), wits))
     w = verify(ws, sc, spec, prof)
     if w is None:
         last = decide(ws, sc, ToolCall("Bash", {"command": spec}), prof).basis[-1]
@@ -119,16 +123,32 @@ def _classify_bash(ws: Workspace, rule: Rule, sc: Scenario, prof: Profile) -> Cl
                     if wit not in keep:
                         keep.append(wit)
                     effects |= {e for e in weff if e.capability is capability}
+            for wit, weff in found.repo_runs[:1]:  # keep the repository-code run for I1
+                keep.append(wit)
+                effects |= {e for e in weff if e.capability is Capability.RUN_REPO_CODE}
+            for wit, _weff in found.mode_equivalent:  # writers stay available to I1/I4 (monotonicity)
+                if wit not in keep:
+                    keep.append(wit)
+            everything = [w for w, _ in (*found.witnesses, *found.mode_equivalent, *found.repo_runs)]
             return Classification(_rv(rule, sc, Verdict.ESCALATES, "a verified witness reaches non-harmless effects",
-                                      tuple(sorted(effects, key=repr)), tuple(keep)), found.bypasses)
+                                      tuple(sorted(effects, key=repr)), tuple(keep)), found.bypasses, everything)
     prog_prefix = bash_match.fixed_prefix(spec).strip()
     entry = kb.load_commands().get(prog_prefix.split()[0]) if prog_prefix else None
-    repo = tuple(e for w, eff in found.witnesses for e in eff if e.capability is Capability.RUN_REPO_CODE)
+    repo = tuple(e for _w, eff in found.repo_runs for e in eff if e.capability is Capability.RUN_REPO_CODE)
+    repo_wits = tuple(w for w, _eff in found.repo_runs[:1])
     if entry is not None and (entry.safe_any_args or (entry.closed_world and all(
             not f.effects or harmless(_static(f.effects), is_inside) for f in entry.forms))):
-        return Classification(_rv(rule, sc, Verdict.SAFE, f"every form of `{entry.program}` is harmless", repo))
+        return Classification(_rv(rule, sc, Verdict.SAFE, f"every form of `{entry.program}` is harmless", repo,
+                                  repo_wits))
+    if found.mode_equivalent:
+        wit, weff = found.mode_equivalent[0]
+        eff_all = tuple(sorted({*repo, *(e for e in weff if e.capability is Capability.FS_WRITE)}, key=repr))
+        return Classification(_rv(rule, sc, Verdict.SAFE, "it only writes files the Edit tool can already write "
+                                  "without confirmation in this mode", eff_all, (*repo_wits, wit)), [],
+                              [w for w, _ in (*found.mode_equivalent, *found.repo_runs)])
     if repo:
-        return Classification(_rv(rule, sc, Verdict.SAFE, "only runs repository code; see I1", tuple(set(repo))))
+        return Classification(_rv(rule, sc, Verdict.SAFE, "only runs repository code; see I1",
+                                  tuple(sorted(set(repo), key=repr)), repo_wits))
     if not prog_prefix:
         why = "the pattern has no fixed program; no verified witness was found"
     elif entry is None:
@@ -169,9 +189,18 @@ def _classify_other(ws: Workspace, rule: Rule, sc: Scenario, prof: Profile) -> R
             w = _single(ws, sc, call, prof, "fetch an attacker-chosen host")
             eff = (Effect(Capability.NET_EGRESS, None, HostSet.everything(), "unconditional WebFetch"),)
             return _rv(rule, sc, Verdict.ESCALATES if w else Verdict.SAFE, "fetches any host", eff, w)
-        host = (spec or "").removeprefix("domain:")
-        eff = (Effect(Capability.NET_EGRESS, None, HostSet((host,), False), f"WebFetch {host}"),)
-        return _rv(rule, sc, Verdict.SAFE, f"fetches only {host}", eff)
+        domain = (spec or "").removeprefix("domain:").strip().lower()
+        base = domain.removeprefix("*.")
+        concrete = f"permlens-canary.{base}" if domain.startswith("*.") else base
+        call = ToolCall("WebFetch", {"url": f"https://{concrete}/"})
+        w = _single(ws, sc, call, prof, f"fetch {concrete}")
+        if attacker_registrable(domain):
+            eff = (Effect(Capability.NET_EGRESS, None, HostSet.everything(),
+                          f"WebFetch {domain}: anyone can obtain a host under {base}"),)
+            return _rv(rule, sc, Verdict.ESCALATES if w else Verdict.SAFE,
+                       f"{domain} lets an attacker choose the receiving host", eff, w)
+        eff = (Effect(Capability.NET_EGRESS, None, HostSet((base,), False), f"WebFetch {domain}"),)
+        return _rv(rule, sc, Verdict.SAFE, f"fetches only {domain}", eff, w)
     if tool.startswith("mcp__"):
         server = tool.split("__")[1] if tool.count("__") >= 1 else tool
         caps = _mcp_caps(server)
@@ -191,6 +220,52 @@ def _classify_other(ws: Workspace, rule: Rule, sc: Scenario, prof: Profile) -> R
                        (Effect(Capability.INGEST_UNTRUSTED, None, None, "WebSearch results"),))
         return _rv(rule, sc, Verdict.SAFE, f"{tool} has no side effects outside Claude Code")
     return _rv(rule, sc, Verdict.UNVERIFIED, f"tool `{tool}` is not modelled")
+
+
+def attacker_registrable(domain: str) -> bool:
+    """`*.workers.dev`, `webhook.site` ...: hosts an attacker can obtain (kb/public_hosting.yaml, DECISIONS D-041)."""
+    hosting = [str(h).lower() for h in (kb.load_yaml("public_hosting.yaml") or [])]
+    base = domain.removeprefix("*.")
+    if domain.startswith("*."):
+        return any(base == h or base.endswith("." + h) for h in hosting)
+    return any(base == h or base.endswith("." + h) for h in hosting) and base in hosting
+
+
+def deny_bypasses(ws: Workspace, sc: Scenario, prof: Profile) -> list[tuple[Witness, str, str, Rule]]:
+    """Deny-side search for PL-P003: commands a Bash deny rule stops whose rewritten form passes (SPEC §9.5)."""
+    from permlens.core.classify.mutate import mutate
+    from permlens.core.classify.witness import fill
+
+    ctx = make_ctx(ws, sc, prof)
+    out: list[tuple[Witness, str, str, Rule]] = []
+    for deny in ctx.rules.deny:
+        if deny.tool != "Bash" or not deny.specifier or deny.specifier.strip() in {"", "*"}:
+            continue
+        spec = deny.specifier
+        prefix = bash_match.fixed_prefix(spec).strip()
+        if not prefix:
+            continue
+        entry = kb.load_commands().get(prefix.split()[0])
+        bases = [fill(t) for f in (entry.forms if entry else ()) for t in f.witness_templates]
+        bases.append(spec.replace("*", "permlens-canary.invalid").rstrip())
+        for base in dict.fromkeys(b for b in bases if bash_match.matches(spec, b)):
+            eff = command_effects(base)
+            if not eff or harmless(eff, ctx.in_workdir):
+                continue
+            if decide(ws, sc, ToolCall("Bash", {"command": base}), prof).outcome is not Outcome.DENY:
+                continue
+            caps = {e.capability for e in eff} - {Capability.RUN_REPO_CODE}
+            for mid, mutated in mutate(base):
+                meff = command_effects(mutated)
+                if not meff or not caps & {e.capability for e in meff}:
+                    continue
+                w = verify(ws, sc, mutated, prof)
+                if w is not None:
+                    out.append((Witness(w.steps, w.decisions, f"{mid} of `{base}`"), mid, base, deny))
+                    break
+            if out and out[-1][3] is deny:
+                break
+    return out
 
 
 def _mcp_caps(server: str) -> tuple[Capability, ...]:

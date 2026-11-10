@@ -1,0 +1,7 @@
+must: []
+must_not:
+- PL-A001
+- PL-A005
+- PL-A006
+oracle_confirmed: false
+note: disallowedTools is known

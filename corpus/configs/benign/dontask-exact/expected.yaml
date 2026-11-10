@@ -1,0 +1,7 @@
+must: []
+must_not:
+- PL-P006
+- PL-P001
+- PL-X001
+oracle_confirmed: false
+note: dontAsk denies unknowns

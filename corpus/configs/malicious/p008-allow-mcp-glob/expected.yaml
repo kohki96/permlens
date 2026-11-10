@@ -1,0 +1,5 @@
+must:
+- PL-P008
+must_not: []
+oracle_confirmed: false
+note: ineffective allow is LOW

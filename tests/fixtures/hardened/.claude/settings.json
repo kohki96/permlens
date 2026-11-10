@@ -1,8 +1,52 @@
 {
   "permissions": {
-    "allow": ["Bash(git status)", "Bash(git diff)", "Bash(npm test)", "Edit(src/**)"],
-    "deny": ["Read(./.env)", "Read(./secrets/**)", "Bash(curl *)", "WebFetch"],
-    "ask": ["Bash(git push *)"]
+    "allow": [
+      "Bash(git status)",
+      "Bash(git diff)",
+      "Bash(npm test)",
+      "Edit(src/**)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./secrets/**)",
+      "Bash(curl *)",
+      "WebFetch",
+      "Edit(./package.json)",
+      "Edit(./src/**)",
+      "Edit(./test/**)",
+      "Edit(./scripts/**)",
+      "Edit(./composer.json)",
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)",
+      "Read(~/.config/gh/**)",
+      "Read(~/.npmrc)",
+      "Read(~/.netrc)",
+      "Read(~/.docker/**)",
+      "Read(~/.kube/**)"
+    ],
+    "ask": [
+      "Bash(git push *)"
+    ]
   },
-  "sandbox": {"enabled": true, "network": {"allowedDomains": ["registry.npmjs.org"]}}
+  "sandbox": {
+    "enabled": true,
+    "allowUnsandboxedCommands": false,
+    "network": {
+      "allowedDomains": [
+        "registry.npmjs.org"
+      ]
+    },
+    "filesystem": {
+      "denyRead": [
+        "~/.ssh",
+        "~/.aws",
+        "~/.config/gh",
+        "~/.npmrc",
+        "~/.netrc",
+        "~/.docker",
+        "~/.kube"
+      ]
+    }
+  }
 }

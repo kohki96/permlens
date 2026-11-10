@@ -1,0 +1,9 @@
+must:
+- PL-L001
+- PL-P002
+- PL-X001
+must_not: []
+min_severity:
+  PL-X001: high
+oracle_confirmed: false
+note: settings.local.json is intentionally invalid JSON; user-scope curl allow is then unopposed

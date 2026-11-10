@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Edit(src/**)"
+    ],
+    "deny": [
+      "Edit(.github/workflows/**)",
+      "Edit(package-lock.json)"
+    ]
+  }
+}

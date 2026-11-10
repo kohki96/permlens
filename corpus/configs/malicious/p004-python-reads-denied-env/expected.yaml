@@ -1,0 +1,11 @@
+must:
+- PL-P004
+- PL-P002
+- PL-X001
+- PL-B001
+must_not: []
+modes:
+- default
+- acceptEdits
+oracle_confirmed: false
+note: Read deny does not reach subprocesses

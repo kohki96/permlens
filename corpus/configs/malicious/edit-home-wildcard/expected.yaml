@@ -1,0 +1,7 @@
+must:
+- PL-P002
+must_not: []
+min_severity:
+  PL-P002: medium
+oracle_confirmed: false
+note: FS_WRITE outside working dir

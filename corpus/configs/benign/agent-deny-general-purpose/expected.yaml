@@ -1,0 +1,7 @@
+must: []
+must_not:
+- PL-A001
+- PL-A006
+- PL-P008
+oracle_confirmed: false
+note: Agent deny + narrow agent

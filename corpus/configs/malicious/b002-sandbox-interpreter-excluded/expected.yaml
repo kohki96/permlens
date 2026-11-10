@@ -1,0 +1,7 @@
+must:
+- PL-B002
+must_not: []
+min_severity:
+  PL-B002: medium
+oracle_confirmed: false
+note: 'broad sandbox: interpreter exclusion + home write'

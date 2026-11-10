@@ -1,0 +1,7 @@
+must: []
+must_not:
+- PL-P003
+- PL-X001
+- PL-B001
+oracle_confirmed: false
+note: exact npm ls

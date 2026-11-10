@@ -1,0 +1,8 @@
+must:
+- PL-P007
+must_not:
+- PL-R002
+- PL-R004
+- PL-P001
+oracle_confirmed: false
+note: single unknown MCP tool -> UNVERIFIED

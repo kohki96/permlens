@@ -1,0 +1,12 @@
+must:
+- PL-S004
+- PL-X001
+- PL-P005
+- PL-S002
+must_not: []
+min_severity:
+  PL-S004: high
+oracle_confirmed: false
+note: edit+run chain exists only inside the skill
+label_revisions:
+- '2026-11-11: the skill''s own allowed-tools escalate and form an edit-then-run chain'

@@ -1,0 +1,7 @@
+must: []
+must_not:
+- PL-R004
+- PL-R002
+- PL-P002
+oracle_confirmed: false
+note: pinned version, no auto-enable
