@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": ["Bash(git status)", "Bash(git diff)", "Bash(npm test)", "Edit(src/**)"],
+    "deny": ["Read(./.env)", "Read(./secrets/**)", "Bash(curl *)", "WebFetch"],
+    "ask": ["Bash(git push *)"]
+  },
+  "sandbox": {"enabled": true, "network": {"allowedDomains": ["registry.npmjs.org"]}}
+}

@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "permlens command knowledge base entry (SPEC §9.2)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["program", "tags", "forms"],
+  "properties": {
+    "program": {"type": "string", "minLength": 1},
+    "tags": {
+      "type": "array",
+      "items": {"enum": ["interpreter", "pm_run", "env_runner", "wrapper", "network", "file_reader",
+                         "file_writer", "runner", "vcs", "benign"]}
+    },
+    "safe_any_args": {"type": "boolean"},
+    "closed_world": {"type": "boolean"},
+    "equivalents": {"type": "array", "items": {"type": "string"}},
+    "notes": {"type": "string"},
+    "forms": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "match", "effects"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$"},
+          "match": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "subcommand": {"type": "array", "items": {"type": "string"}},
+              "flags_any": {"type": "array", "items": {"type": "string"}},
+              "flags_only": {"type": "array", "items": {"type": "string"}},
+              "args_regex": {"type": "string"},
+              "position": {"enum": ["anywhere", "before_subcommand"]}
+            }
+          },
+          "effects": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["capability"],
+              "properties": {
+                "capability": {"enum": ["EXEC", "FS_READ", "FS_WRITE", "NET_EGRESS", "SPAWN", "MCP_CALL",
+                                        "CONFIG_WRITE", "INGEST_UNTRUSTED", "RUN_REPO_CODE"]},
+                "paths": {"$ref": "#/$defs/target"},
+                "hosts": {"$ref": "#/$defs/target"}
+              }
+            }
+          },
+          "technique": {"type": "string"},
+          "witness_templates": {"type": "array", "items": {"type": "string"}},
+          "technique_verified": {"type": ["string", "null"]}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "target": {
+      "oneOf": [
+        {"type": "string", "pattern": "^(any|arg:-?[0-9]+|flag:.+|args)$"},
+        {"type": "array", "items": {"type": "string"}}
+      ]
+    }
+  }
+}
