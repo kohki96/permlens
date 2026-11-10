@@ -1,0 +1,2 @@
+{"session_id":"399f6b19-3814-435e-95b6-91d1874eeb7d","transcript_path":"/tmp/tmpgdilr04h/home/.claude/projects/-tmp-tmpgdilr04h-repo/399f6b19-3814-435e-95b6-91d1874eeb7d.jsonl","cwd":"/tmp/tmpgdilr04h/repo","prompt_id":"8d92bad4-27ac-4f85-a75c-5b770b032d84","permission_mode":"acceptEdits","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"npm a.txt x --help"},"tool_use_id":"toolu_permlens"}
+

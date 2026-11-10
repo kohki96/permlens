@@ -1,0 +1,14 @@
+id: profile-tool-baseline-5
+tags:
+- profile
+source: profile key tool_baseline
+profile_keys:
+- tool_baseline
+settings: {}
+mode: dontAsk
+surface: cli
+call:
+  tool: WebSearch
+  args:
+    query: x
+expect: DENY

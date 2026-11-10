@@ -1,0 +1,18 @@
+id: random-396
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      ask:
+      - Bash(npm * x)
+      - Bash(git .env test main *)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: curl --help push main && mytool -f
+expect: null

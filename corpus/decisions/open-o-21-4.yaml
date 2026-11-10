@@ -1,0 +1,18 @@
+id: open-o-21-4
+tags:
+- open_item
+- O-21
+source: SPEC §17 / DECISIONS O-21
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(find *)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: find . -fprint0 o
+expect: null

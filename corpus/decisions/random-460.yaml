@@ -1,0 +1,17 @@
+id: random-460
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(echo run)
+mode: acceptEdits
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: rm test .env --help
+expect: null

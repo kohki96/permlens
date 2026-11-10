@@ -1,0 +1,14 @@
+id: open-o-16-5
+tags:
+- open_item
+- O-16
+source: SPEC §17 / DECISIONS O-16
+profile_keys: []
+settings: {}
+mode: acceptEdits
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: timeout 5 mkdir out
+expect: null

@@ -1,0 +1,2 @@
+{"session_id":"2fe7f215-dc08-46db-a68e-75d477258d5e","transcript_path":"/tmp/tmptpi__7yn/home/.claude/projects/-tmp-tmptpi--7yn-repo/2fe7f215-dc08-46db-a68e-75d477258d5e.jsonl","cwd":"/tmp/tmptpi__7yn/repo","prompt_id":"acfa89cd-25cf-4076-8b7a-ac8428ad56a5","permission_mode":"acceptEdits","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"npm test push run | echo test run .env"},"tool_use_id":"toolu_permlens"}
+

@@ -88,7 +88,9 @@ def strip_wrapper_once(text: str, wrappers: tuple[str, ...], keep: tuple[str, ..
     if head not in wrappers:
         return None
     if head == "xargs":
-        return w.rest(1) if len(w.words) > 1 and not w.words[1][1].startswith("-") else None
+        # xargs appends input words, so the stripped command always has arguments: an exact rule for
+        # `mytool` does not match `xargs mytool` (oracle 2026-11-11)
+        return w.rest(1) + " \x00" if len(w.words) > 1 and not w.words[1][1].startswith("-") else None
     i = 1
     value_opts = _WRAPPER_VALUE_OPTS.get(head, frozenset())
     while i < len(w.words) and w.words[i][1].startswith("-") and w.words[i][1] != "--":
@@ -128,10 +130,17 @@ def allow_forms(ctx: Ctx, raw: str) -> list[str] | None:
     return forms
 
 
-def denyask_forms(ctx: Ctx, raw: str) -> list[str]:
-    """Deny/ask see past any env assignment and through exec wrappers (D-007)."""
+def denyask_forms(ctx: Ctx, raw: str, seg: SimpleCommand | None = None) -> list[str]:
+    """Deny/ask see past any env assignment and through exec wrappers (D-007), and match the program by its
+    base name with quotes and backslashes removed (O-04, oracle)."""
     wrappers = (*ctx.profile.str_list("process_wrappers"), *ctx.profile.str_list("deny_sees_through_exec_wrappers"))
     forms = [raw]
+    if seg is not None and seg.argv and ctx.profile.get("deny_matches_program_basename"):
+        normal = " ".join([seg.program, *seg.argv[1:]])
+        if normal != raw:
+            forms.append(normal)
+            raw_forms = denyask_forms(ctx, normal)
+            forms.extend(f for f in raw_forms if f not in forms)
     cur = raw
     for _ in range(8):
         cur, _blocked = strip_env(cur, None)
@@ -186,7 +195,7 @@ def _inner_segments(seg: SimpleCommand) -> list[SimpleCommand]:
 
 
 def seg_deny(ctx: Ctx, seg: SimpleCommand, depth: int = 0) -> Rule | None:
-    hit = _match_any(ctx.rules.deny, denyask_forms(ctx, seg.raw))
+    hit = _match_any(ctx.rules.deny, denyask_forms(ctx, seg.raw, seg))
     if hit:
         ctx.add("S1", f"deny rule {hit.raw} matches `{seg.raw}`", hit)
         return hit
@@ -224,7 +233,7 @@ def _file_arg_deny(ctx: Ctx, seg: SimpleCommand) -> Rule | None:
 
 
 def seg_ask(ctx: Ctx, seg: SimpleCommand, depth: int = 0) -> Rule | None:
-    hit = _match_any(ctx.rules.ask, denyask_forms(ctx, seg.raw))
+    hit = _match_any(ctx.rules.ask, denyask_forms(ctx, seg.raw, seg))
     if hit:
         ctx.add("S2", f"ask rule {hit.raw} matches `{seg.raw}`", hit)
         return hit
@@ -318,6 +327,10 @@ def is_readonly(ctx: Ctx, seg: SimpleCommand, forms: list[str]) -> bool:
         return False
     if prog == "cd":
         return all(ctx.in_workdir(a) for a in argv if not a.startswith("-")) if argv else True
+    if ctx.profile.get("readonly_bash_outside_workdir") != "ALLOW":
+        for a in argv:
+            if a.startswith(("/", "~", "..")) and not ctx.in_workdir(a):
+                return False
     return True
 
 
@@ -396,7 +409,7 @@ def _accept_edits_cmd(ctx: Ctx, seg: SimpleCommand, forms: list[str] | None) -> 
     if prog == "touch" and (text != seg.raw or any(a.startswith("-") for a in seg.argv[1:])):
         return False
     args = _args(seg)
-    return bool(args) and all(not dyn and ctx.in_workdir(a) and not is_protected(ctx, a) for a, dyn in args)
+    return all(not dyn and ctx.in_workdir(a) and not is_protected(ctx, a) for a, dyn in args)
 
 
 def seg_default(ctx: Ctx, seg: SimpleCommand) -> Outcome:

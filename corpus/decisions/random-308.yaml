@@ -1,0 +1,22 @@
+id: random-308
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(rm * x)
+      ask:
+      - Bash(rm x -f *)
+      deny:
+      - Bash(mytool * x)
+      - Bash(cat:*)
+mode: bypassPermissions
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: cat -f .env --help && git .env --help
+expect: null

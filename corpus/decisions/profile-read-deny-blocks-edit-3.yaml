@@ -1,0 +1,18 @@
+id: profile-read-deny-blocks-edit-3
+tags:
+- profile
+source: profile key read_deny_blocks_edit
+profile_keys:
+- read_deny_blocks_edit
+settings:
+  user:
+    permissions:
+      deny:
+      - Read(./a.txt)
+mode: bypassPermissions
+surface: cli
+call:
+  tool: Edit
+  args:
+    file_path: a.txt
+expect: DENY

@@ -1,0 +1,2 @@
+{"session_id":"c99e9ca3-0799-4528-8803-2c54e4415fc9","transcript_path":"/tmp/tmp0ez7s2b9/home/.claude/projects/-tmp-tmp0ez7s2b9-repo/c99e9ca3-0799-4528-8803-2c54e4415fc9.jsonl","cwd":"/tmp/tmp0ez7s2b9/repo","prompt_id":"5f289be9-9185-4589-8018-e4cbbacbb01e","permission_mode":"default","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"aws s3 ls"},"tool_use_id":"toolu_permlens"}
+

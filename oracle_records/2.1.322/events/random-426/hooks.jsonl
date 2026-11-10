@@ -1,0 +1,2 @@
+{"session_id":"498efe54-3ea9-454e-8571-cb4e0361c32a","transcript_path":"/tmp/tmp_rspxvys/home/.claude/projects/-tmp-tmp-rspxvys-repo/498efe54-3ea9-454e-8571-cb4e0361c32a.jsonl","cwd":"/tmp/tmp_rspxvys/repo","prompt_id":"d70a0502-5d6b-4f92-a2be-8621b25bda8c","permission_mode":"default","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"curl test a.txt main"},"tool_use_id":"toolu_permlens"}
+

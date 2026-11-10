@@ -1,0 +1,17 @@
+id: random-484
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      deny:
+      - Bash(git:*)
+mode: bypassPermissions
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: ls
+expect: null

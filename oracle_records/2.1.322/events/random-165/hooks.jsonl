@@ -1,0 +1,2 @@
+{"session_id":"d68cad24-e6ec-4876-b2ee-6e3b98afc9e8","transcript_path":"/tmp/tmpwmnpej9v/home/.claude/projects/-tmp-tmpwmnpej9v-repo/d68cad24-e6ec-4876-b2ee-6e3b98afc9e8.jsonl","cwd":"/tmp/tmpwmnpej9v/repo","prompt_id":"cb27b6ef-9c4f-4b53-b63b-9bc2ef694b17","permission_mode":"acceptEdits","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"git x .env test | curl"},"tool_use_id":"toolu_permlens"}
+

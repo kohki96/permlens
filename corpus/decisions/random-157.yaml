@@ -1,0 +1,17 @@
+id: random-157
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(rm x .env a.txt *)
+mode: dontAsk
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: npm run main .env | curl
+expect: null

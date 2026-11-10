@@ -1,0 +1,19 @@
+id: random-041
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(echo*)
+      deny:
+      - Bash(ls --help a.txt *)
+mode: acceptEdits
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: git .env run --help | echo
+expect: null

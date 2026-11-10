@@ -1,0 +1,2 @@
+{"session_id":"c1934dc6-9f60-4e7d-b0aa-b4b7ccdd7d38","transcript_path":"/tmp/tmp89oh1iyw/home/.claude/projects/-tmp-tmp89oh1iyw-repo/c1934dc6-9f60-4e7d-b0aa-b4b7ccdd7d38.jsonl","cwd":"/tmp/tmp89oh1iyw/repo","prompt_id":"131a23ca-90af-48f0-b30e-018b283b8261","permission_mode":"default","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"find . -fls o"},"tool_use_id":"toolu_permlens"}
+

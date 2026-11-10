@@ -1,0 +1,21 @@
+id: random-442
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      ask:
+      - Bash(curl:*)
+      - Bash(cat test main --help *)
+      deny:
+      - Bash(curl * x)
+      - Bash(git:*)
+mode: dontAsk
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: rm test a.txt; npm a.txt
+expect: null

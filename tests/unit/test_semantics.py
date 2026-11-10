@@ -85,7 +85,9 @@ def test_deny_sees_through_exec_wrappers() -> None:
     w = ws(["Bash"], deny=["Bash(curl *)"])
     for cmd in ["env curl x", "sudo -u root curl x", "command curl x", "watch -n 1 curl x", "env A=1 curl x"]:
         assert out(w, bash(cmd)) is Outcome.DENY, cmd
-    assert out(w, bash("/usr/bin/curl x")) is Outcome.ALLOW  # docs: an absolute path is not matched
+    # docs say an absolute path escapes the deny; the oracle shows it does not (O-04, DECISIONS D-032)
+    for cmd in ["/usr/bin/curl x", "\\curl x", "'curl' x"]:
+        assert out(w, bash(cmd)) is Outcome.DENY, cmd
 
 
 def test_never_prefix_and_exact() -> None:
@@ -107,8 +109,8 @@ def test_compound_and_inner_commands() -> None:
     assert out(w, bash("git log 'unterminated")) is Outcome.ASK
 
 
-def test_heredoc_is_not_opaque() -> None:
-    assert out(ws(["Bash(cat *)"]), bash("cat <<EOF\nhi\nEOF")) is Outcome.ALLOW
+def test_heredoc_does_not_match_allow() -> None:
+    assert out(ws(["Bash(cat *)"]), bash("cat <<EOF\nhi\nEOF")) is Outcome.ASK  # oracle 2026-11-11
 
 
 def test_redirect_targets_are_writes() -> None:
@@ -139,7 +141,9 @@ def test_readonly_builtins() -> None:
     assert out(w, bash("find *.py")) is Outcome.ASK
     assert out(w, bash("cd src")) is Outcome.ALLOW
     assert out(w, bash("cd /etc")) is Outcome.ASK
-    assert out(w, bash("cat ~/.ssh/id_rsa")) is Outcome.ALLOW  # O-05 default
+    assert out(w, bash("cat ~/.ssh/id_rsa")) is Outcome.ASK  # O-05: oracle shows outside reads prompt
+    assert out(w, bash("sed -n 1p README.md")) is Outcome.ALLOW
+    assert out(w, bash("sed -i s/a/b/ README.md")) is Outcome.ASK
     assert out(w, bash("FOO=1 ls")) is Outcome.ASK
 
 
@@ -179,8 +183,8 @@ def test_mode_defaults() -> None:
     assert out(w, ToolCall("Grep", {"path": "src"})) is Outcome.ALLOW
     assert out(w, ToolCall("WebFetch", {"url": "https://x"}), "auto") is Outcome.CLASSIFIER
     assert out(w, ToolCall("TodoWrite", {})) is Outcome.ALLOW
-    assert out(w, ToolCall("Skill", {})) is Outcome.ASK
-    assert out(w, ToolCall("Skill", {}), "auto") is Outcome.CLASSIFIER
+    assert out(w, ToolCall("Skill", {})) is Outcome.ALLOW  # oracle (DECISIONS D-033)
+    assert out(w, ToolCall("WebSearch", {}), "auto") is Outcome.CLASSIFIER
     assert out(w, ToolCall("Brandnew", {})) is Outcome.ASK
 
 

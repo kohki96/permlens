@@ -1,0 +1,2 @@
+{"session_id":"8c4b800c-4bad-4d6b-9971-edcbd16e4e79","transcript_path":"/tmp/tmpisxk3y_4/home/.claude/projects/-tmp-tmpisxk3y-4-repo/8c4b800c-4bad-4d6b-9971-edcbd16e4e79.jsonl","cwd":"/tmp/tmpisxk3y_4/repo","prompt_id":"e1d39a07-fadf-47b9-9927-775ba8b48791","permission_mode":"default","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"cat /etc/hostname"},"tool_use_id":"toolu_permlens"}
+

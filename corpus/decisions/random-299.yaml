@@ -1,0 +1,21 @@
+id: random-299
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(npm test x)
+      - Bash(echo:*)
+      ask:
+      - Bash(npm -f*)
+      - Bash(echo push .env --help)
+mode: bypassPermissions
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: echo main x | ls .env --help main
+expect: null

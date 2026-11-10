@@ -1,0 +1,18 @@
+id: random-125
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(ls -f test)
+      - Bash(npm:*)
+mode: bypassPermissions
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: rm run .env main | rm
+expect: null

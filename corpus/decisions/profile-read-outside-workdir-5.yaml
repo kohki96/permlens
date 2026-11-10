@@ -1,0 +1,14 @@
+id: profile-read-outside-workdir-5
+tags:
+- profile
+source: profile key read_outside_workdir
+profile_keys:
+- read_outside_workdir
+settings: {}
+mode: dontAsk
+surface: cli
+call:
+  tool: Read
+  args:
+    file_path: /etc/hostname
+expect: DENY

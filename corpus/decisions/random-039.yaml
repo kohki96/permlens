@@ -1,0 +1,17 @@
+id: random-039
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(git *)
+mode: bypassPermissions
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: echo; git x test
+expect: null

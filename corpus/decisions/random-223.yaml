@@ -1,0 +1,21 @@
+id: random-223
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(mytool run*)
+      ask:
+      - Bash(curl:*)
+      deny:
+      - Bash(ls * x)
+mode: bypassPermissions
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: echo push -f test
+expect: null

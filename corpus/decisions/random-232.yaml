@@ -1,0 +1,18 @@
+id: random-232
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      ask:
+      - Bash(cat * x)
+      - Bash(mytool * x)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: curl .env run && ls main -f --help
+expect: null

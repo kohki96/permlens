@@ -1,0 +1,17 @@
+id: random-333
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(npm .env -f)
+mode: bypassPermissions
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: ls -f push; cat x
+expect: null

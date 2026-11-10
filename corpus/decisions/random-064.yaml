@@ -1,0 +1,13 @@
+id: random-064
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings: {}
+mode: acceptEdits
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: echo; git x --help push
+expect: null

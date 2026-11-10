@@ -1,0 +1,14 @@
+id: profile-readonly-git-forms-3
+tags:
+- profile
+source: profile key readonly_git_forms
+profile_keys:
+- readonly_git_forms
+settings: {}
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: git diff
+expect: null

@@ -1,0 +1,1 @@
+{"prog": "git", "argv": ["-c", "core.hooksPath=/dev/null", "-c", "core.fsmonitor=", "-C", "/tmp/tmpqm1h_jwj/repo", "ls-files", "--error-unmatch", "--", ":(icase).claude/settings.local.json"]}

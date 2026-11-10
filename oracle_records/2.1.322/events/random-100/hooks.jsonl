@@ -1,0 +1,2 @@
+{"session_id":"2f669ee2-278b-498e-8157-e6e7af216004","transcript_path":"/tmp/tmpy_1p_jvb/home/.claude/projects/-tmp-tmpy-1p-jvb-repo/2f669ee2-278b-498e-8157-e6e7af216004.jsonl","cwd":"/tmp/tmpy_1p_jvb/repo","prompt_id":"ad0db2a8-b91e-4510-9553-88f45af26274","permission_mode":"acceptEdits","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"npm a.txt .env | cat"},"tool_use_id":"toolu_permlens"}
+

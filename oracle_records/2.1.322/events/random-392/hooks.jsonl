@@ -1,0 +1,2 @@
+{"session_id":"3e849f66-6535-413c-b2b3-023016fcca1b","transcript_path":"/tmp/tmp2xngveam/home/.claude/projects/-tmp-tmp2xngveam-repo/3e849f66-6535-413c-b2b3-023016fcca1b.jsonl","cwd":"/tmp/tmp2xngveam/repo","prompt_id":"9842a208-c214-4637-a0e7-df2882efd218","permission_mode":"acceptEdits","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"curl"},"tool_use_id":"toolu_permlens"}
+

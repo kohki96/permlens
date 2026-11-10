@@ -1,0 +1,2 @@
+{"session_id":"4ad8dda6-830a-4922-9c4d-9137e14096f5","transcript_path":"/tmp/tmp8a_30inn/home/.claude/projects/-tmp-tmp8a-30inn-repo/4ad8dda6-830a-4922-9c4d-9137e14096f5.jsonl","cwd":"/tmp/tmp8a_30inn/repo","prompt_id":"42cd6fe2-4dca-46ae-9047-2a4226de5770","permission_mode":"default","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"git run main test"},"tool_use_id":"toolu_permlens"}
+

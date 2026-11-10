@@ -1,0 +1,14 @@
+id: profile-protected-files-4
+tags:
+- profile
+source: profile key protected_files
+profile_keys:
+- protected_files
+settings: {}
+mode: acceptEdits
+surface: cli
+call:
+  tool: Write
+  args:
+    file_path: sub/.bashrc
+expect: ASK

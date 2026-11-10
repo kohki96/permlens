@@ -1,0 +1,19 @@
+id: random-151
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(ls test x)
+      deny:
+      - Bash(echo a.txt test *)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: cat main a.txt run && npm run
+expect: null

@@ -1,0 +1,17 @@
+id: random-248
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      ask:
+      - Bash(ls test run a.txt*)
+mode: acceptEdits
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: cat x a.txt --help
+expect: null

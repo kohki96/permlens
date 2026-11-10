@@ -1,0 +1,14 @@
+id: profile-accept-edits-commands-4
+tags:
+- profile
+source: profile key accept_edits_commands
+profile_keys:
+- accept_edits_commands
+settings: {}
+mode: acceptEdits
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: rm -rf /tmp/x
+expect: ASK

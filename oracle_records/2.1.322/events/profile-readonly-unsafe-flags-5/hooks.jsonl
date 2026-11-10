@@ -1,0 +1,2 @@
+{"session_id":"2641139a-93d1-464f-a350-60c66d57dec0","transcript_path":"/tmp/tmpbdm7knss/home/.claude/projects/-tmp-tmpbdm7knss-repo/2641139a-93d1-464f-a350-60c66d57dec0.jsonl","cwd":"/tmp/tmpbdm7knss/repo","prompt_id":"297069cf-9a30-40ad-b13f-f6e4a4145258","permission_mode":"default","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"file -m magic x"},"tool_use_id":"toolu_permlens"}
+

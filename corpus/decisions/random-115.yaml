@@ -1,0 +1,19 @@
+id: random-115
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(npm a.txt *)
+      ask:
+      - Bash(npm * x)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: git -f .env && mytool
+expect: null

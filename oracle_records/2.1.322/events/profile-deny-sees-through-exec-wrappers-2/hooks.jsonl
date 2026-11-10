@@ -1,0 +1,2 @@
+{"session_id":"da6cf11d-8c12-4ee2-a543-d71f63803c08","transcript_path":"/tmp/tmpj9648wge/home/.claude/projects/-tmp-tmpj9648wge-repo/da6cf11d-8c12-4ee2-a543-d71f63803c08.jsonl","cwd":"/tmp/tmpj9648wge/repo","prompt_id":"2991ee76-27c7-49fc-9992-9d49f0e90603","permission_mode":"default","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"sudo mytool x"},"tool_use_id":"toolu_permlens"}
+

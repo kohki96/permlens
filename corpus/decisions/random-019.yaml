@@ -1,0 +1,13 @@
+id: random-019
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings: {}
+mode: acceptEdits
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: rm push test && rm
+expect: null

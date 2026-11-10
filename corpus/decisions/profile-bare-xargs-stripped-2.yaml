@@ -1,0 +1,18 @@
+id: profile-bare-xargs-stripped-2
+tags:
+- profile
+source: profile key bare_xargs_stripped
+profile_keys:
+- bare_xargs_stripped
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(mytool *)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: xargs -0 mytool
+expect: ASK

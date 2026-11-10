@@ -1,0 +1,2 @@
+{"session_id":"4e30834b-ac9c-47f2-b249-8aba7b6ea1be","transcript_path":"/tmp/tmpmafs5jhi/home/.claude/projects/-tmp-tmpmafs5jhi-repo/4e30834b-ac9c-47f2-b249-8aba7b6ea1be.jsonl","cwd":"/tmp/tmpmafs5jhi/repo","prompt_id":"75588d8c-471d-4431-ba14-992b768b2647","permission_mode":"dontAsk","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"mytool test -f | cat -f a.txt run"},"tool_use_id":"toolu_permlens"}
+

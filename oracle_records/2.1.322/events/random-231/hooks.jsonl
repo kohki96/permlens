@@ -1,0 +1,2 @@
+{"session_id":"3f17b394-fd57-429a-ac4c-753fd14c6024","transcript_path":"/tmp/tmpq6_gkv_b/home/.claude/projects/-tmp-tmpq6-gkv-b-repo/3f17b394-fd57-429a-ac4c-753fd14c6024.jsonl","cwd":"/tmp/tmpq6_gkv_b/repo","prompt_id":"8f686322-b792-4700-b091-98a9c0139c2c","permission_mode":"acceptEdits","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"git -f main .env"},"tool_use_id":"toolu_permlens"}
+

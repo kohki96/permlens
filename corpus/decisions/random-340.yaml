@@ -1,0 +1,13 @@
+id: random-340
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings: {}
+mode: bypassPermissions
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: rm -f .env | rm push
+expect: null

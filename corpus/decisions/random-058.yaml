@@ -1,0 +1,21 @@
+id: random-058
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(git a.txt x run *)
+      - Bash(git x main *)
+      deny:
+      - Bash(git x main test*)
+      - Bash(git a.txt .env run)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: rm push
+expect: null

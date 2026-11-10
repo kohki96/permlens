@@ -1,0 +1,13 @@
+id: random-388
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings: {}
+mode: dontAsk
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: git && echo
+expect: null

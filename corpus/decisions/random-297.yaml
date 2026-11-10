@@ -1,0 +1,20 @@
+id: random-297
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(rm * x)
+      deny:
+      - Bash(mytool test *)
+      - Bash(ls main --help)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: echo a.txt main push
+expect: null

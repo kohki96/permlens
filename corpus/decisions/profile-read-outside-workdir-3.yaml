@@ -1,0 +1,18 @@
+id: profile-read-outside-workdir-3
+tags:
+- profile
+source: profile key read_outside_workdir
+profile_keys:
+- read_outside_workdir
+settings:
+  user:
+    permissions:
+      allow:
+      - Read(//etc/**)
+mode: default
+surface: cli
+call:
+  tool: Read
+  args:
+    file_path: /etc/hostname
+expect: ALLOW

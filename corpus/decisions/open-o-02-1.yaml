@@ -1,0 +1,18 @@
+id: open-o-02-1
+tags:
+- open_item
+- O-02
+source: SPEC §17 / DECISIONS O-02
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(echo *)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: echo x > out.txt
+expect: null

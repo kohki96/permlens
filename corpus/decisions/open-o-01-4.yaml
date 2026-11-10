@@ -1,0 +1,18 @@
+id: open-o-01-4
+tags:
+- open_item
+- O-01
+source: SPEC §17 / DECISIONS O-01
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(git log *)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: (git log)
+expect: null

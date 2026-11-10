@@ -1,0 +1,2 @@
+{"session_id":"c782c0f2-2b61-4cbc-b19b-a664da1cbb81","transcript_path":"/tmp/tmp83m7h9_9/home/.claude/projects/-tmp-tmp83m7h9-9-repo/c782c0f2-2b61-4cbc-b19b-a664da1cbb81.jsonl","cwd":"/tmp/tmp83m7h9_9/repo","prompt_id":"10967a1d-0af2-423a-97fc-829c796be779","permission_mode":"default","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"ls -f push test && git x a.txt run"},"tool_use_id":"toolu_permlens"}
+

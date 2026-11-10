@@ -1,0 +1,14 @@
+id: profile-plan-uses-classifier-2
+tags:
+- profile
+source: profile key plan_uses_classifier
+profile_keys:
+- plan_uses_classifier
+settings: {}
+mode: plan
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: ls
+expect: ALLOW

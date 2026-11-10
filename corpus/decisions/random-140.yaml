@@ -1,0 +1,19 @@
+id: random-140
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(cat test main -f*)
+      ask:
+      - Bash(npm:*)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: curl a.txt && git -f a.txt
+expect: null

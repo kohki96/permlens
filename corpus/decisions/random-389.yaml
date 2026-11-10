@@ -1,0 +1,17 @@
+id: random-389
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      deny:
+      - Bash(echo test --help)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: rm run x; mytool x
+expect: null

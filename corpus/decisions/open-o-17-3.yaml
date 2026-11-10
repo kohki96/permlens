@@ -1,0 +1,18 @@
+id: open-o-17-3
+tags:
+- open_item
+- O-17
+source: SPEC §17 / DECISIONS O-17
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(npm test *)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: TERM=dumb npm test
+expect: null

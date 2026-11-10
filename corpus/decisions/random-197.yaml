@@ -1,0 +1,18 @@
+id: random-197
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(npm --help *)
+      - Bash(curl:*)
+mode: dontAsk
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: ls .env && ls --help push
+expect: null

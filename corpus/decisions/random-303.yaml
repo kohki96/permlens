@@ -1,0 +1,13 @@
+id: random-303
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings: {}
+mode: dontAsk
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: echo --help main a.txt
+expect: null

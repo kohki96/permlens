@@ -1,0 +1,2 @@
+{"session_id":"aeac9063-3746-4b30-88c1-293505197d86","transcript_path":"/tmp/tmpr9rvyww8/home/.claude/projects/-tmp-tmpr9rvyww8-repo/aeac9063-3746-4b30-88c1-293505197d86.jsonl","cwd":"/tmp/tmpr9rvyww8/repo","prompt_id":"5c012e9a-b4b7-4339-8219-4c9f7c04a1fe","permission_mode":"default","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Read","tool_input":{"file_path":"/etc/hostname"},"tool_use_id":"toolu_permlens"}
+

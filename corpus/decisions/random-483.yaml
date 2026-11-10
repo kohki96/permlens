@@ -1,0 +1,17 @@
+id: random-483
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      ask:
+      - Bash(ls push run -f*)
+mode: bypassPermissions
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: echo .env a.txt x
+expect: null

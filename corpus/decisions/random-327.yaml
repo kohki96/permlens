@@ -1,0 +1,24 @@
+id: random-327
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(mytool test main *)
+      - Bash(git:*)
+      ask:
+      - Bash(git x a.txt test*)
+      - Bash(echo:*)
+      deny:
+      - Bash(curl:*)
+      - Bash(npm *)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: npm run main
+expect: null

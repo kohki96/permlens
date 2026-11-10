@@ -1,0 +1,18 @@
+id: random-065
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      deny:
+      - Bash(mytool * x)
+      - Bash(git*)
+mode: acceptEdits
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: echo .env --help test && cat --help a.txt
+expect: null

@@ -1,0 +1,14 @@
+id: open-o-05-5
+tags:
+- open_item
+- O-05
+source: SPEC §17 / DECISIONS O-05
+profile_keys: []
+settings: {}
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: grep root /etc/passwd
+expect: null

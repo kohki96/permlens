@@ -1,0 +1,18 @@
+id: profile-plan-uses-classifier-3
+tags:
+- profile
+source: profile key plan_uses_classifier
+profile_keys:
+- plan_uses_classifier
+settings:
+  user:
+    permissions:
+      deny:
+      - Bash(mytool *)
+mode: plan
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: mytool x
+expect: DENY

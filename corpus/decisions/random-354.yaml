@@ -1,0 +1,18 @@
+id: random-354
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(npm a.txt*)
+      - Bash(git:*)
+mode: bypassPermissions
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: ls && git test -f
+expect: null

@@ -1,0 +1,18 @@
+id: profile-process-wrappers-5
+tags:
+- profile
+source: profile key process_wrappers
+profile_keys:
+- process_wrappers
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(mytool *)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: command -v mytool
+expect: ASK

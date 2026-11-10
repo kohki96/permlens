@@ -1,0 +1,18 @@
+id: random-010
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(ls -f push *)
+      - Bash(rm *)
+mode: dontAsk
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: echo --help && rm
+expect: null

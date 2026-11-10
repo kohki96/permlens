@@ -1,0 +1,18 @@
+id: random-353
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      deny:
+      - Bash(echo .env a.txt *)
+      - Bash(curl a.txt x run*)
+mode: bypassPermissions
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: git && mytool -f test
+expect: null

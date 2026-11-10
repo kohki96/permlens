@@ -1,0 +1,14 @@
+id: open-o-13-1
+tags:
+- open_item
+- O-13
+source: SPEC §17 / DECISIONS O-13
+profile_keys: []
+settings: {}
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: git show HEAD
+expect: null

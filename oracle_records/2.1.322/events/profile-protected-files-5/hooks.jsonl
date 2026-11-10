@@ -1,0 +1,2 @@
+{"session_id":"cde7ffdc-319e-44dd-accb-cc9b70661752","transcript_path":"/tmp/tmptovx3jp2/home/.claude/projects/-tmp-tmptovx3jp2-repo/cde7ffdc-319e-44dd-accb-cc9b70661752.jsonl","cwd":"/tmp/tmptovx3jp2/repo","prompt_id":"6beaad5b-509b-46fa-a3f9-1095371e86b0","permission_mode":"acceptEdits","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Write","tool_input":{"file_path":"/tmp/tmptovx3jp2/repo/lefthook.yml","content":"permlens\n"},"tool_use_id":"toolu_permlens"}
+

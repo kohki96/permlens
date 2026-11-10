@@ -1,0 +1,20 @@
+id: profile-file-read-commands-2
+tags:
+- profile
+source: profile key file_read_commands
+profile_keys:
+- file_read_commands
+settings:
+  user:
+    permissions:
+      deny:
+      - Read(./.env)
+      allow:
+      - Bash
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: head .env
+expect: DENY

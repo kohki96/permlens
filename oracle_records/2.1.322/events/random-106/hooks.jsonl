@@ -1,0 +1,2 @@
+{"session_id":"b0e7c086-fd8d-4d7f-8603-9186f6d84e1c","transcript_path":"/tmp/tmpow_cwlvg/home/.claude/projects/-tmp-tmpow-cwlvg-repo/b0e7c086-fd8d-4d7f-8603-9186f6d84e1c.jsonl","cwd":"/tmp/tmpow_cwlvg/repo","prompt_id":"d5e4cac7-66e6-4a9e-b051-7c7c581d1e9d","permission_mode":"dontAsk","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"mytool --help test push && cat"},"tool_use_id":"toolu_permlens"}
+

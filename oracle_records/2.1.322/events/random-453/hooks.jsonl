@@ -1,0 +1,2 @@
+{"session_id":"3130b421-2374-40a5-adcf-37983e5e22e6","transcript_path":"/tmp/tmppjx4nqyc/home/.claude/projects/-tmp-tmppjx4nqyc-repo/3130b421-2374-40a5-adcf-37983e5e22e6.jsonl","cwd":"/tmp/tmppjx4nqyc/repo","prompt_id":"566f8ad3-85a2-48a3-abad-5d221e1ba624","permission_mode":"dontAsk","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"rm main && git --help -f"},"tool_use_id":"toolu_permlens"}
+

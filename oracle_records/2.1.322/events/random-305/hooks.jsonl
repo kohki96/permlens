@@ -1,0 +1,2 @@
+{"session_id":"d510f8c2-8ed4-4f42-810f-7a22f2b24f73","transcript_path":"/tmp/tmpvakj_z3g/home/.claude/projects/-tmp-tmpvakj-z3g-repo/d510f8c2-8ed4-4f42-810f-7a22f2b24f73.jsonl","cwd":"/tmp/tmpvakj_z3g/repo","prompt_id":"97ce944c-f2ef-4f4e-8f6e-9448bcf31053","permission_mode":"default","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"npm a.txt --help main && npm .env test"},"tool_use_id":"toolu_permlens"}
+

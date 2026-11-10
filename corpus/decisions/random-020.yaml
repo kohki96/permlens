@@ -1,0 +1,17 @@
+id: random-020
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      ask:
+      - Bash(echo *)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: echo
+expect: null

@@ -1,0 +1,2 @@
+{"session_id":"bc8bb593-dabb-4955-b5c2-138b0d854f87","transcript_path":"/tmp/tmpzeg_ypn_/home/.claude/projects/-tmp-tmpzeg-ypn--repo/bc8bb593-dabb-4955-b5c2-138b0d854f87.jsonl","cwd":"/tmp/tmpzeg_ypn_/repo","prompt_id":"93bfa783-637d-460e-80eb-5a67088ab032","permission_mode":"default","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"rm test; mytool"},"tool_use_id":"toolu_permlens"}
+

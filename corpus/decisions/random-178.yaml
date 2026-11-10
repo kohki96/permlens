@@ -1,0 +1,21 @@
+id: random-178
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(rm)
+      ask:
+      - Bash(mytool)
+      deny:
+      - Bash(echo * x)
+mode: acceptEdits
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: ls a.txt && rm .env
+expect: null

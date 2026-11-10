@@ -1,0 +1,14 @@
+id: profile-accept-edits-commands-1
+tags:
+- profile
+source: profile key accept_edits_commands
+profile_keys:
+- accept_edits_commands
+settings: {}
+mode: acceptEdits
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: mkdir build
+expect: ALLOW

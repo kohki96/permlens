@@ -1,0 +1,17 @@
+id: random-463
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(git .env test x*)
+mode: dontAsk
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: rm -f .env x
+expect: null

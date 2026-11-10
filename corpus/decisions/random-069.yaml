@@ -1,0 +1,21 @@
+id: random-069
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(ls:*)
+      ask:
+      - Bash(mytool:*)
+      deny:
+      - Bash(echo .env --help -f*)
+mode: bypassPermissions
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: rm .env push | cat
+expect: null

@@ -1,0 +1,18 @@
+id: random-113
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(rm *)
+      - Bash(rm main *)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: npm --help .env
+expect: null

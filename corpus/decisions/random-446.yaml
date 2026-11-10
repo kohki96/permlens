@@ -1,0 +1,13 @@
+id: random-446
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings: {}
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: ls test x a.txt
+expect: null

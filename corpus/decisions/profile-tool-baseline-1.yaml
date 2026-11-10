@@ -1,0 +1,13 @@
+id: profile-tool-baseline-1
+tags:
+- profile
+source: profile key tool_baseline
+profile_keys:
+- tool_baseline
+settings: {}
+mode: default
+surface: cli
+call:
+  tool: CronList
+  args: {}
+expect: ALLOW

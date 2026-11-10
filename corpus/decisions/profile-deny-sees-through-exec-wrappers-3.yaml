@@ -1,0 +1,20 @@
+id: profile-deny-sees-through-exec-wrappers-3
+tags:
+- profile
+source: profile key deny_sees_through_exec_wrappers
+profile_keys:
+- deny_sees_through_exec_wrappers
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash
+      deny:
+      - Bash(mytool *)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: watch mytool x
+expect: DENY

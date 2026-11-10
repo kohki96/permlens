@@ -1,0 +1,20 @@
+id: profile-read-deny-blocks-write-1
+tags:
+- profile
+source: profile key read_deny_blocks_write
+profile_keys:
+- read_deny_blocks_write
+settings:
+  user:
+    permissions:
+      deny:
+      - Read(./.env)
+      allow:
+      - Write
+mode: default
+surface: cli
+call:
+  tool: Write
+  args:
+    file_path: .env
+expect: DENY

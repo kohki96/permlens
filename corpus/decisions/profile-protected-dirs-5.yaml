@@ -1,0 +1,14 @@
+id: profile-protected-dirs-5
+tags:
+- profile
+source: profile key protected_dirs
+profile_keys:
+- protected_dirs
+settings: {}
+mode: dontAsk
+surface: cli
+call:
+  tool: Write
+  args:
+    file_path: .claude/settings.json
+expect: DENY

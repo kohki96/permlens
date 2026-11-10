@@ -1,0 +1,23 @@
+id: random-278
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(rm:*)
+      - Bash(npm run x)
+      ask:
+      - Bash(git x -f .env)
+      deny:
+      - Bash(echo test --help *)
+      - Bash(mytool -f --help test *)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: curl x | ls a.txt test
+expect: null

@@ -1,0 +1,18 @@
+id: open-o-19-5
+tags:
+- open_item
+- O-19
+source: SPEC §17 / DECISIONS O-19
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(mytool x)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: 'mytool x '
+expect: null

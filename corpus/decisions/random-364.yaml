@@ -1,0 +1,18 @@
+id: random-364
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      ask:
+      - Bash(rm *)
+      - Bash(echo -f push)
+mode: dontAsk
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: echo && rm push -f a.txt
+expect: null

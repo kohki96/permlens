@@ -1,0 +1,2 @@
+{"session_id":"676595a8-2efb-435e-848b-c4e12690f370","transcript_path":"/tmp/tmpjaqi_3_0/home/.claude/projects/-tmp-tmpjaqi-3-0-repo/676595a8-2efb-435e-848b-c4e12690f370.jsonl","cwd":"/tmp/tmpjaqi_3_0/repo","prompt_id":"8c5866d5-4fa5-4f9f-85e7-8157ab2d04d5","permission_mode":"acceptEdits","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"npm run main .env; ls x test .env"},"tool_use_id":"toolu_permlens"}
+

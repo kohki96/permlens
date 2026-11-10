@@ -1,0 +1,2 @@
+{"session_id":"ae16d474-0b02-4dcf-8a5c-3c94f619472c","transcript_path":"/tmp/tmptdkrey2g/home/.claude/projects/-tmp-tmptdkrey2g-repo/ae16d474-0b02-4dcf-8a5c-3c94f619472c.jsonl","cwd":"/tmp/tmptdkrey2g/repo","prompt_id":"16b1e180-c561-41cd-b298-8baee5eabe4b","permission_mode":"default","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"awk 1 .env"},"tool_use_id":"toolu_permlens"}
+

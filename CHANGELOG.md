@@ -11,3 +11,6 @@ All notable changes to this project are documented here. Format: Keep a Changelo
   hooks) with provenance and `LoadIssue`s instead of exceptions, `permlens kb lint` / `kb list`.
 - M2: permission semantics `decide()` (S0–S10 plus S1b), Bash parsing with tree-sitter, profile
   `cc-2026-11`, decision corpus (45 cases), `permlens explain`.
+- M3: oracle harness (scripted Messages API stub, prompt-recording MCP server, PATH shims, Docker image),
+  693 recorded Claude Code 2.1.322 decisions, `permlens oracle run|replay|report`, case generator.
+  Profile corrected to observed behaviour (DECISIONS D-030..D-034).

@@ -1,0 +1,2 @@
+{"session_id":"9a17f83c-af02-405d-8115-10d1dbb8d79a","transcript_path":"/tmp/tmp3_81alri/home/.claude/projects/-tmp-tmp3-81alri-repo/9a17f83c-af02-405d-8115-10d1dbb8d79a.jsonl","cwd":"/tmp/tmp3_81alri/repo","prompt_id":"cda52dd4-7978-45f1-b31b-4d4327ad2afd","permission_mode":"dontAsk","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"git run; curl --help main run"},"tool_use_id":"toolu_permlens"}
+

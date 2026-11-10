@@ -1,0 +1,17 @@
+id: random-202
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(cat -f main test*)
+mode: dontAsk
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: npm x run main; cat
+expect: null

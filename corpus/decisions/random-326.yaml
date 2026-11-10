@@ -1,0 +1,18 @@
+id: random-326
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(cat -f main a.txt*)
+      - Bash(mytool:*)
+mode: bypassPermissions
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: cat test push a.txt && mytool
+expect: null

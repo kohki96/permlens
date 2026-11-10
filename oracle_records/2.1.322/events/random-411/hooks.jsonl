@@ -1,0 +1,2 @@
+{"session_id":"b746dcc0-cf07-4cdd-b108-93f6e0af61fa","transcript_path":"/tmp/tmpcdm9hkbo/home/.claude/projects/-tmp-tmpcdm9hkbo-repo/b746dcc0-cf07-4cdd-b108-93f6e0af61fa.jsonl","cwd":"/tmp/tmpcdm9hkbo/repo","prompt_id":"0bffc68c-4fa9-42de-8ac8-e62cef57a9c8","permission_mode":"default","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"curl a.txt .env && npm"},"tool_use_id":"toolu_permlens"}
+

@@ -1,0 +1,13 @@
+id: random-086
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings: {}
+mode: dontAsk
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: curl && npm
+expect: null

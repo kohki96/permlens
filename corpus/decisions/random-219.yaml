@@ -1,0 +1,18 @@
+id: random-219
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      deny:
+      - Bash(rm *)
+      - Bash(curl *)
+mode: dontAsk
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: curl push main --help && ls a.txt
+expect: null

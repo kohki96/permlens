@@ -1,0 +1,14 @@
+id: profile-readonly-git-unsafe-flags-1
+tags:
+- profile
+source: profile key readonly_git_unsafe_flags
+profile_keys:
+- readonly_git_unsafe_flags
+settings: {}
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: git -c alias.x=!true x
+expect: null

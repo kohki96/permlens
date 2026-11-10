@@ -1,0 +1,1 @@
+{"event": "PROMPTED", "params": {"name": "prompt", "arguments": {"tool_name": "Write", "input": {"file_path": "/tmp/tmps5cpeuyb/repo/.husky/pre-commit", "content": "permlens\n"}, "tool_use_id": "toolu_permlens"}, "_meta": {"claudecode/toolUseId": "toolu_permlens", "progressToken": 2}}}

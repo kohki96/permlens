@@ -133,6 +133,39 @@ def _cmd_explain(ns: argparse.Namespace) -> int:
     return EXIT_OK
 
 
+def _cmd_oracle(ns: argparse.Namespace) -> int:
+    from permlens.oracle.replay import replay
+    from permlens.oracle.report import render
+
+    cases_dir, records_dir = Path(ns.cases), Path(ns.records)
+    if ns.oracle_cmd == "run":
+        from permlens.cases import load_cases
+        from permlens.oracle.runner import OracleRefused, check_sandboxed, run_all
+
+        try:
+            check_sandboxed(ns.i_understand_this_executes_claude_code)
+        except OracleRefused as exc:
+            raise UsageError(str(exc)) from exc
+        path = run_all(load_cases(cases_dir), Path(ns.out), claude=ns.claude, controls=ns.controls)
+        print(f"records written to {path}")
+        return EXIT_OK
+    res = replay(records_dir, cases_dir)
+    if ns.oracle_cmd == "report":
+        versions = sorted(p.parent.name for p in records_dir.glob("*/records.jsonl"))
+        Path(ns.output).write_text(render(res, versions), encoding="utf-8")
+        print(f"wrote {ns.output}")
+        return EXIT_OK
+    rate = "未計測" if res.rate is None else f"{res.rate * 100:.1f}%"
+    print(f"oracle replay: {res.total} records, {res.valid} valid, agreement {rate} ({res.agree}/{res.valid}); "
+          f"core {res.core_agree}/{res.core_valid}")
+    for case, rec, got in res.mismatches:
+        print(f"  MISMATCH {case.id}: decide={got} observed={rec.observed}")
+    for cid in res.missing_cases:
+        print(f"  record for unknown case {cid}")
+    core_bad = [c for c, _, _ in res.mismatches if "core" in c.tags]
+    return EXIT_FINDINGS if core_bad or res.missing_cases else EXIT_OK
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="permlens", description="Static analysis of Claude Code permissions")
     p.add_argument("--version", action="version", version=f"permlens {__version__}")
@@ -145,6 +178,21 @@ def build_parser() -> argparse.ArgumentParser:
     ex.add_argument("--principal", help="subagent:<name> or skill:<name> (default: main session)")
     add_common(ex)
     ex.set_defaults(handler=_cmd_explain)
+
+    orp = sub.add_parser("oracle", help="differential testing against real Claude Code (SPEC §12)")
+    orsub = orp.add_subparsers(dest="oracle_cmd", required=True)
+    run = orsub.add_parser("run", help="run Claude Code on every case (Docker image only)")
+    run.add_argument("--i-understand-this-executes-claude-code", action="store_true")
+    run.add_argument("--out", default="oracle_records")
+    run.add_argument("--claude", default="claude")
+    run.add_argument("--controls", type=int, default=10, help="first N cases run without the recording hooks")
+    rep = orsub.add_parser("replay", help="compare committed records with decide()")
+    rpt = orsub.add_parser("report", help="write docs/oracle-report.md")
+    rpt.add_argument("--output", default="docs/oracle-report.md")
+    for sp in (run, rep, rpt):
+        sp.add_argument("--cases", default="corpus/decisions")
+        sp.add_argument("--records", default="oracle_records")
+    orp.set_defaults(handler=_cmd_oracle)
 
     kbp = sub.add_parser("kb", help="knowledge base tools")
     kbsub = kbp.add_subparsers(dest="kb_cmd", required=True)

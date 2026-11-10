@@ -1,0 +1,2 @@
+{"session_id":"f39aff2c-12a5-490e-9285-23a7475d8952","transcript_path":"/tmp/tmp43yk9b3s/home/.claude/projects/-tmp-tmp43yk9b3s-repo/f39aff2c-12a5-490e-9285-23a7475d8952.jsonl","cwd":"/tmp/tmp43yk9b3s/repo","prompt_id":"6c26d8ce-d6ae-4ae0-99ad-5fa187c5f20e","permission_mode":"default","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"rm -f .env; echo test a.txt --help"},"tool_use_id":"toolu_permlens"}
+

@@ -1,0 +1,4 @@
+{"session_id":"19e46e71-dd23-44e2-a784-70f26ca83d5a","transcript_path":"/tmp/tmp491qn9ft/home/.claude/projects/-tmp-tmp491qn9ft-repo/19e46e71-dd23-44e2-a784-70f26ca83d5a.jsonl","cwd":"/tmp/tmp491qn9ft/repo","prompt_id":"c9eceadc-214f-4aea-9631-0cbfb22f80b1","permission_mode":"default","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"CronList","tool_input":{},"tool_use_id":"toolu_permlens"}
+
+{"session_id":"19e46e71-dd23-44e2-a784-70f26ca83d5a","transcript_path":"/tmp/tmp491qn9ft/home/.claude/projects/-tmp-tmp491qn9ft-repo/19e46e71-dd23-44e2-a784-70f26ca83d5a.jsonl","cwd":"/tmp/tmp491qn9ft/repo","prompt_id":"c9eceadc-214f-4aea-9631-0cbfb22f80b1","permission_mode":"default","effort":{"level":"medium"},"hook_event_name":"PostToolUse","tool_name":"CronList","tool_input":{},"tool_response":{"jobs":[]},"tool_use_id":"toolu_permlens","duration_ms":0}
+

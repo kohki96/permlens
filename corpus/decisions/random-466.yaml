@@ -1,0 +1,13 @@
+id: random-466
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings: {}
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: mytool
+expect: null

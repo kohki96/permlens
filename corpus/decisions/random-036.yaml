@@ -1,0 +1,21 @@
+id: random-036
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(ls:*)
+      - Bash(git:*)
+      deny:
+      - Bash(npm --help push a.txt*)
+      - Bash(rm *)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: curl run && ls
+expect: null

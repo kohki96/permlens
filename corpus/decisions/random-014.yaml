@@ -1,0 +1,20 @@
+id: random-014
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(echo)
+      deny:
+      - Bash(curl main*)
+      - Bash(npm * x)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: cat main x a.txt; cat a.txt --help main
+expect: null

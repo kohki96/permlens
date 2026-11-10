@@ -1,0 +1,23 @@
+id: random-429
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(rm * x)
+      - Bash(echo * x)
+      ask:
+      - Bash(cat * x)
+      - Bash(curl * x)
+      deny:
+      - Bash(rm test run *)
+mode: acceptEdits
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: curl | echo main
+expect: null

@@ -1,0 +1,2 @@
+{"session_id":"267dae46-b74e-4210-acaf-fe74fcbc6729","transcript_path":"/tmp/tmpv489tet7/home/.claude/projects/-tmp-tmpv489tet7-repo/267dae46-b74e-4210-acaf-fe74fcbc6729.jsonl","cwd":"/tmp/tmpv489tet7/repo","prompt_id":"f20f7b21-3e1c-4962-944c-e973780492d1","permission_mode":"default","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"curl; npm test push"},"tool_use_id":"toolu_permlens"}
+

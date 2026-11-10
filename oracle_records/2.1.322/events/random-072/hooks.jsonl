@@ -1,0 +1,2 @@
+{"session_id":"b27e4c44-5c35-404f-971d-4eee4ef01518","transcript_path":"/tmp/tmpe5gub3s7/home/.claude/projects/-tmp-tmpe5gub3s7-repo/b27e4c44-5c35-404f-971d-4eee4ef01518.jsonl","cwd":"/tmp/tmpe5gub3s7/repo","prompt_id":"8f3ee14b-657c-4185-80bc-b2fb67911703","permission_mode":"acceptEdits","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"npm push a.txt main && git test"},"tool_use_id":"toolu_permlens"}
+

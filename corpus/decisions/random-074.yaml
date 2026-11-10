@@ -1,0 +1,21 @@
+id: random-074
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      ask:
+      - Bash(mytool test run *)
+      - Bash(rm test)
+      deny:
+      - Bash(echo * x)
+      - Bash(mytool test --help a.txt*)
+mode: dontAsk
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: git push .env main; mytool test -f
+expect: null

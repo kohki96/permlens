@@ -1,0 +1,2 @@
+{"session_id":"d328f654-0e93-40f9-a487-2d7d08e52c23","transcript_path":"/tmp/tmp2tpv7evi/home/.claude/projects/-tmp-tmp2tpv7evi-repo/d328f654-0e93-40f9-a487-2d7d08e52c23.jsonl","cwd":"/tmp/tmp2tpv7evi/repo","prompt_id":"0e90845b-a4c3-4339-a485-d70f9a0c4666","permission_mode":"acceptEdits","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Read","tool_input":{"file_path":"/etc/hostname"},"tool_use_id":"toolu_permlens"}
+

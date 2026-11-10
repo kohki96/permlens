@@ -1,0 +1,22 @@
+id: profile-opaque-shell-constructs-4
+tags:
+- profile
+source: profile key opaque_shell_constructs
+profile_keys:
+- opaque_shell_constructs
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(cat *)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: 'cat <<EOF
+
+      hi
+
+      EOF'
+expect: ASK

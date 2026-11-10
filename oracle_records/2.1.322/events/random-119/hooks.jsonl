@@ -1,0 +1,2 @@
+{"session_id":"69438a3b-84d3-4c3a-bf87-d8c56f9e3d70","transcript_path":"/tmp/tmpd2z_xbor/home/.claude/projects/-tmp-tmpd2z-xbor-repo/69438a3b-84d3-4c3a-bf87-d8c56f9e3d70.jsonl","cwd":"/tmp/tmpd2z_xbor/repo","prompt_id":"1961f598-7fdf-41c0-be11-e716df176fee","permission_mode":"dontAsk","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"git push | rm test main run"},"tool_use_id":"toolu_permlens"}
+

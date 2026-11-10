@@ -1,0 +1,20 @@
+id: random-478
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(curl .env push *)
+      - Bash(rm:*)
+      deny:
+      - Bash(mytool --help)
+mode: bypassPermissions
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: echo test -f | curl a.txt
+expect: null

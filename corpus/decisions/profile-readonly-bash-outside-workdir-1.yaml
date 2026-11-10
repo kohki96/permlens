@@ -1,0 +1,14 @@
+id: profile-readonly-bash-outside-workdir-1
+tags:
+- profile
+source: profile key readonly_bash_outside_workdir
+profile_keys:
+- readonly_bash_outside_workdir
+settings: {}
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: cat /etc/hostname
+expect: null

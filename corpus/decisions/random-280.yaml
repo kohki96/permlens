@@ -1,0 +1,21 @@
+id: random-280
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(git run x push)
+      ask:
+      - Bash(mytool:*)
+      deny:
+      - Bash(echo*)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: ls test a.txt && echo
+expect: null

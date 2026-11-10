@@ -1,0 +1,2 @@
+{"session_id":"d45fc299-085e-43d8-b4b7-7d61ec94c861","transcript_path":"/tmp/tmppdxpys9u/home/.claude/projects/-tmp-tmppdxpys9u-repo/d45fc299-085e-43d8-b4b7-7d61ec94c861.jsonl","cwd":"/tmp/tmppdxpys9u/repo","prompt_id":"933130d9-c10e-4298-a147-45bd65403a0f","permission_mode":"default","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"ionice -c 3 mytool x"},"tool_use_id":"toolu_permlens"}
+

@@ -1,0 +1,18 @@
+id: profile-never-prefix-approved-3
+tags:
+- profile
+source: profile key never_prefix_approved
+profile_keys:
+- never_prefix_approved
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(find *)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: find . -exec true ;
+expect: ASK

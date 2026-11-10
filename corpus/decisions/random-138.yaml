@@ -1,0 +1,18 @@
+id: random-138
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      ask:
+      - Bash(mytool .env push run *)
+      - Bash(npm:*)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: ls x .env a.txt
+expect: null

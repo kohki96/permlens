@@ -1,0 +1,14 @@
+id: profile-readonly-commands-5
+tags:
+- profile
+source: profile key readonly_commands
+profile_keys:
+- readonly_commands
+settings: {}
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: ps aux
+expect: null

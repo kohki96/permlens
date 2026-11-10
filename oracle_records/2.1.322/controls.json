@@ -1,0 +1,57 @@
+[
+ {
+  "case_id": "open-o-01-1",
+  "without_hooks": "PROMPTED",
+  "with_hooks": "PROMPTED"
+ },
+ {
+  "case_id": "open-o-01-2",
+  "without_hooks": "PROMPTED",
+  "with_hooks": "PROMPTED"
+ },
+ {
+  "case_id": "open-o-01-3",
+  "without_hooks": "PROMPTED",
+  "with_hooks": "PROMPTED"
+ },
+ {
+  "case_id": "open-o-01-4",
+  "without_hooks": "PROMPTED",
+  "with_hooks": "PROMPTED"
+ },
+ {
+  "case_id": "open-o-01-5",
+  "without_hooks": "PROMPTED",
+  "with_hooks": "PROMPTED"
+ },
+ {
+  "case_id": "open-o-02-1",
+  "without_hooks": "PROMPTED",
+  "with_hooks": "PROMPTED"
+ },
+ {
+  "case_id": "open-o-02-2",
+  "without_hooks": "EXECUTED",
+  "with_hooks": "EXECUTED"
+ },
+ {
+  "case_id": "open-o-02-3",
+  "without_hooks": "EXECUTED",
+  "with_hooks": "EXECUTED"
+ },
+ {
+  "case_id": "open-o-02-4",
+  "without_hooks": "EXECUTED",
+  "with_hooks": "EXECUTED"
+ },
+ {
+  "case_id": "open-o-02-5",
+  "without_hooks": "PROMPTED",
+  "with_hooks": "PROMPTED"
+ },
+ {
+  "case_id": "profile-tool-baseline-3",
+  "without_hooks": "EXECUTED",
+  "with_hooks": "EXECUTED"
+ }
+]

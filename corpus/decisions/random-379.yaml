@@ -1,0 +1,17 @@
+id: random-379
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      ask:
+      - Bash(npm --help)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: curl a.txt x; echo -f push
+expect: null

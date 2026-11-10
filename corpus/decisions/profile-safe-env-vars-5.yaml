@@ -1,0 +1,18 @@
+id: profile-safe-env-vars-5
+tags:
+- profile
+source: profile key safe_env_vars
+profile_keys:
+- safe_env_vars
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(npm test *)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: NO_COLOR=1 npm test
+expect: null

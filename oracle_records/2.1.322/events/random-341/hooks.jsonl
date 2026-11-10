@@ -1,0 +1,2 @@
+{"session_id":"7b297906-7c21-412d-897b-f387145b1f86","transcript_path":"/tmp/tmpbliw6e5b/home/.claude/projects/-tmp-tmpbliw6e5b-repo/7b297906-7c21-412d-897b-f387145b1f86.jsonl","cwd":"/tmp/tmpbliw6e5b/repo","prompt_id":"f6a7bebb-396a-488d-99e0-1530c4673737","permission_mode":"acceptEdits","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"mytool && npm -f test .env"},"tool_use_id":"toolu_permlens"}
+

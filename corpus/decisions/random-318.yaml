@@ -1,0 +1,18 @@
+id: random-318
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      ask:
+      - Bash(cat .env push*)
+      - Bash(rm .env test *)
+mode: dontAsk
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: mytool test -f | cat -f a.txt run
+expect: null

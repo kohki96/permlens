@@ -1,0 +1,2 @@
+{"session_id":"bb2cfeb9-3eb9-4da4-a125-894dcbc25e8f","transcript_path":"/tmp/tmp7efrjuaj/home/.claude/projects/-tmp-tmp7efrjuaj-repo/bb2cfeb9-3eb9-4da4-a125-894dcbc25e8f.jsonl","cwd":"/tmp/tmp7efrjuaj/repo","prompt_id":"1fc8bfef-4bc9-45d5-9dc2-78303344bfbb","permission_mode":"default","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"mcp__github__create_issue","tool_input":{},"tool_use_id":"toolu_permlens","mcp_server":{"name":"github","source":"dynamic"}}
+

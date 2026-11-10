@@ -1,0 +1,18 @@
+id: random-235
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(rm * x)
+      - Bash(rm .env)
+mode: bypassPermissions
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: mytool a.txt .env && cat x a.txt main
+expect: null

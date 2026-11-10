@@ -1,0 +1,22 @@
+id: random-021
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(cat:*)
+      ask:
+      - Bash(echo:*)
+      - Bash(git:*)
+      deny:
+      - Bash(npm run a.txt)
+mode: bypassPermissions
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: echo test | curl a.txt
+expect: null

@@ -1,0 +1,2 @@
+{"session_id":"15cfd393-0536-4027-a182-05bd35e0ffa4","transcript_path":"/tmp/tmp7jjcqfoj/home/.claude/projects/-tmp-tmp7jjcqfoj-repo/15cfd393-0536-4027-a182-05bd35e0ffa4.jsonl","cwd":"/tmp/tmp7jjcqfoj/repo","prompt_id":"604605a9-f675-40cc-a9fd-95e76e5c1313","permission_mode":"acceptEdits","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Write","tool_input":{"file_path":"/tmp/tmp7jjcqfoj/repo/.npmrc","content":"permlens\n"},"tool_use_id":"toolu_permlens"}
+

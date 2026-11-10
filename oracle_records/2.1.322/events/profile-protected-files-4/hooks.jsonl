@@ -1,0 +1,2 @@
+{"session_id":"dd5295d5-f977-4a97-93ec-c7e966b79d6a","transcript_path":"/tmp/tmpk8zmyej2/home/.claude/projects/-tmp-tmpk8zmyej2-repo/dd5295d5-f977-4a97-93ec-c7e966b79d6a.jsonl","cwd":"/tmp/tmpk8zmyej2/repo","prompt_id":"7bd067ef-3ab7-4f95-b53b-5ee9a6fa0241","permission_mode":"acceptEdits","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Write","tool_input":{"file_path":"/tmp/tmpk8zmyej2/repo/sub/.bashrc","content":"permlens\n"},"tool_use_id":"toolu_permlens"}
+

@@ -1,0 +1,17 @@
+id: random-081
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      deny:
+      - Bash(echo * x)
+mode: acceptEdits
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: curl -f .env a.txt; curl .env a.txt push
+expect: null

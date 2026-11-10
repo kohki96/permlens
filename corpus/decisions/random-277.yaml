@@ -1,0 +1,17 @@
+id: random-277
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      deny:
+      - Bash(rm --help push)
+mode: bypassPermissions
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: git --help -f x
+expect: null

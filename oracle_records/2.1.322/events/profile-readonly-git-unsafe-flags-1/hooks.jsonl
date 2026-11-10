@@ -1,0 +1,2 @@
+{"session_id":"4a14599e-24a1-4d15-8314-774fe1cbe413","transcript_path":"/tmp/tmputbunggd/home/.claude/projects/-tmp-tmputbunggd-repo/4a14599e-24a1-4d15-8314-774fe1cbe413.jsonl","cwd":"/tmp/tmputbunggd/repo","prompt_id":"67710c47-7af2-4cf6-94a8-f91327f1bed6","permission_mode":"default","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"git -c alias.x=!true x"},"tool_use_id":"toolu_permlens"}
+

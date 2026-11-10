@@ -1,0 +1,21 @@
+id: random-410
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      ask:
+      - Bash(npm main x push)
+      - Bash(git --help*)
+      deny:
+      - Bash(echo * x)
+      - Bash(git * x)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: ls --help; npm
+expect: null

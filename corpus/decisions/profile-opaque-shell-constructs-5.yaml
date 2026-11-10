@@ -1,0 +1,18 @@
+id: profile-opaque-shell-constructs-5
+tags:
+- profile
+source: profile key opaque_shell_constructs
+profile_keys:
+- opaque_shell_constructs
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(echo *)
+mode: acceptEdits
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: echo x > out.txt
+expect: null

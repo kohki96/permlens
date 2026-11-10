@@ -148,3 +148,66 @@ SUB=sub-agents.md、HOOKS=hooks.md、CL=changelog.md、ENV=env-vars.md)。
 | O-19 | 大文字小文字と空白の数の区別(Bash ルール) | 区別する(SPEC どおり) | オラクル |
 | O-20 | `git` の読み取り専用の形の正確な一覧(O-13 の一部) | `status`、`diff`、`log`、`show`、`branch`(引数なし)、`rev-parse`、`blame`、`grep` | オラクル |
 | O-21 | `find` の `-execdir`、`-ok`、`-okdir`、`-fprint0`、`-fprintf`、`-fls` が接頭辞の allow で承認されるか | 承認される(列挙しない) | オラクル |
+
+## 2026-11-11 M3
+
+### D-026 シムの対象から外すプログラム(SPEC §12.3 規則 3)
+- SPEC: 知識ベースにあるすべてのプログラム名についてシムを置く。
+- 対応: `node`、`bash`、`sh`、`zsh`、`dash`、`env` はシムにしない。Claude Code は node で動き、Bash ツールのコマンドをシェルで実行するため、
+  これらを置き換えると Claude Code 自体が動かない。シェル経由で実行されるコマンドの先は通常どおりシムに届く。
+  コンテナはネットワークなし(`--network none`)、非 root、使い捨ての HOME で動くので、シムにしない 6 つが実際に動いても影響は限られる。
+
+### D-027 シムのログの数え方
+- Claude Code は起動時やワークスペースの確認のために、自分で `git ls-files` などを実行する(シムのログに残る)。
+- 対応: シムのログは、`プログラム名 引数...` がケースのコマンド文字列に現れるものだけを「実行された」とみなす。スモークテストで、Claude Code 自身の
+  `git -c core.hooksPath=/dev/null ... ls-files` を誤って EXECUTED と数えていたのを確認して直した。
+
+### D-028 承認コールバックと実行面
+- オラクルは `claude -p` に `--permission-prompt-tool mcp__permlens__prompt` を付けて実行する。プロンプトが出る呼び出しはこの MCP ツールに届くので、
+  実機の観測値 PROMPTED はモデルの ASK(実行面 CLI)と比較する。プロンプトの記録用 MCP サーバーは、毎回拒否を返す。
+- `--strict-mcp-config` を付け、ケースの MCP 設定以外は読まない。
+
+### D-029 オラクルの記録に含めないもの
+- 開始モードのケース(`start_mode`)は、ツール呼び出しがないためオラクルでは実行しない。replay では対象外。
+- decide が CLASSIFIER か UNKNOWN を返すケースは、決定的な判定を主張しないので一致率の分母から除く(件数は報告する)。
+
+### D-030 オラクルのハーネスが補うもの
+- ケースは権限の判定に関わる引数(`command`、`file_path` など)だけを持つ。ハーネスは Claude Code の入力検証を通すために、次を補う。
+  Edit の `old_string`/`new_string`(対象ファイルを作り、Edit の前に Read を 1 回送る)、Write の `content`、NotebookEdit の
+  `new_source` など、WebFetch の `prompt`、Agent の `description`/`prompt`、Skill の対象スキル(プロジェクトに作る)。
+- `ENABLE_TOOL_SEARCH=false` で遅延ツールを無効にする(遅延ツールは最初のツール一覧に載らず、REMOVED と誤判定していた)。
+- ユーザー設定に `skipWebFetchPreflight: true` を入れる(ドメインの安全確認は claude.ai への通信が必要で、ネットワークなしでは失敗する)。
+- MCP ツールのケースでは、ケースのツールを公開する偽の MCP サーバーを `--mcp-config` で渡す。
+- 観測できないケース: Read が deny されたパスへの NotebookEdit(Claude Code が先に Read を要求するため)、`-p` で無効になる TodoWrite。
+  生成器ではそれぞれ別のケースに置き換えた。
+
+### D-031 観測の判定方法
+- 1 回目の全件実行(693 件)で、ハーネスの誤判定がまとまって見つかった。原因は 3 つ: 入力の不足(上記)、
+  記録用フックなしの対照ケースで、シェル組み込み(`echo`)がシムを通らず BLOCKED と数えていたこと、
+  ネットワークなしで失敗したツール(WebFetch)を BLOCKED と数えていたこと。
+- 対応: 主な判定材料を Claude Code の stream-json 出力にした。本命の `tool_use_id` が `permission_denials` にあれば、
+  承認ツールが呼ばれていれば PROMPTED、そうでなければ BLOCKED。なく、`tool_result` が返っていれば(実行時エラーでも)EXECUTED。
+  フックとシムは入力の照合と補助の証拠に使う。
+
+### D-032 実機で確定した挙動(オラクル 2026-11-11、Claude Code 2.1.322)
+ドキュメントの記述や SPEC の既定値と異なっていたもの。プロファイルとモデルを実機に合わせた。
+
+| 項目 | ドキュメント・既定値 | 実機 | 対応 |
+| --- | --- | --- | --- |
+| O-04: `/usr/local/bin/x`、`\x`、`'x'` と `Bash(x *)` の deny | 絶対パスは一致しない(PERM) | 3 つとも DENY | deny と ask はプログラムのベース名に正規化した形でも照合する(`deny_matches_program_basename`)。変異 MU5 は deny を回避しない。実機のほうが厳しいので、報告候補ではない |
+| O-05: 読み取り専用コマンドで作業ディレクトリ外を読む | 確認なしで読める(既定値) | `cat /etc/hostname`、`ls ~` などは確認が出る | `readonly_bash_outside_workdir: ASK`。PL-X001 の成立条件が狭くなる |
+| ヒアドキュメント(D-010) | ワイルドカードの allow に一致する(CL 2.1.72) | `Bash(cat *)` で `cat <<EOF` は確認が出る | ヒアドキュメントを不透明な構文に戻した |
+| `xargs` の除去 | `Bash(mytool)` が `xargs mytool` に一致し得る | 確認が出る | 除去後の形は引数が続くものとして照合する(完全一致のルールには一致しない) |
+| O-13: `sed` | 読み取り専用の一覧にない(既定値) | `sed -n 1p` は確認なしで実行 | `sed` を読み取り専用に加え、`-i` などを除外フラグにした |
+| O-16: ACCEPT_EDITS の `rm`(引数なし) | 対象がすべて作業ディレクトリ内のとき | 引数なしの `rm` も自動承認 | 対象が空でも承認とした |
+| O-17: `PAGER=cat` | 既知の安全な変数とした | 確認が出る | `PAGER`、`GIT_PAGER` を一覧から外した |
+| O-21: `find -execdir/-ok/-okdir/-fprint0/-fls` | 接頭辞の allow で承認される(既定値) | すべて確認が出る | `find_flags` に加えた |
+
+### D-033 Skill ツールの既定動作(オラクル)
+- TOOLS の表では Skill は確認が必要。実機(2.1.322、`-p`、default)では、`allowed-tools` も `hooks` もないスキルの起動は確認なしで実行された。
+- 対応: `tool_baseline.Skill` を ALLOW にした。ドキュメントより実機のほうが緩い不一致なので、報告候補として `docs/oracle-report.md` に記載(公開しない)。
+  この変更で、モデルから起動できるスキルの事前承認(I6)が成立しやすくなる。
+
+### D-034 知識ベース由来と変異別のオラクルケースの生成時期
+- SPEC §12.6 の知識ベース由来と変異別のケースは知識ベースに依存するため、M3 ではなく M4 で生成・実行する。M3 の受け入れ基準のうち
+  「§12.6 のケースが生成され」はこの 2 種類を除いて満たした。

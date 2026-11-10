@@ -1,0 +1,18 @@
+id: random-067
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      deny:
+      - Bash(mytool *)
+      - Bash(rm:*)
+mode: dontAsk
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: echo -f .env && mytool x push
+expect: null

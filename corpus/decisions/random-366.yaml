@@ -1,0 +1,23 @@
+id: random-366
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(cat .env -f a.txt*)
+      - Bash(ls .env test*)
+      ask:
+      - Bash(ls * x)
+      - Bash(curl run a.txt push*)
+      deny:
+      - Bash(curl --help run push)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: ls
+expect: null

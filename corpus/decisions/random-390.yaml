@@ -1,0 +1,20 @@
+id: random-390
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(echo:*)
+      - Bash(mytool:*)
+      deny:
+      - Bash(cat *)
+mode: dontAsk
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: npm
+expect: null

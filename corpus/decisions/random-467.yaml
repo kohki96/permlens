@@ -1,0 +1,19 @@
+id: random-467
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(mytool *)
+      ask:
+      - Bash(rm push)
+mode: acceptEdits
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: git | git
+expect: null

@@ -1,0 +1,18 @@
+id: random-265
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      deny:
+      - Bash(echo main --help run)
+      - Bash(cat test x*)
+mode: dontAsk
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: git main | echo -f
+expect: null

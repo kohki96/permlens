@@ -1,0 +1,21 @@
+id: random-451
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(git push .env*)
+      - Bash(cat test a.txt*)
+      deny:
+      - Bash(git:*)
+      - Bash(git push main)
+mode: bypassPermissions
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: ls run && cat --help run a.txt
+expect: null

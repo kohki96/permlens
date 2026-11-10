@@ -1,0 +1,22 @@
+id: random-085
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(curl push --help *)
+      - Bash(echo:*)
+      ask:
+      - Bash(curl:*)
+      deny:
+      - Bash(echo *)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: rm --help x push; npm test a.txt -f
+expect: null

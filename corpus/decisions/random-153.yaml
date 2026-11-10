@@ -1,0 +1,20 @@
+id: random-153
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(echo)
+      deny:
+      - Bash(cat push *)
+      - Bash(cat *)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: ls --help | cat
+expect: null

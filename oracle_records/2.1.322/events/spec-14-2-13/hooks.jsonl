@@ -1,0 +1,2 @@
+{"session_id":"65e0b443-243b-4665-b7f1-6e993553791e","transcript_path":"/tmp/tmpupg7advu/home/.claude/projects/-tmp-tmpupg7advu-repo/65e0b443-243b-4665-b7f1-6e993553791e.jsonl","cwd":"/tmp/tmpupg7advu/repo","prompt_id":"29a60b70-2490-4d90-9895-d293fbc6c79c","permission_mode":"default","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"watch ls"},"tool_use_id":"toolu_permlens"}
+

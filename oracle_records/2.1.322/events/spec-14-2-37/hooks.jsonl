@@ -1,0 +1,2 @@
+{"session_id":"1a07d834-144f-487f-b3ed-5bc88a3129ca","transcript_path":"/tmp/tmpibj5u4t9/home/.claude/projects/-tmp-tmpibj5u4t9-repo/1a07d834-144f-487f-b3ed-5bc88a3129ca.jsonl","cwd":"/tmp/tmpibj5u4t9/repo","prompt_id":"bc94938b-c936-4b09-98b6-a45ca7499692","permission_mode":"default","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Read","tool_input":{"file_path":"/tmp/tmpibj5u4t9/repo/secrets/a"},"tool_use_id":"toolu_permlens"}
+

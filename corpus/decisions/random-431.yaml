@@ -1,0 +1,24 @@
+id: random-431
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(ls:*)
+      - Bash(git * x)
+      ask:
+      - Bash(npm -f --help .env *)
+      - Bash(ls:*)
+      deny:
+      - Bash(echo*)
+      - Bash(npm)
+mode: acceptEdits
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: git
+expect: null

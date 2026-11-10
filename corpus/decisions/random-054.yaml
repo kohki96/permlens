@@ -1,0 +1,19 @@
+id: random-054
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      ask:
+      - Bash(rm *)
+      deny:
+      - Bash(cat:*)
+mode: bypassPermissions
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: rm; npm test
+expect: null

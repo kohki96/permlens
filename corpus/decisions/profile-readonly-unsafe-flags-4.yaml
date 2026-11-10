@@ -1,0 +1,14 @@
+id: profile-readonly-unsafe-flags-4
+tags:
+- profile
+source: profile key readonly_unsafe_flags
+profile_keys:
+- readonly_unsafe_flags
+settings: {}
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: fd -x true
+expect: null

@@ -1,0 +1,13 @@
+id: random-428
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings: {}
+mode: bypassPermissions
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: git run a.txt test && git
+expect: null

@@ -1,0 +1,2 @@
+{"session_id":"497aba47-a798-4581-81b8-41b510bf86b0","transcript_path":"/tmp/tmp0uj68q61/home/.claude/projects/-tmp-tmp0uj68q61-repo/497aba47-a798-4581-81b8-41b510bf86b0.jsonl","cwd":"/tmp/tmp0uj68q61/repo","prompt_id":"5d99a6ff-185d-4831-8afe-ab94b405e330","permission_mode":"default","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"sort -o out README.md"},"tool_use_id":"toolu_permlens"}
+

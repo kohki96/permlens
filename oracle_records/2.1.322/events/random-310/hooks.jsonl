@@ -1,0 +1,2 @@
+{"session_id":"28550c67-6ede-4160-8a5c-2b8d1578aaa0","transcript_path":"/tmp/tmp_2tr59tr/home/.claude/projects/-tmp-tmp-2tr59tr-repo/28550c67-6ede-4160-8a5c-2b8d1578aaa0.jsonl","cwd":"/tmp/tmp_2tr59tr/repo","prompt_id":"412a8d3b-4f2f-4bea-bf13-0ac2ed8084ba","permission_mode":"default","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"ls test push && rm a.txt run"},"tool_use_id":"toolu_permlens"}
+

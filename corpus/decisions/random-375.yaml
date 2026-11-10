@@ -1,0 +1,22 @@
+id: random-375
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(npm * x)
+      ask:
+      - Bash(git .env*)
+      deny:
+      - Bash(echo a.txt x)
+      - Bash(ls * x)
+mode: bypassPermissions
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: rm && mytool .env
+expect: null

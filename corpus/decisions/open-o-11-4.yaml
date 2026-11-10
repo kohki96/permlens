@@ -1,0 +1,14 @@
+id: open-o-11-4
+tags:
+- open_item
+- O-11
+source: SPEC §17 / DECISIONS O-11
+profile_keys: []
+settings: {}
+mode: default
+surface: cli
+call:
+  tool: NotebookEdit
+  args:
+    notebook_path: a.ipynb
+expect: null

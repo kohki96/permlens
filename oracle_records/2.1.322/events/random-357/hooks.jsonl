@@ -1,0 +1,2 @@
+{"session_id":"4d3ffeff-0103-4fe6-8305-a8ff639590bd","transcript_path":"/tmp/tmphr24kt6j/home/.claude/projects/-tmp-tmphr24kt6j-repo/4d3ffeff-0103-4fe6-8305-a8ff639590bd.jsonl","cwd":"/tmp/tmphr24kt6j/repo","prompt_id":"ccb1a067-804b-4bb6-bd16-7abe1a7b1bff","permission_mode":"default","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"cat && npm a.txt run"},"tool_use_id":"toolu_permlens"}
+

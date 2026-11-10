@@ -1,0 +1,21 @@
+id: random-487
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(git:*)
+      - Bash(echo test push .env)
+      deny:
+      - Bash(curl:*)
+      - Bash(ls x run*)
+mode: acceptEdits
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: rm a.txt && mytool push a.txt --help
+expect: null

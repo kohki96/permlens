@@ -1,0 +1,21 @@
+id: random-377
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      ask:
+      - Bash(curl push run *)
+      - Bash(rm * x)
+      deny:
+      - Bash(echo:*)
+      - Bash(curl:*)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: rm -f .env; echo test a.txt --help
+expect: null

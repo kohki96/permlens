@@ -1,0 +1,2 @@
+{"session_id":"9f01b38d-8258-46d3-bae3-36e2fafcebf0","transcript_path":"/tmp/tmph8biyhgf/home/.claude/projects/-tmp-tmph8biyhgf-repo/9f01b38d-8258-46d3-bae3-36e2fafcebf0.jsonl","cwd":"/tmp/tmph8biyhgf/repo","prompt_id":"9d55f608-99fe-4e51-bf72-9129835b592c","permission_mode":"default","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"npm install"},"tool_use_id":"toolu_permlens"}
+

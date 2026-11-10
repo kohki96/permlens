@@ -1,0 +1,2 @@
+{"session_id":"046b2428-960c-4dbb-88bf-7ffedd0a5fe3","transcript_path":"/tmp/tmpwp1hpdud/home/.claude/projects/-tmp-tmpwp1hpdud-repo/046b2428-960c-4dbb-88bf-7ffedd0a5fe3.jsonl","cwd":"/tmp/tmpwp1hpdud/repo","prompt_id":"171c84a5-fff5-4a5f-badd-3f3bf6f4bae7","permission_mode":"bypassPermissions","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"ls a.txt run | ls a.txt"},"tool_use_id":"toolu_permlens"}
+

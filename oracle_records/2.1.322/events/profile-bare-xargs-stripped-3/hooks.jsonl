@@ -1,0 +1,2 @@
+{"session_id":"990bad07-4e53-417e-9548-5b33c01de7af","transcript_path":"/tmp/tmpmmtkxlp7/home/.claude/projects/-tmp-tmpmmtkxlp7-repo/990bad07-4e53-417e-9548-5b33c01de7af.jsonl","cwd":"/tmp/tmpmmtkxlp7/repo","prompt_id":"5e9130fa-3c91-41bf-aed9-39e135f2fa0a","permission_mode":"default","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"xargs -I{} mytool {}"},"tool_use_id":"toolu_permlens"}
+

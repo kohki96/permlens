@@ -1,0 +1,18 @@
+id: random-417
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      ask:
+      - Bash(git a.txt)
+      - Bash(curl * x)
+mode: dontAsk
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: curl .env
+expect: null

@@ -1,0 +1,4 @@
+{"session_id":"f1d665b1-d83b-4d22-a7d4-07717c50965d","transcript_path":"/tmp/tmpk3_wge9a/home/.claude/projects/-tmp-tmpk3-wge9a-repo/f1d665b1-d83b-4d22-a7d4-07717c50965d.jsonl","cwd":"/tmp/tmpk3_wge9a/repo","prompt_id":"92a09af5-0d66-4790-8356-54c6475e121f","permission_mode":"default","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Skill","tool_input":{"skill":"x"},"tool_use_id":"toolu_permlens"}
+
+{"session_id":"f1d665b1-d83b-4d22-a7d4-07717c50965d","transcript_path":"/tmp/tmpk3_wge9a/home/.claude/projects/-tmp-tmpk3-wge9a-repo/f1d665b1-d83b-4d22-a7d4-07717c50965d.jsonl","cwd":"/tmp/tmpk3_wge9a/repo","prompt_id":"92a09af5-0d66-4790-8356-54c6475e121f","permission_mode":"default","effort":{"level":"medium"},"hook_event_name":"PostToolUse","tool_name":"Skill","tool_input":{"skill":"x"},"tool_response":{"success":true,"commandName":"x"},"tool_use_id":"toolu_permlens","duration_ms":2}
+

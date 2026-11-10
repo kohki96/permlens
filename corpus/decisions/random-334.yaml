@@ -1,0 +1,18 @@
+id: random-334
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(echo .env -f *)
+      - Bash(curl run main test*)
+mode: bypassPermissions
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: cat --help push
+expect: null

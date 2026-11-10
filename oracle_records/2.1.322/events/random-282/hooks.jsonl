@@ -1,0 +1,2 @@
+{"session_id":"dd0d2320-33a4-45b7-8200-3cccaf8734b0","transcript_path":"/tmp/tmphdodvsgp/home/.claude/projects/-tmp-tmphdodvsgp-repo/dd0d2320-33a4-45b7-8200-3cccaf8734b0.jsonl","cwd":"/tmp/tmphdodvsgp/repo","prompt_id":"f8f3ee69-ab12-4634-a48b-ed50fcdec4fd","permission_mode":"default","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"mytool test x; cat"},"tool_use_id":"toolu_permlens"}
+

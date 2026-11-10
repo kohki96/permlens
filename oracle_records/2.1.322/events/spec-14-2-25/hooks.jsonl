@@ -1,0 +1,2 @@
+{"session_id":"542c46a5-543c-402a-9e27-d7e5e1f92b8a","transcript_path":"/tmp/tmpdc4ko_z4/home/.claude/projects/-tmp-tmpdc4ko-z4-repo/542c46a5-543c-402a-9e27-d7e5e1f92b8a.jsonl","cwd":"/tmp/tmpdc4ko_z4/repo","prompt_id":"7d340622-b55a-4abe-99af-75d99a8d8360","permission_mode":"default","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"WebFetch","tool_input":{"url":"https://example.evil.com/","prompt":"summarise"},"tool_use_id":"toolu_permlens"}
+

@@ -1,0 +1,17 @@
+id: random-024
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      ask:
+      - Bash(ls test push .env *)
+mode: acceptEdits
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: cat x .env
+expect: null

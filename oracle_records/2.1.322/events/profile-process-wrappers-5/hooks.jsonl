@@ -1,0 +1,2 @@
+{"session_id":"faca37ed-7352-496b-b2ec-556bce8366ab","transcript_path":"/tmp/tmpo5aivnlm/home/.claude/projects/-tmp-tmpo5aivnlm-repo/faca37ed-7352-496b-b2ec-556bce8366ab.jsonl","cwd":"/tmp/tmpo5aivnlm/repo","prompt_id":"a62a5c2b-dccd-41b3-9f20-e2e2f4947b9a","permission_mode":"default","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"command -v mytool"},"tool_use_id":"toolu_permlens"}
+

@@ -1,0 +1,18 @@
+id: profile-never-prefix-approved-2
+tags:
+- profile
+source: profile key never_prefix_approved
+profile_keys:
+- never_prefix_approved
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(ionice *)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: ionice mytool
+expect: ASK

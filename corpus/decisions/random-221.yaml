@@ -1,0 +1,17 @@
+id: random-221
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      deny:
+      - Bash(ls main *)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: cat push main -f && git push main
+expect: null

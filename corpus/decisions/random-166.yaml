@@ -1,0 +1,18 @@
+id: random-166
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      ask:
+      - Bash(mytool:*)
+      - Bash(git*)
+mode: dontAsk
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: echo run a.txt push; npm
+expect: null

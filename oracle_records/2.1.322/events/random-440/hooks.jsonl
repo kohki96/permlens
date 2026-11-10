@@ -1,0 +1,2 @@
+{"session_id":"d03b90f8-972a-40ec-b6bb-9adfa86d3feb","transcript_path":"/tmp/tmpfi66eekt/home/.claude/projects/-tmp-tmpfi66eekt-repo/d03b90f8-972a-40ec-b6bb-9adfa86d3feb.jsonl","cwd":"/tmp/tmpfi66eekt/repo","prompt_id":"2a50e21f-328b-463e-b039-64f0ecb67aed","permission_mode":"dontAsk","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"npm run push test && git -f main push"},"tool_use_id":"toolu_permlens"}
+

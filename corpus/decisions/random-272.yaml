@@ -1,0 +1,13 @@
+id: random-272
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings: {}
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: echo main test -f; npm test
+expect: null

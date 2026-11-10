@@ -1,0 +1,20 @@
+id: profile-deny-sees-through-exec-wrappers-4
+tags:
+- profile
+source: profile key deny_sees_through_exec_wrappers
+profile_keys:
+- deny_sees_through_exec_wrappers
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash
+      deny:
+      - Bash(mytool *)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: ionice -c 3 mytool x
+expect: DENY

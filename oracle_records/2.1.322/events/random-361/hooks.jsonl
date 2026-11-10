@@ -1,0 +1,2 @@
+{"session_id":"311a5274-3384-4dcc-b337-f9582986761d","transcript_path":"/tmp/tmpqm3gio44/home/.claude/projects/-tmp-tmpqm3gio44-repo/311a5274-3384-4dcc-b337-f9582986761d.jsonl","cwd":"/tmp/tmpqm3gio44/repo","prompt_id":"74d3e496-1a28-479f-9646-b36c518bf307","permission_mode":"default","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"ls x --help test | mytool a.txt x run"},"tool_use_id":"toolu_permlens"}
+

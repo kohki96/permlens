@@ -1,0 +1,2 @@
+{"session_id":"cec6029e-85ba-4e43-88b1-92fbf6ae9403","transcript_path":"/tmp/tmp32j0ompk/home/.claude/projects/-tmp-tmp32j0ompk-repo/cec6029e-85ba-4e43-88b1-92fbf6ae9403.jsonl","cwd":"/tmp/tmp32j0ompk/repo","prompt_id":"1012dd2b-fdd2-4e23-aa1b-6c03df60f68c","permission_mode":"default","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"mytool .env -f a.txt"},"tool_use_id":"toolu_permlens"}
+

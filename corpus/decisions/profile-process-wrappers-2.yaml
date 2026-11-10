@@ -1,0 +1,18 @@
+id: profile-process-wrappers-2
+tags:
+- profile
+source: profile key process_wrappers
+profile_keys:
+- process_wrappers
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(mytool *)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: nice -n 5 mytool x
+expect: ALLOW

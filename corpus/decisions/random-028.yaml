@@ -1,0 +1,19 @@
+id: random-028
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(ls main x --help *)
+      deny:
+      - Bash(rm:*)
+mode: bypassPermissions
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: ls test main a.txt && git --help
+expect: null

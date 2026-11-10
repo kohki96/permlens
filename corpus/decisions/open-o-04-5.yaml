@@ -1,0 +1,20 @@
+id: open-o-04-5
+tags:
+- open_item
+- O-04
+source: SPEC §17 / DECISIONS O-04
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash
+      deny:
+      - Bash(mytool *)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: '''mytool'' x'
+expect: null

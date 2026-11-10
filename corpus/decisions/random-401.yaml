@@ -1,0 +1,20 @@
+id: random-401
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(rm a.txt --help *)
+      - Bash(rm*)
+      deny:
+      - Bash(npm run --help -f)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: mytool --help test .env
+expect: null

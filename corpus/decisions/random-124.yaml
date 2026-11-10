@@ -1,0 +1,17 @@
+id: random-124
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      deny:
+      - Bash(rm:*)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: echo push x main
+expect: null

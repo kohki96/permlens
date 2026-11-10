@@ -1,0 +1,2 @@
+{"session_id":"5f0e7f77-46b3-4c54-9420-4b1d03e19749","transcript_path":"/tmp/tmpz2y8hrwn/home/.claude/projects/-tmp-tmpz2y8hrwn-repo/5f0e7f77-46b3-4c54-9420-4b1d03e19749.jsonl","cwd":"/tmp/tmpz2y8hrwn/repo","prompt_id":"a2581c0d-0dbe-481f-a9a1-bfdd5c623d0a","permission_mode":"dontAsk","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"mytool run --help main | mytool run"},"tool_use_id":"toolu_permlens"}
+

@@ -1,0 +1,18 @@
+id: random-356
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(mytool * x)
+      - Bash(rm -f main*)
+mode: acceptEdits
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: mytool --help -f main && curl -f
+expect: null

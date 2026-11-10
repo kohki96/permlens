@@ -1,0 +1,2 @@
+{"session_id":"296e58b5-65fe-449e-b0be-32c5d1513bd2","transcript_path":"/tmp/tmpff64aypa/home/.claude/projects/-tmp-tmpff64aypa-repo/296e58b5-65fe-449e-b0be-32c5d1513bd2.jsonl","cwd":"/tmp/tmpff64aypa/repo","prompt_id":"dccaeeb8-34eb-4b62-91b7-d5629348ccae","permission_mode":"default","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"cat main a.txt run && npm run"},"tool_use_id":"toolu_permlens"}
+

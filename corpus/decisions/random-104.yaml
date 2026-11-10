@@ -1,0 +1,21 @@
+id: random-104
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(ls run .env *)
+      - Bash(rm -f run)
+      deny:
+      - Bash(npm * x)
+      - Bash(mytool)
+mode: acceptEdits
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: npm
+expect: null

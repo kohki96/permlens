@@ -1,0 +1,18 @@
+id: random-214
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(ls main *)
+      - Bash(echo a.txt *)
+mode: dontAsk
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: cat --help push test; echo push run a.txt
+expect: null

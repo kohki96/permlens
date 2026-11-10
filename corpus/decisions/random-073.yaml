@@ -1,0 +1,20 @@
+id: random-073
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(mytool * x)
+      - Bash(mytool:*)
+      deny:
+      - Bash(echo run x push *)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: npm x push -f
+expect: null

@@ -1,0 +1,20 @@
+id: random-476
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(npm test a.txt*)
+      deny:
+      - Bash(curl*)
+      - Bash(npm * x)
+mode: acceptEdits
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: ls push run .env | rm x main
+expect: null

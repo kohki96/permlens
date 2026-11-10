@@ -1,0 +1,18 @@
+id: random-147
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      ask:
+      - Bash(ls*)
+      - Bash(mytool --help)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: git --help run a.txt
+expect: null

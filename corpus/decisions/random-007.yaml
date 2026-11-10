@@ -1,0 +1,17 @@
+id: random-007
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      deny:
+      - Bash(npm * x)
+mode: dontAsk
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: echo --help; npm x a.txt run
+expect: null

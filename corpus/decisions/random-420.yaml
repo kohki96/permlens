@@ -1,0 +1,21 @@
+id: random-420
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      ask:
+      - Bash(cat:*)
+      - Bash(npm*)
+      deny:
+      - Bash(npm * x)
+      - Bash(git:*)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: ls run --help test; cat
+expect: null

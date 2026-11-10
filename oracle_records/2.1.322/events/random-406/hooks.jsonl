@@ -1,0 +1,2 @@
+{"session_id":"2aa0757e-a084-4f4c-bc6b-4a938cbb0319","transcript_path":"/tmp/tmpospqrp9p/home/.claude/projects/-tmp-tmpospqrp9p-repo/2aa0757e-a084-4f4c-bc6b-4a938cbb0319.jsonl","cwd":"/tmp/tmpospqrp9p/repo","prompt_id":"39f84191-a425-4afb-995a-fc5dc1cf7e48","permission_mode":"bypassPermissions","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"rm x --help push; ls a.txt .env -f"},"tool_use_id":"toolu_permlens"}
+

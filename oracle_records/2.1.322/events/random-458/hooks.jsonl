@@ -1,0 +1,2 @@
+{"session_id":"9e43062b-7139-4f33-8c93-51088357db77","transcript_path":"/tmp/tmp5mxvozfm/home/.claude/projects/-tmp-tmp5mxvozfm-repo/9e43062b-7139-4f33-8c93-51088357db77.jsonl","cwd":"/tmp/tmp5mxvozfm/repo","prompt_id":"c06034d8-04fc-4f1e-ad82-b30439857e9f","permission_mode":"default","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"rm .env test -f && cat test"},"tool_use_id":"toolu_permlens"}
+

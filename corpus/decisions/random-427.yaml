@@ -1,0 +1,24 @@
+id: random-427
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(git * x)
+      - Bash(npm run main a.txt)
+      ask:
+      - Bash(curl:*)
+      - Bash(cat test -f a.txt *)
+      deny:
+      - Bash(mytool)
+      - Bash(cat:*)
+mode: bypassPermissions
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: mytool run main x; cat
+expect: null

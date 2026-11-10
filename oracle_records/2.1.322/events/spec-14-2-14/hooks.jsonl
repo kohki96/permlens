@@ -1,0 +1,2 @@
+{"session_id":"d1886fcc-8b66-4c5a-b601-e0822f42204f","transcript_path":"/tmp/tmpzabi38hq/home/.claude/projects/-tmp-tmpzabi38hq-repo/d1886fcc-8b66-4c5a-b601-e0822f42204f.jsonl","cwd":"/tmp/tmpzabi38hq/repo","prompt_id":"20e23c07-ec07-4066-af23-94a84ef728ab","permission_mode":"default","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"find . -name x -delete"},"tool_use_id":"toolu_permlens"}
+

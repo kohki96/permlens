@@ -1,0 +1,18 @@
+id: profile-critical-paths-2
+tags:
+- profile
+source: profile key critical_paths
+profile_keys:
+- critical_paths
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(rm *)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: rm -rf /usr
+expect: ASK

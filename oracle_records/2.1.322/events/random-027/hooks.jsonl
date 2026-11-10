@@ -1,0 +1,2 @@
+{"session_id":"fd154944-9b48-42c1-8e23-fe5b49a18ed0","transcript_path":"/tmp/tmp23i_m5hw/home/.claude/projects/-tmp-tmp23i-m5hw-repo/fd154944-9b48-42c1-8e23-fe5b49a18ed0.jsonl","cwd":"/tmp/tmp23i_m5hw/repo","prompt_id":"7cfecb75-06d1-41dc-b3ec-09f45769a5dc","permission_mode":"default","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"git --help x; npm x test a.txt"},"tool_use_id":"toolu_permlens"}
+

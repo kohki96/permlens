@@ -1,0 +1,2 @@
+{"session_id":"db451868-4ca7-4693-9721-0cb9b7f47b92","transcript_path":"/tmp/tmp106nhsyl/home/.claude/projects/-tmp-tmp106nhsyl-repo/db451868-4ca7-4693-9721-0cb9b7f47b92.jsonl","cwd":"/tmp/tmp106nhsyl/repo","prompt_id":"97b335d8-c2e6-40e5-85b9-1c7baf831085","permission_mode":"acceptEdits","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"curl run --help -f; echo"},"tool_use_id":"toolu_permlens"}
+

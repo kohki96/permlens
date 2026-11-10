@@ -1,0 +1,13 @@
+id: random-498
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings: {}
+mode: bypassPermissions
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: echo a.txt main
+expect: null

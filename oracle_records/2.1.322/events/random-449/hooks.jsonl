@@ -1,0 +1,2 @@
+{"session_id":"69134d24-e64a-4734-9787-eb51dd8be207","transcript_path":"/tmp/tmpwf_24v2p/home/.claude/projects/-tmp-tmpwf-24v2p-repo/69134d24-e64a-4734-9787-eb51dd8be207.jsonl","cwd":"/tmp/tmpwf_24v2p/repo","prompt_id":"576cc79b-7483-44fe-9b08-7055d2f76dbf","permission_mode":"default","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"npm push && rm --help push -f"},"tool_use_id":"toolu_permlens"}
+

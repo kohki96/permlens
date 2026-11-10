@@ -1,0 +1,21 @@
+id: random-468
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      ask:
+      - Bash(ls:*)
+      - Bash(mytool:*)
+      deny:
+      - Bash(ls * x)
+      - Bash(mytool *)
+mode: bypassPermissions
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: ls a.txt run | ls a.txt
+expect: null

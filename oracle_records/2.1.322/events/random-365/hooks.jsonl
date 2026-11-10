@@ -1,0 +1,2 @@
+{"session_id":"411a18ca-248a-441b-9146-3e853e4a7b24","transcript_path":"/tmp/tmpehwwqte1/home/.claude/projects/-tmp-tmpehwwqte1-repo/411a18ca-248a-441b-9146-3e853e4a7b24.jsonl","cwd":"/tmp/tmpehwwqte1/repo","prompt_id":"48dd0b36-1d06-424e-8073-6a53b906c669","permission_mode":"default","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"curl a.txt run main && cat -f .env"},"tool_use_id":"toolu_permlens"}
+

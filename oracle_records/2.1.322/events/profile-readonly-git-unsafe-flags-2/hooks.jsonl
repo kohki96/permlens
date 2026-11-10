@@ -1,0 +1,2 @@
+{"session_id":"f3ffdbfb-2ff0-4962-b0c3-1c799d1ccb80","transcript_path":"/tmp/tmpazwv_zsk/home/.claude/projects/-tmp-tmpazwv-zsk-repo/f3ffdbfb-2ff0-4962-b0c3-1c799d1ccb80.jsonl","cwd":"/tmp/tmpazwv_zsk/repo","prompt_id":"c17a982c-7b08-42e7-87e8-1ba04396df43","permission_mode":"default","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"git diff --output=out"},"tool_use_id":"toolu_permlens"}
+

@@ -1,0 +1,19 @@
+id: random-060
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(cat * x)
+      deny:
+      - Bash(curl:*)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: curl x push | rm test --help
+expect: null

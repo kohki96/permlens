@@ -1,0 +1,20 @@
+id: random-380
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      ask:
+      - Bash(mytool test a.txt x *)
+      deny:
+      - Bash(ls * x)
+      - Bash(npm:*)
+mode: bypassPermissions
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: curl run | echo test .env --help
+expect: null

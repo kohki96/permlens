@@ -1,0 +1,17 @@
+id: random-139
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      ask:
+      - Bash(cat:*)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: git a.txt && npm -f x a.txt
+expect: null

@@ -1,0 +1,2 @@
+{"session_id":"9cf2c6cd-6563-4345-8e33-524d88790a14","transcript_path":"/tmp/tmp9k257eb0/home/.claude/projects/-tmp-tmp9k257eb0-repo/9cf2c6cd-6563-4345-8e33-524d88790a14.jsonl","cwd":"/tmp/tmp9k257eb0/repo","prompt_id":"c6ac68ad-f4aa-48fb-8448-ab2becb5d176","permission_mode":"default","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"rm push; echo test --help"},"tool_use_id":"toolu_permlens"}
+

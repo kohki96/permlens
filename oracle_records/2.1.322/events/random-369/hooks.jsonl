@@ -1,0 +1,2 @@
+{"session_id":"8cc30b20-8a38-4a80-b5f4-87774804a400","transcript_path":"/tmp/tmply_vva2q/home/.claude/projects/-tmp-tmply-vva2q-repo/8cc30b20-8a38-4a80-b5f4-87774804a400.jsonl","cwd":"/tmp/tmply_vva2q/repo","prompt_id":"55bcc895-4b25-4243-a507-8497299f3490","permission_mode":"default","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"npm a.txt"},"tool_use_id":"toolu_permlens"}
+

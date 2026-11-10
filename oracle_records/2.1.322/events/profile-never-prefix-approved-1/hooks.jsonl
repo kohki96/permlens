@@ -1,0 +1,2 @@
+{"session_id":"6c57b5c0-cea9-47b5-86a7-6aee00b2eed6","transcript_path":"/tmp/tmpa36rsanc/home/.claude/projects/-tmp-tmpa36rsanc-repo/6c57b5c0-cea9-47b5-86a7-6aee00b2eed6.jsonl","cwd":"/tmp/tmpa36rsanc/repo","prompt_id":"a3ea464c-73bf-41a6-9e7b-b942a3b5f960","permission_mode":"default","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"setsid mytool"},"tool_use_id":"toolu_permlens"}
+

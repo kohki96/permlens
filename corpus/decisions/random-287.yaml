@@ -1,0 +1,23 @@
+id: random-287
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(npm main test *)
+      - Bash(ls:*)
+      ask:
+      - Bash(git --help -f test*)
+      - Bash(npm * x)
+      deny:
+      - Bash(cat * x)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: npm a.txt --help -f
+expect: null

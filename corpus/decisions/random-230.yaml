@@ -1,0 +1,20 @@
+id: random-230
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(npm run*)
+      ask:
+      - Bash(npm * x)
+      - Bash(cat --help *)
+mode: bypassPermissions
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: npm
+expect: null

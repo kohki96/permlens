@@ -1,0 +1,17 @@
+id: random-079
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      deny:
+      - Bash(ls)
+mode: dontAsk
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: ls --help && mytool --help a.txt
+expect: null

@@ -1,0 +1,18 @@
+id: random-099
+tags:
+- random
+source: random grammar (seed 20261111)
+profile_keys: []
+settings:
+  user:
+    permissions:
+      deny:
+      - Bash(curl * x)
+      - Bash(git -f)
+mode: bypassPermissions
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: npm run .env; echo main x push
+expect: null

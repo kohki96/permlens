@@ -1,0 +1,2 @@
+{"session_id":"21a66383-0cb7-4d10-a2b2-edee5fc2d4a7","transcript_path":"/tmp/tmpclyvqi1_/home/.claude/projects/-tmp-tmpclyvqi1--repo/21a66383-0cb7-4d10-a2b2-edee5fc2d4a7.jsonl","cwd":"/tmp/tmpclyvqi1_/repo","prompt_id":"eadd08f3-9cae-4c33-9a13-7c49374f48b8","permission_mode":"default","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"FOO=1 npm test"},"tool_use_id":"toolu_permlens"}
+

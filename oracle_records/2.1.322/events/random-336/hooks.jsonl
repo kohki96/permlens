@@ -1,0 +1,2 @@
+{"session_id":"eaf462ca-f095-4123-9f05-c3282f0b120a","transcript_path":"/tmp/tmpfcht1ujd/home/.claude/projects/-tmp-tmpfcht1ujd-repo/eaf462ca-f095-4123-9f05-c3282f0b120a.jsonl","cwd":"/tmp/tmpfcht1ujd/repo","prompt_id":"d9a9a22b-0c40-4e88-9c0b-88369569a386","permission_mode":"dontAsk","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"curl a.txt && curl run -f"},"tool_use_id":"toolu_permlens"}
+

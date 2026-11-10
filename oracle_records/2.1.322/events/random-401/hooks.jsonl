@@ -1,0 +1,2 @@
+{"session_id":"313c2783-29ec-448f-b83c-a5438b6eb72c","transcript_path":"/tmp/tmpu6wsros8/home/.claude/projects/-tmp-tmpu6wsros8-repo/313c2783-29ec-448f-b83c-a5438b6eb72c.jsonl","cwd":"/tmp/tmpu6wsros8/repo","prompt_id":"29011e57-bd8e-4d19-84b2-7485af968488","permission_mode":"default","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"mytool --help test .env"},"tool_use_id":"toolu_permlens"}
+

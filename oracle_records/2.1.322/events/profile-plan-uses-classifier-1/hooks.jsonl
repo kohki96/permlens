@@ -1,0 +1,2 @@
+{"session_id":"5750c1f0-541d-4515-86d3-fcbc14e06c48","transcript_path":"/tmp/tmpwn1fdbly/home/.claude/projects/-tmp-tmpwn1fdbly-repo/5750c1f0-541d-4515-86d3-fcbc14e06c48.jsonl","cwd":"/tmp/tmpwn1fdbly/repo","prompt_id":"185f25b1-2aa1-477f-b971-7b25588efaf4","permission_mode":"plan","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Read","tool_input":{"file_path":"/tmp/tmpwn1fdbly/repo/README.md"},"tool_use_id":"toolu_permlens"}
+

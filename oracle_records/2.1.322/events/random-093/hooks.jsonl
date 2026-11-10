@@ -1,0 +1,2 @@
+{"session_id":"8737398e-bcf1-4287-88e6-d2623cadcaf4","transcript_path":"/tmp/tmpt4fonual/home/.claude/projects/-tmp-tmpt4fonual-repo/8737398e-bcf1-4287-88e6-d2623cadcaf4.jsonl","cwd":"/tmp/tmpt4fonual/repo","prompt_id":"9089424d-adec-4265-84d9-52615adfd9ea","permission_mode":"default","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"git a.txt | git a.txt"},"tool_use_id":"toolu_permlens"}
+

@@ -1,0 +1,20 @@
+id: profile-read-deny-blocks-edit-1
+tags:
+- profile
+source: profile key read_deny_blocks_edit
+profile_keys:
+- read_deny_blocks_edit
+settings:
+  user:
+    permissions:
+      deny:
+      - Read(./.env)
+      allow:
+      - Edit
+mode: default
+surface: cli
+call:
+  tool: Edit
+  args:
+    file_path: .env
+expect: DENY

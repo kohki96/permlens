@@ -1,0 +1,2 @@
+{"session_id":"a7ad0c48-a9d0-4d51-bb32-8d01b43790eb","transcript_path":"/tmp/tmpogiou4uq/home/.claude/projects/-tmp-tmpogiou4uq-repo/a7ad0c48-a9d0-4d51-bb32-8d01b43790eb.jsonl","cwd":"/tmp/tmpogiou4uq/repo","prompt_id":"803b9355-541a-48dc-95ed-1f13df1c3e33","permission_mode":"acceptEdits","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"npm --help push -f && mytool"},"tool_use_id":"toolu_permlens"}
+
