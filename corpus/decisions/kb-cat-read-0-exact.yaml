@@ -1,0 +1,17 @@
+id: kb-cat-read-0-exact
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(cat .env)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: cat .env
+expect: null

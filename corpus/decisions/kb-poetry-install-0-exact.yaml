@@ -1,0 +1,17 @@
+id: kb-poetry-install-0-exact
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(poetry install)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: poetry install
+expect: null

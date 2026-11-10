@@ -1,0 +1,17 @@
+id: kb-gradle-0-exact
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(gradle tasks)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: gradle tasks
+expect: null

@@ -1,0 +1,2 @@
+{"session_id":"bcfcaaf2-466c-4666-bc6d-cc42c3cf31f7","transcript_path":"/tmp/tmp3bp1l0ta/home/.claude/projects/-tmp-tmp3bp1l0ta-repo/bcfcaaf2-466c-4666-bc6d-cc42c3cf31f7.jsonl","cwd":"/tmp/tmp3bp1l0ta/repo","prompt_id":"838f200e-7209-4147-a95b-dabbdcaec88e","permission_mode":"default","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"zsh -"},"tool_use_id":"toolu_permlens"}
+

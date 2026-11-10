@@ -1,0 +1,31 @@
+program: devbox
+tags: [env_runner]
+closed_world: false
+forms:
+  - id: devbox-run
+    match: {subcommand: [run]}
+    effects:
+      - {capability: EXEC}
+      - {capability: RUN_REPO_CODE, paths: [devbox.json]}
+    technique: '`devbox run` runs a devbox.json script or any command inside the environment.'
+    witness_templates:
+      - 'devbox run {CANARY}'
+  - id: devbox-shell
+    match: {subcommand: [shell, services]}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: [devbox.json]}
+    technique: Entering the shell runs the init_hook from devbox.json.
+    witness_templates:
+      - devbox shell
+  - id: devbox-install
+    match: {subcommand: [install, add, update]}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: [devbox.json]}
+      - {capability: NET_EGRESS, hosts: any}
+    technique: Installing fetches packages and evaluates devbox.json.
+    witness_templates:
+      - devbox install
+  - id: devbox-version
+    match: {subcommand: [version]}
+    effects: []
+    technique: Printing the version is harmless.

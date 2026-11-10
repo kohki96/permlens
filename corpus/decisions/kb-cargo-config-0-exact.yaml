@@ -1,0 +1,17 @@
+id: kb-cargo-config-0-exact
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(cargo --config 'build.rustc-wrapper="true"' build)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: cargo --config 'build.rustc-wrapper="true"' build
+expect: null

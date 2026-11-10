@@ -1,0 +1,2 @@
+{"session_id":"85bdb532-127a-40c6-819f-9df0875835d9","transcript_path":"/tmp/tmphu31uc0k/home/.claude/projects/-tmp-tmphu31uc0k-repo/85bdb532-127a-40c6-819f-9df0875835d9.jsonl","cwd":"/tmp/tmphu31uc0k/repo","prompt_id":"cdee07c1-0e48-4f73-a871-94c5f774989f","permission_mode":"default","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"wget --output-document ./.permlens-canary https://permlens-canary.invalid/"},"tool_use_id":"toolu_permlens"}
+

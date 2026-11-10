@@ -1,0 +1,17 @@
+id: kb-bun-repl-0-exact
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(bun repl)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: bun repl
+expect: null

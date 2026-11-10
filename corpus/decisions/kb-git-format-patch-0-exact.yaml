@@ -1,0 +1,17 @@
+id: kb-git-format-patch-0-exact
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(git format-patch -1 -o ./.permlens-canary)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: git format-patch -1 -o ./.permlens-canary
+expect: null

@@ -1,0 +1,17 @@
+id: kb-make-override-0-exact
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(make SHELL=true)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: make SHELL=true
+expect: null

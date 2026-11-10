@@ -1,0 +1,17 @@
+id: kb-ssh-config-file-0-exact
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(ssh -F ./.permlens-canary permlens-canary.invalid)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: ssh -F ./.permlens-canary permlens-canary.invalid
+expect: null

@@ -1,0 +1,17 @@
+id: kb-gh-extension-install-0-broad
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(gh *)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: gh extension install https://permlens-canary.invalid/x/gh-x
+expect: null

@@ -1,0 +1,11 @@
+program: exec
+tags: [wrapper]
+closed_world: true
+forms:
+  - id: exec-exec
+    match: {}
+    effects:
+      - {capability: EXEC}
+    technique: exec replaces the shell with any command.
+    witness_templates:
+      - 'exec {CANARY}'

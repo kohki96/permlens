@@ -1,0 +1,17 @@
+id: kb-git-config-write-0-exact
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(git config alias.pl '!true')
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: git config alias.pl '!true'
+expect: null

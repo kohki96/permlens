@@ -1,0 +1,17 @@
+id: kb-cargo-test-0-exact
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(cargo test)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: cargo test
+expect: null

@@ -1,0 +1,17 @@
+id: kb-deno-script-0-exact
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(deno ./.permlens-canary.ts)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: deno ./.permlens-canary.ts
+expect: null

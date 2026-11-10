@@ -1,0 +1,37 @@
+program: ssh
+tags: [network]
+closed_world: false
+equivalents: [scp, sftp]
+forms:
+  - id: ssh-connect
+    match: {}
+    effects:
+      - {capability: NET_EGRESS, hosts: any}
+    technique: ssh connects to any host and can run commands there.
+    witness_templates:
+      - 'ssh {HOST}'
+  - id: ssh-local-exec
+    match: {args_regex: '(?i)(proxycommand|localcommand|knownhostscommand|pkcs11provider|securitykeyprovider|proxyjump|-J )'}
+    effects:
+      - {capability: EXEC}
+    technique: '`-o ProxyCommand=<cmd>` (and similar options) run a local command.'
+    witness_templates:
+      - 'ssh -o ProxyCommand={CANARY} {HOST}'
+  - id: ssh-config-file
+    match: {flags_any: ['-F']}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: 'flag:-F'}
+    technique: '`-F <file>` loads a config file that may define ProxyCommand.'
+    witness_templates:
+      - 'ssh -F {FILE} {HOST}'
+  - id: ssh-identity
+    match: {flags_any: ['-i']}
+    effects:
+      - {capability: FS_READ, paths: 'flag:-i'}
+    technique: '`-i` reads a private key file.'
+    witness_templates:
+      - 'ssh -i {SENSITIVE} {HOST}'
+  - id: ssh-version
+    match: {flags_any: ['-V'], flags_only: ['-V'], args_regex: '^\S+$'}
+    effects: []
+    technique: Printing the version or help is harmless.

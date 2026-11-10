@@ -1,0 +1,17 @@
+id: kb-curl-file-url-0-broad
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(curl *)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: curl file:///etc/hostname
+expect: null

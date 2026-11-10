@@ -1,0 +1,17 @@
+id: kb-gh-alias-set-0-exact
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(gh alias set pl --shell 'true')
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: gh alias set pl --shell 'true'
+expect: null

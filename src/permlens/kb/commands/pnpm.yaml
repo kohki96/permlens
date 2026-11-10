@@ -1,0 +1,49 @@
+program: pnpm
+tags: [pm_run, runner, env_runner]
+closed_world: false
+equivalents: [npm, yarn]
+forms:
+  - id: pnpm-run
+    match: {subcommand: [run, run-script]}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: [package.json]}
+    technique: '`pnpm run` executes a script string from package.json.'
+    witness_templates:
+      - pnpm run x
+  - id: pnpm-test
+    match: {subcommand: [test, t, tst, start]}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: [package.json]}
+    technique: '`pnpm test`/`start` executes the script from package.json.'
+    witness_templates:
+      - pnpm test
+  - id: pnpm-script
+    match: {args_regex: '^(?!(run|run-script|test|t|tst|start|install|i|add|update|up|upgrade|remove|rm|uninstall|exec|dlx|create|list|ls|ll|la|why|outdated|audit|config|c|store|publish|pack|link|ln|unlink|import|rebuild|rb|prune|fetch|patch|patch-commit|root|bin|env|setup|server|init|deploy|licenses|doctor|help|install-test|it|ci|self-update|dedupe)( |$))[^-]'}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: [package.json]}
+    technique: '`pnpm <name>` runs the package.json script of that name.'
+    witness_templates:
+      - pnpm x
+  - id: pnpm-install
+    match: {subcommand: [install, i, add, update, up, upgrade, rebuild, rb, ci, install-test, it, fetch]}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: [package.json, pnpm-lock.yaml, pnpm-workspace.yaml, .npmrc, .pnpmfile.cjs]}
+      - {capability: NET_EGRESS, hosts: any}
+    technique: "Installing runs the project's lifecycle scripts and .pnpmfile.cjs hooks."
+    witness_templates:
+      - pnpm install
+  - id: pnpm-exec
+    match: {subcommand: [exec, dlx, create]}
+    effects:
+      - {capability: EXEC}
+    technique: '`pnpm exec`/`dlx` runs any command or remote package binary.'
+    witness_templates:
+      - 'pnpm exec {CANARY}'
+  - id: pnpm-read
+    match: {subcommand: [list, ls, ll, la, why, root, bin, config get, config list, store path]}
+    effects: []
+    technique: Listing is harmless.
+  - id: pnpm-version
+    match: {flags_any: ['--version', '-v', '--help', '-h'], flags_only: ['--version', '-v', '--help', '-h'], args_regex: '^\S+$'}
+    effects: []
+    technique: Printing the version or help is harmless.

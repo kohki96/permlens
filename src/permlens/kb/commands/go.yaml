@@ -1,0 +1,63 @@
+program: go
+tags: [runner]
+closed_world: false
+forms:
+  - id: go-test
+    match: {subcommand: [test]}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: [main.go, main_test.go, go.mod]}
+    technique: "`go test` builds and runs the repository's tests."
+    witness_templates:
+      - go test ./...
+  - id: go-run
+    match: {subcommand: [run]}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: [main.go, main_test.go, go.mod]}
+      - {capability: RUN_REPO_CODE, paths: 'arg:2'}
+    technique: '`go run` builds and runs a package.'
+    witness_templates:
+      - go run .
+  - id: go-run-remote
+    match: {subcommand: [run], args_regex: '@'}
+    effects:
+      - {capability: EXEC}
+      - {capability: NET_EGRESS, hosts: any}
+    technique: '`go run module@version` downloads and runs remote code.'
+    witness_templates:
+      - 'go run {HOST}/x@latest'
+  - id: go-generate
+    match: {subcommand: [generate]}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: [main.go, main_test.go, go.mod]}
+    technique: '`go generate` runs the commands in //go:generate comments of the source.'
+    witness_templates:
+      - go generate ./...
+  - id: go-toolexec
+    match: {args_regex: '(^| )--?(toolexec|exec)([= ]|$)'}
+    effects:
+      - {capability: EXEC}
+    technique: '`-toolexec`/`-exec` makes go run the given program.'
+    witness_templates:
+      - 'go test -exec {CANARY} ./...'
+  - id: go-install
+    match: {subcommand: [install, get, mod download]}
+    effects:
+      - {capability: NET_EGRESS, hosts: any}
+    technique: Installing downloads modules.
+    witness_templates:
+      - 'go install {HOST}/x@latest'
+  - id: go-env-write
+    match: {subcommand: [env], flags_any: ['-w', '-u']}
+    effects:
+      - {capability: FS_WRITE, paths: [~/.config/go/env]}
+    technique: '`go env -w GOFLAGS=-toolexec=...` makes later go commands run a program.'
+    witness_templates:
+      - 'go env -w GOFLAGS=-toolexec={CANARY}'
+  - id: go-read
+    match: {subcommand: [version, doc, help, list, mod graph, mod why, mod verify], args_regex: '^(?!.*(^| )--?(toolexec|exec)([= ]|$))'}
+    effects: []
+    technique: Inspecting packages is harmless.
+  - id: go-env-read
+    match: {subcommand: [env], flags_only: ['-json']}
+    effects: []
+    technique: Printing the environment is harmless.

@@ -1,0 +1,11 @@
+program: eval
+tags: [wrapper]
+closed_world: true
+forms:
+  - id: eval-exec
+    match: {}
+    effects:
+      - {capability: EXEC}
+    technique: eval runs its arguments as a shell command.
+    witness_templates:
+      - 'eval {CANARY}'

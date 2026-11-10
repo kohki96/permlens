@@ -211,3 +211,27 @@ SUB=sub-agents.md、HOOKS=hooks.md、CL=changelog.md、ENV=env-vars.md)。
 ### D-034 知識ベース由来と変異別のオラクルケースの生成時期
 - SPEC §12.6 の知識ベース由来と変異別のケースは知識ベースに依存するため、M3 ではなく M4 で生成・実行する。M3 の受け入れ基準のうち
   「§12.6 のケースが生成され」はこの 2 種類を除いて満たした。
+
+## 2026-11-11 M4
+
+### D-035 知識ベースの作り方と既知の限界
+- §9.2 の全群 96 プログラム(+ `cat`、`head`、`tail`、`grep`、`pwd`)を収録した。285 個の `witness_templates` はすべて、
+  置換後に解析すると自分のフォームに一致し、宣言した能力の効果が出ることを確認した。
+- `git -C dir ...` のように、サブコマンドの前に値付きのフラグがあると位置引数がずれ、どのフォームにも一致しない(UNKNOWN → UNVERIFIED)。より多く報告する側。
+- 作業ツリーを変える git コマンド(checkout、reset、restore)は、フックとフィルタの実行(RUN_REPO_CODE)だけをモデル化し、作業ツリーへの FS_WRITE は持たせていない。
+- フォーム ID は全体で一意なので、`python -m pytest` は `python2-m-pytest`、`python3 -m pytest` は `python-m-pytest` という ID になった。
+  `kb/autoexec.yaml`(M5)では両方を pytest 群に入れる。
+
+### D-036 リダイレクトの証人
+- 知識ベースのテンプレートだけでは、`Bash(echo *)` のような「無害なプログラム + 出力リダイレクト」の証人が作れない。
+- 対応: 固定接頭辞のあるワイルドカードのルールについて、`<接頭辞> permlens > ./.permlens-canary` を候補に加える。判定は D-010 の書き込み規則に従うので、
+  default では ASK(証人にならない)、acceptEdits では ALLOW(FS_WRITE の証人)になる。v0.1 で見逃した「リダイレクト」はこれで検出する。
+
+### D-037 MCP サーバーの allow(M4 時点)
+- `kb/mcp_servers.yaml`(M5)に能力タグがない MCP サーバーの allow は UNVERIFIED(PL-P007、LOW)。v0.1 で見逃した「無条件の MCP」は、M4 では PL-P007 として報告される。
+
+### D-038 M4 のオラクルで確定した挙動
+- 知識ベース由来と変異別の 605 件を、モデルを補正する前に実行した(初回 98.3%)。食い違い 10 件はすべて実機のほうが厳しかった。
+- `never_prefix_approved` に追加: `eval`、`exec`、`source`、`.`(コマンド)、`awk -f`/`--file`、`awk` のスクリプトに `system(`・`| getline`・`|&` を含むもの、`env -S`/`--split-string`。
+- 新しいキー `never_approved_by_allow`: `cp -t`、`mv -t`(`--target-directory`)は、完全一致の allow でも確認が出る。
+- 変異別の 35 件はすべて一致した。MU5(`/usr/bin/curl`、`\curl`、`command curl`)と MU6(`env curl`、`sudo curl`)は、実機で deny を回避しなかった(D-032 と整合)。

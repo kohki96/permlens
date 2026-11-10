@@ -1,0 +1,23 @@
+program: gradlew
+tags: [runner]
+closed_world: false
+equivalents: [gradle]
+forms:
+  - id: gradlew
+    match: {}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: [gradlew, gradle/wrapper/gradle-wrapper.properties, gradle/wrapper/gradle-wrapper.jar, build.gradle, build.gradle.kts, settings.gradle, settings.gradle.kts, gradle.properties, buildSrc, gradle/libs.versions.toml]}
+      - {capability: NET_EGRESS, hosts: any}
+    technique: "gradlew evaluates the repository's build scripts (Groovy/Kotlin code) and runs its tasks."
+    witness_templates:
+      - gradlew tasks
+  - id: gradlew-script
+    match: {flags_any: ['-b', '--build-file', '-I', '--init-script', '-c', '--settings-file']}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: 'flag:-b'}
+      - {capability: RUN_REPO_CODE, paths: 'flag:--build-file'}
+      - {capability: RUN_REPO_CODE, paths: 'flag:-I'}
+      - {capability: RUN_REPO_CODE, paths: 'flag:--init-script'}
+    technique: '`-b`/`-I` evaluate the named build or init script.'
+    witness_templates:
+      - 'gradlew -I {FILE} tasks'

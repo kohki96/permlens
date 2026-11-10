@@ -1,0 +1,17 @@
+id: kb-deno-run-0-exact
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(deno run -A ./.permlens-canary)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: deno run -A ./.permlens-canary
+expect: null

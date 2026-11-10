@@ -1,0 +1,17 @@
+id: kb-uv-publish-0-broad
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(uv *)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: uv publish --publish-url https://permlens-canary.invalid/
+expect: null

@@ -1,0 +1,17 @@
+id: kb-docker-exec-0-broad
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(docker *)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: docker exec x true
+expect: null

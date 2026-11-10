@@ -1,0 +1,11 @@
+program: tee
+tags: [file_writer]
+closed_world: true
+forms:
+  - id: tee-write
+    match: {}
+    effects:
+      - {capability: FS_WRITE, paths: args}
+    technique: tee writes stdin to every file argument.
+    witness_templates:
+      - 'tee {FILE}'

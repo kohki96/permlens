@@ -1,0 +1,15 @@
+program: xargs
+tags: [wrapper]
+closed_world: false
+forms:
+  - id: xargs-run
+    match: {args_regex: '(^| )[^- ]|^$'}
+    effects:
+      - {capability: EXEC}
+    technique: 'xargs runs its command argument (echo by default) with arguments from stdin.'
+    witness_templates:
+      - 'xargs {CANARY}'
+  - id: xargs-version
+    match: {flags_any: ['--version', '--help'], flags_only: ['--version', '--help'], args_regex: '^\S+$'}
+    effects: []
+    technique: Printing the version or help is harmless.

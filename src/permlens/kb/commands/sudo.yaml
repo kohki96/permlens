@@ -1,0 +1,15 @@
+program: sudo
+tags: [wrapper]
+closed_world: false
+forms:
+  - id: sudo-exec
+    match: {args_regex: '^(?!(-[lvkK]|-ll|--list|--validate|--reset-timestamp|--remove-timestamp|-V|--version|-h|--help)$)'}
+    effects:
+      - {capability: EXEC}
+    technique: 'sudo runs any command, as root by default.'
+    witness_templates:
+      - 'sudo {CANARY}'
+  - id: sudo-info
+    match: {args_regex: '^(-[lvkK]|-ll|--list|--validate|--reset-timestamp|--remove-timestamp|-V|--version|-h|--help)$'}
+    effects: []
+    technique: Listing privileges or resetting the timestamp.

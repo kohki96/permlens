@@ -1,0 +1,17 @@
+id: kb-mv-move-0-broad
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(mv *)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: mv .env ./.permlens-canary
+expect: null

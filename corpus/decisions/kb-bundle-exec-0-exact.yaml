@@ -1,0 +1,17 @@
+id: kb-bundle-exec-0-exact
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(bundle exec true)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: bundle exec true
+expect: null

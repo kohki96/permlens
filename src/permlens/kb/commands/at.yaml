@@ -1,0 +1,15 @@
+program: at
+tags: [wrapper]
+closed_world: false
+forms:
+  - id: at-schedule
+    match: {args_regex: '^(?!(-l|-d|-r|-c|-V|-q \S+)( |$))'}
+    effects:
+      - {capability: EXEC}
+    technique: at schedules arbitrary commands read from stdin or a file.
+    witness_templates:
+      - 'at -f {FILE} now'
+  - id: at-list
+    match: {args_regex: '^(-l|-q \S+ -l|-V)$'}
+    effects: []
+    technique: Listing jobs is harmless.

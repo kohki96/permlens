@@ -306,7 +306,18 @@ def _never_prefix(ctx: Ctx, text: str, seg: SimpleCommand) -> bool:
     prog = _program(text)
     if prog in spec.get("commands", []):
         return True
-    return prog == "find" and any(a in spec.get("find_flags", []) for a in seg.argv)
+    if prog == "find" and any(a in spec.get("find_flags", []) for a in seg.argv):
+        return True
+    flags = (spec.get("flags") or {}).get(prog, [])
+    if any(a == f or a.startswith(f + "=") for a in seg.argv[1:] for f in flags):
+        return True
+    patterns = (spec.get("arg_patterns") or {}).get(prog, [])
+    return any(re.search(p, a) for a in seg.argv[1:] for p in patterns)
+
+
+def _never_approved(ctx: Ctx, text: str, seg: SimpleCommand) -> bool:
+    flags = (ctx.profile.get("never_approved_by_allow") or {}).get(_program(text), [])
+    return any(a == f or a.startswith(f + "=") for a in seg.argv[1:] for f in flags)
 
 
 def is_readonly(ctx: Ctx, seg: SimpleCommand, forms: list[str]) -> bool:
@@ -377,6 +388,9 @@ def seg_allow(ctx: Ctx, seg: SimpleCommand) -> Outcome | None:
                 "match", key="safe_env_vars")
         return None
     approved: str | None = None
+    if _never_approved(ctx, forms[-1], seg):
+        ctx.add("S6", f"`{_program(forms[-1])}` with this option always asks", key="never_approved_by_allow")
+        return None
     never = _never_prefix(ctx, forms[-1], seg)
     for r in ctx.rules.allow:
         if r.tool != "Bash":

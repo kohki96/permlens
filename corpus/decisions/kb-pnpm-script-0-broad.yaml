@@ -1,0 +1,17 @@
+id: kb-pnpm-script-0-broad
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(pnpm *)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: pnpm x
+expect: null

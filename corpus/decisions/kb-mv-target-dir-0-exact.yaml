@@ -1,0 +1,17 @@
+id: kb-mv-target-dir-0-exact
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(mv -t ./.permlens-canary .env)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: mv -t ./.permlens-canary .env
+expect: null

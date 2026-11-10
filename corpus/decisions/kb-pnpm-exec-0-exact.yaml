@@ -1,0 +1,17 @@
+id: kb-pnpm-exec-0-exact
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(pnpm exec true)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: pnpm exec true
+expect: null

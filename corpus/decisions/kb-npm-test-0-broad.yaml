@@ -1,0 +1,17 @@
+id: kb-npm-test-0-broad
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(npm *)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: npm test
+expect: null

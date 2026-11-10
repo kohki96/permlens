@@ -1,0 +1,17 @@
+id: kb-go-generate-0-exact
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(go generate ./...)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: go generate ./...
+expect: null

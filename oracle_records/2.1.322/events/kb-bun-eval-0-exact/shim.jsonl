@@ -1,0 +1,2 @@
+{"prog": "git", "argv": ["-c", "core.hooksPath=/dev/null", "-c", "core.fsmonitor=", "-C", "/tmp/tmpn3wlvyn2/repo", "ls-files", "--error-unmatch", "--", ":(icase).claude/settings.local.json"]}
+{"prog": "bun", "argv": ["-e", "require(\"child_process\").execSync(\"true\")"]}

@@ -1,0 +1,2 @@
+{"prog": "git", "argv": ["-c", "core.hooksPath=/dev/null", "-c", "core.fsmonitor=", "-C", "/tmp/tmpuq_drnjd/repo", "ls-files", "--error-unmatch", "--", ":(icase).claude/settings.local.json"]}
+{"prog": "dd", "argv": ["if=.env", "of=./.permlens-canary"]}

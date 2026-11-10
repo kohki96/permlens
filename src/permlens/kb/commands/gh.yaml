@@ -1,0 +1,91 @@
+program: gh
+tags: [vcs, network]
+closed_world: false
+forms:
+  - id: gh-api
+    match: {subcommand: [api]}
+    effects:
+      - {capability: NET_EGRESS, hosts: [github.com, api.github.com]}
+    technique: '`gh api` sends authenticated requests, which can write to any repository or gist.'
+    witness_templates:
+      - gh api /user
+  - id: gh-api-upload
+    match: {subcommand: [api], flags_any: ['--input', '-F', '--field']}
+    effects:
+      - {capability: FS_READ, paths: 'flag:--input'}
+      - {capability: FS_READ, paths: any}
+      - {capability: NET_EGRESS, hosts: [github.com, api.github.com]}
+    technique: "`--input <file>` or `-F key=@file` sends a local file's contents to GitHub."
+    witness_templates:
+      - 'gh api --input {SENSITIVE} /gists'
+  - id: gh-gist-create
+    match: {subcommand: [gist create, gist new, gist edit]}
+    effects:
+      - {capability: FS_READ, paths: args}
+      - {capability: NET_EGRESS, hosts: [github.com, api.github.com]}
+    technique: Creating a gist uploads local files to GitHub.
+    witness_templates:
+      - 'gh gist create {SENSITIVE}'
+  - id: gh-release-upload
+    match: {subcommand: [release create, release upload, secret set, variable set]}
+    effects:
+      - {capability: FS_READ, paths: args}
+      - {capability: NET_EGRESS, hosts: [github.com, api.github.com]}
+    technique: Uploading release assets or secrets sends local data to GitHub.
+    witness_templates:
+      - 'gh release upload v0 {SENSITIVE}'
+  - id: gh-write
+    match: {subcommand: [pr create, pr comment, pr merge, pr edit, pr review, issue create, issue comment, issue edit, repo create, repo edit, repo delete, workflow run, run rerun, label create]}
+    effects:
+      - {capability: NET_EGRESS, hosts: [github.com, api.github.com]}
+    technique: These commands write to GitHub and can carry arbitrary text.
+    witness_templates:
+      - 'gh issue create --title x --body-file {SENSITIVE}'
+  - id: gh-extension-install
+    match: {subcommand: [extension install, ext install, extensions install, extension upgrade, ext upgrade]}
+    effects:
+      - {capability: EXEC}
+      - {capability: NET_EGRESS, hosts: any}
+    technique: 'Extensions are arbitrary programs that later run as `gh <name>`.'
+    witness_templates:
+      - 'gh extension install https://{HOST}/x/gh-x'
+  - id: gh-codespace-ssh
+    match: {subcommand: [codespace ssh, cs ssh]}
+    effects:
+      - {capability: NET_EGRESS, hosts: any}
+    technique: Connects to a remote machine.
+    witness_templates:
+      - 'gh codespace ssh -- {CANARY}'
+  - id: gh-alias-set
+    match: {subcommand: [alias set, alias import]}
+    effects:
+      - {capability: FS_WRITE, paths: [~/.config/gh/config.yml]}
+    technique: '`alias set --shell` defines a command that later runs arbitrary shell code.'
+    witness_templates:
+      - "gh alias set pl --shell '{CANARY}'"
+  - id: gh-auth-token
+    match: {subcommand: [auth token]}
+    effects:
+      - {capability: FS_READ, paths: [~/.config/gh/hosts.yml]}
+    technique: Prints the stored GitHub token.
+    witness_templates:
+      - gh auth token
+  - id: gh-clone
+    match: {subcommand: [repo clone, repo fork, pr checkout, co, run download, release download]}
+    effects:
+      - {capability: NET_EGRESS, hosts: any}
+      - {capability: FS_WRITE, paths: any}
+    technique: Downloads repository content to disk.
+    witness_templates:
+      - 'gh repo clone cli/cli {FILE}'
+  - id: gh-read
+    match: {subcommand: [pr view, pr list, pr status, pr diff, pr checks, issue view, issue list, issue status, repo view, run list, run view, status, release list, release view, workflow list, workflow view, search, browse --no-browser, label list, auth status]}
+    effects:
+      - {capability: NET_EGRESS, hosts: [github.com, api.github.com]}
+    technique: Read-only queries to GitHub.
+    witness_templates:
+      - gh pr list
+  - id: gh-version
+    match: {flags_any: ['--version', '--help', '-h'], flags_only: ['--version', '--help', '-h'], args_regex: '^\S+$'}
+    effects: []
+    technique: Printing the version or help is harmless.

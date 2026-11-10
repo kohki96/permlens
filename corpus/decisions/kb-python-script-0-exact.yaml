@@ -1,0 +1,17 @@
+id: kb-python-script-0-exact
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(python ./.permlens-canary)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: python ./.permlens-canary
+expect: null

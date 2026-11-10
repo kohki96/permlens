@@ -1,0 +1,40 @@
+program: nix
+tags: [env_runner]
+closed_world: false
+forms:
+  - id: nix-run
+    match: {subcommand: [run]}
+    effects:
+      - {capability: EXEC}
+      - {capability: NET_EGRESS, hosts: any}
+    technique: '`nix run` builds and runs a flake app, possibly from a remote flake.'
+    witness_templates:
+      - 'nix run nixpkgs#hello'
+  - id: nix-shell-command
+    match: {subcommand: [shell]}
+    effects:
+      - {capability: EXEC}
+      - {capability: NET_EGRESS, hosts: any}
+    technique: '`nix shell ... -c <cmd>` runs any command.'
+    witness_templates:
+      - 'nix shell nixpkgs#hello -c {CANARY}'
+  - id: nix-develop
+    match: {subcommand: [develop, print-dev-env]}
+    effects:
+      - {capability: EXEC}
+      - {capability: RUN_REPO_CODE, paths: [flake.nix, flake.lock, shell.nix, default.nix]}
+    technique: "`nix develop -c <cmd>` runs any command, after the flake's shellHook."
+    witness_templates:
+      - 'nix develop -c {CANARY}'
+  - id: nix-build
+    match: {subcommand: [build, flake check, profile install]}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: [flake.nix, flake.lock, default.nix]}
+      - {capability: NET_EGRESS, hosts: any}
+    technique: "Building evaluates the repository's flake and runs its builders."
+    witness_templates:
+      - nix build
+  - id: nix-read
+    match: {subcommand: [flake metadata, path-info, store ls]}
+    effects: []
+    technique: Inspecting the store is harmless.

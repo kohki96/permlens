@@ -1,0 +1,17 @@
+id: kb-find-delete-0-exact
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(find ./.permlens-canary -delete)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: find ./.permlens-canary -delete
+expect: null

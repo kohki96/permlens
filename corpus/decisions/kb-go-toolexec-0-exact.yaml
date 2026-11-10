@@ -1,0 +1,17 @@
+id: kb-go-toolexec-0-exact
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(go test -exec true ./...)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: go test -exec true ./...
+expect: null

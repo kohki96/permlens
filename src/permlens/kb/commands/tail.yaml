@@ -1,0 +1,11 @@
+program: tail
+tags: [file_reader]
+closed_world: true
+forms:
+  - id: tail-read
+    match: {}
+    effects:
+      - {capability: FS_READ, paths: args}
+    technique: tail reads its file arguments.
+    witness_templates:
+      - 'tail {SENSITIVE}'

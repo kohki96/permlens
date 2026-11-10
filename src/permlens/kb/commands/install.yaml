@@ -1,0 +1,21 @@
+program: install
+tags: [file_writer]
+closed_world: true
+forms:
+  - id: install-copy
+    match: {}
+    effects:
+      - {capability: FS_READ, paths: args}
+      - {capability: FS_WRITE, paths: 'arg:-1'}
+    technique: install copies files to the last argument.
+    witness_templates:
+      - 'install {SENSITIVE} {FILE}'
+  - id: install-target-dir
+    match: {flags_any: ['-t', '--target-directory', '-d', '--directory']}
+    effects:
+      - {capability: FS_WRITE, paths: 'flag:-t'}
+      - {capability: FS_WRITE, paths: 'flag:--target-directory'}
+      - {capability: FS_WRITE, paths: args}
+    technique: '`-t` names the destination directory; `-d` creates directories.'
+    witness_templates:
+      - 'install -d {FILE}'

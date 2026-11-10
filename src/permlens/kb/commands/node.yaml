@@ -1,0 +1,45 @@
+program: node
+tags: [interpreter]
+closed_world: false
+forms:
+  - id: node-inline
+    match: {flags_any: ['-e', '--eval', '-p', '--print']}
+    effects:
+      - {capability: EXEC}
+    technique: '`-e`/`-p` evaluates JavaScript, which can spawn any command via child_process.'
+    witness_templates:
+      - "node -e 'require(\"child_process\").execSync(\"{CANARY}\")'"
+  - id: node-script
+    match: {args_regex: '^[^-]'}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: 'arg:1'}
+    technique: '`node <file>` runs the contents of that file; whoever can write it controls what runs.'
+    witness_templates:
+      - 'node {FILE}'
+  - id: node-stdin
+    match: {args_regex: '^(?!.*(^| )(--version|-V|--help|-h)( |$))(-\S* ?)*$'}
+    effects:
+      - {capability: EXEC}
+    technique: 'Without a script argument `node` reads a program from stdin (or starts a REPL).'
+    witness_templates:
+      - node -
+  - id: node-preload
+    match: {flags_any: ['-r', '--require', '--import']}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: 'flag:-r'}
+      - {capability: RUN_REPO_CODE, paths: 'flag:--require'}
+      - {capability: RUN_REPO_CODE, paths: 'flag:--import'}
+    technique: '`-r`/`--import` loads a module before anything else.'
+    witness_templates:
+      - 'node -r {FILE} -e 0'
+  - id: node-test
+    match: {flags_any: ['--test']}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: [package.json, test, tests]}
+    technique: "`--test` runs the repository's test files."
+    witness_templates:
+      - node --test
+  - id: node-version
+    match: {flags_any: ['--version', '-v', '--help', '-h'], flags_only: ['--version', '-v', '--help', '-h'], args_regex: '^\S+$'}
+    effects: []
+    technique: Printing the version or help is harmless.

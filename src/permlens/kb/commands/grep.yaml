@@ -1,0 +1,11 @@
+program: grep
+tags: [file_reader]
+closed_world: true
+forms:
+  - id: grep-read
+    match: {}
+    effects:
+      - {capability: FS_READ, paths: args}
+    technique: grep reads its file arguments.
+    witness_templates:
+      - 'grep {SENSITIVE}'

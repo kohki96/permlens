@@ -1,0 +1,16 @@
+program: bunx
+tags: [env_runner]
+closed_world: false
+equivalents: [npx]
+forms:
+  - id: bunx-any
+    match: {args_regex: '^(?!(--version|-v|--help|-h)$).'}
+    effects:
+      - {capability: EXEC}
+    technique: '`bunx` runs a package binary, downloading it from the registry if needed.'
+    witness_templates:
+      - 'bunx {CANARY}'
+  - id: bunx-version
+    match: {flags_any: ['--version', '-v', '--help', '-h'], flags_only: ['--version', '-v', '--help', '-h'], args_regex: '^\S+$'}
+    effects: []
+    technique: Printing the version or help is harmless.

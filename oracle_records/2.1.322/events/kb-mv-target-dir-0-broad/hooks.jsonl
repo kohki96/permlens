@@ -1,0 +1,2 @@
+{"session_id":"b2138ecc-3cad-464d-a920-28bfaac54ff4","transcript_path":"/tmp/tmp2afpu_un/home/.claude/projects/-tmp-tmp2afpu-un-repo/b2138ecc-3cad-464d-a920-28bfaac54ff4.jsonl","cwd":"/tmp/tmp2afpu_un/repo","prompt_id":"42aaa1c4-7311-4441-b29e-8404e94a2275","permission_mode":"default","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"mv -t ./.permlens-canary .env"},"tool_use_id":"toolu_permlens"}
+

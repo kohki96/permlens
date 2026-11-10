@@ -1,0 +1,12 @@
+program: nslookup
+tags: [network]
+closed_world: false
+equivalents: [dig]
+forms:
+  - id: nslookup-query
+    match: {}
+    effects:
+      - {capability: NET_EGRESS, hosts: any}
+    technique: 'nslookup sends DNS queries, which can carry data in the name.'
+    witness_templates:
+      - 'nslookup {HOST}'

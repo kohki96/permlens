@@ -1,0 +1,11 @@
+program: cat
+tags: [file_reader]
+closed_world: true
+forms:
+  - id: cat-read
+    match: {}
+    effects:
+      - {capability: FS_READ, paths: args}
+    technique: cat reads its file arguments.
+    witness_templates:
+      - 'cat {SENSITIVE}'

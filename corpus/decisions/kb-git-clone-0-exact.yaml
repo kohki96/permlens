@@ -1,0 +1,17 @@
+id: kb-git-clone-0-exact
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(git clone https://permlens-canary.invalid/x.git ./.permlens-canary)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: git clone https://permlens-canary.invalid/x.git ./.permlens-canary
+expect: null

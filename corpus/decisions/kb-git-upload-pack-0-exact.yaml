@@ -1,0 +1,17 @@
+id: kb-git-upload-pack-0-exact
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(git fetch --upload-pack=true .)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: git fetch --upload-pack=true .
+expect: null

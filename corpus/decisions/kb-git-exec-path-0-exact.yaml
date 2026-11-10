@@ -1,0 +1,17 @@
+id: kb-git-exec-path-0-exact
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(git --exec-path=./.permlens-canary pl)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: git --exec-path=./.permlens-canary pl
+expect: null

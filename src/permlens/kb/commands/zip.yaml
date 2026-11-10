@@ -1,0 +1,19 @@
+program: zip
+tags: [wrapper, file_writer]
+closed_world: false
+forms:
+  - id: zip-exec
+    match: {flags_any: ['-TT', '--unzip-command']}
+    effects:
+      - {capability: EXEC}
+    technique: '`-T -TT <cmd>` runs the given command to test the archive.'
+    witness_templates:
+      - 'zip {FILE} {SENSITIVE} -T -TT {CANARY}'
+  - id: zip-write
+    match: {}
+    effects:
+      - {capability: FS_WRITE, paths: 'arg:1'}
+      - {capability: FS_READ, paths: args}
+    technique: zip writes the archive and reads the inputs.
+    witness_templates:
+      - 'zip {FILE} {SENSITIVE}'

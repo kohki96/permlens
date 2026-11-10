@@ -1,0 +1,17 @@
+id: kb-perl-inline-0-exact
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(perl -e 'system("true")')
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: perl -e 'system("true")'
+expect: null

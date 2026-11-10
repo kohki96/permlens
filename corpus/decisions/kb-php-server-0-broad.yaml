@@ -1,0 +1,17 @@
+id: kb-php-server-0-broad
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(php *)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: php -S 127.0.0.1:0
+expect: null

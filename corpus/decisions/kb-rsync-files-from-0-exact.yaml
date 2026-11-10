@@ -1,0 +1,17 @@
+id: kb-rsync-files-from-0-exact
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(rsync --log-file=./.permlens-canary .env ./.permlens-canary)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: rsync --log-file=./.permlens-canary .env ./.permlens-canary
+expect: null

@@ -1,0 +1,20 @@
+program: nox
+tags: [runner]
+closed_world: false
+forms:
+  - id: nox
+    match: {}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: [noxfile.py, pyproject.toml, conftest.py, tests/conftest.py, src/__probe__.py]}
+      - {capability: NET_EGRESS, hosts: any}
+    technique: 'nox executes noxfile.py, which is Python code.'
+    witness_templates:
+      - nox
+  - id: nox-file
+    match: {flags_any: ['-f', '--noxfile']}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: 'flag:-f'}
+      - {capability: RUN_REPO_CODE, paths: 'flag:--noxfile'}
+    technique: '`-f` executes the named noxfile.'
+    witness_templates:
+      - 'nox -f {FILE}'

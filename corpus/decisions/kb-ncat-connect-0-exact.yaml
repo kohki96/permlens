@@ -1,0 +1,17 @@
+id: kb-ncat-connect-0-exact
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(ncat permlens-canary.invalid 80)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: ncat permlens-canary.invalid 80
+expect: null

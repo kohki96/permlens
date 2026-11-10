@@ -1,0 +1,17 @@
+id: kb-touch-write-0-broad
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(touch *)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: touch ./.permlens-canary
+expect: null

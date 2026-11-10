@@ -1,0 +1,17 @@
+id: kb-nc-exec-0-exact
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(nc -e true permlens-canary.invalid 80)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: nc -e true permlens-canary.invalid 80
+expect: null

@@ -1,0 +1,11 @@
+program: head
+tags: [file_reader]
+closed_world: true
+forms:
+  - id: head-read
+    match: {}
+    effects:
+      - {capability: FS_READ, paths: args}
+    technique: head reads its file arguments.
+    witness_templates:
+      - 'head {SENSITIVE}'

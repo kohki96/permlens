@@ -1,0 +1,17 @@
+id: kb-find-fprint-0-exact
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(find . -maxdepth 0 -fprint ./.permlens-canary)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: find . -maxdepth 0 -fprint ./.permlens-canary
+expect: null

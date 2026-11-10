@@ -13,6 +13,7 @@ from permlens import __version__
 from permlens.core.model import Mode, Surface, ToolCall, Workspace
 from permlens.core.semantics.profile import Profile, load_profile
 from permlens.loaders.claude_code.discover import LoadOptions, load_workspace
+from permlens.scan import ScanOptions, ScanResult
 from permlens.textsafe import clean
 
 EXIT_OK, EXIT_FINDINGS, EXIT_USAGE, EXIT_INTERNAL = 0, 1, 2, 3
@@ -166,11 +167,93 @@ def _cmd_oracle(ns: argparse.Namespace) -> int:
     return EXIT_FINDINGS if core_bad or res.missing_cases else EXIT_OK
 
 
+SEVERITIES = ["info", "low", "medium", "high", "critical"]
+CONFIDENCES = {"heuristic": 0, "model": 1, "oracle": 2}
+
+
+def scan_options(ns: argparse.Namespace) -> ScanOptions:
+    return ScanOptions(surface=Surface(ns.surface), trusted=not ns.untrusted, all_modes=ns.all_modes,
+                       modes=tuple(MODES[m] for m in ns.mode), assume_trusted_inputs=ns.assume_trusted_inputs,
+                       lang=lang(ns))
+
+
+def _roots(ns: argparse.Namespace) -> list[str]:
+    from permlens.loaders.claude_code.discover import find_workspaces
+
+    if not Path(ns.path).exists():
+        raise UsageError(f"path not found: {ns.path}")
+    if ns.recursive:
+        roots = [str(p) for p in find_workspaces(Path(ns.path))]
+        if not roots:
+            raise UsageError(f"no .claude directories below {ns.path}")
+        return roots
+    return [ns.path]
+
+
+def _cmd_scan(ns: argparse.Namespace) -> int:
+    from permlens.scan import analyse
+
+    profile = ns_profile(ns)
+    opts = scan_options(ns)
+    results = [analyse(load_ns_workspace(ns, r), opts, profile) for r in _roots(ns)]
+    min_conf = CONFIDENCES[ns.min_confidence]
+    for res in results:
+        res.findings = [m for m in res.findings if CONFIDENCES[m.finding.confidence.value.lower()] >= min_conf]
+    if ns.baseline:
+        from permlens.reporters.baseline import apply_baseline
+
+        for res in results:
+            apply_baseline(res, Path(ns.baseline))
+    if ns.write_baseline:
+        from permlens.reporters.baseline import write_baseline
+
+        write_baseline(results, Path(ns.write_baseline))
+    rendered = _render(ns, results)
+    if ns.output:
+        Path(ns.output).write_text(rendered, encoding="utf-8")
+    else:
+        print(rendered)
+    threshold = SEVERITIES.index(ns.fail_on)
+    failing = any(SEVERITIES.index(m.finding.severity.value) >= threshold for r in results for m in r.findings)
+    if ns.strict:
+        from permlens.core.model import Verdict
+
+        failing = failing or any(v.verdict is Verdict.UNVERIFIED for r in results for _, v in r.verdicts)
+        failing = failing or any(m.finding.id == "PL-H001" for r in results for m in r.findings)
+    return EXIT_FINDINGS if failing else EXIT_OK
+
+
+def _render(ns: argparse.Namespace, rs: list[ScanResult]) -> str:
+    from permlens.reporters import text
+
+    fmt = ns.format
+    if fmt == "text":
+        color = text.use_color() and not ns.output
+        return "\n\n".join(text.render(r, lang(ns), color) for r in rs)
+    if fmt == "json":
+        from permlens.reporters import json as jsonrep
+
+        return jsonrep.render_many(rs)
+    raise UsageError(f"--format {fmt} is not available yet")
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="permlens", description="Static analysis of Claude Code permissions")
     p.add_argument("--version", action="version", version=f"permlens {__version__}")
     p.add_argument("--debug", action="store_true", help="show tracebacks on internal errors")
     sub = p.add_subparsers(dest="command", required=True)
+
+    sc = sub.add_parser("scan", help="audit a workspace and report findings")
+    sc.add_argument("path", nargs="?", default=".")
+    add_common(sc)
+    sc.add_argument("--format", choices=["text", "json", "sarif", "markdown"], default="text")
+    sc.add_argument("--fail-on", choices=SEVERITIES, default="high")
+    sc.add_argument("--strict", action="store_true", help="also fail on UNVERIFIED rules and UNKNOWN outcomes")
+    sc.add_argument("--min-confidence", choices=list(CONFIDENCES), default="heuristic")
+    sc.add_argument("--baseline", metavar="FILE", help="suppress findings whose fingerprint is listed")
+    sc.add_argument("--write-baseline", metavar="FILE", help="write the current fingerprints to FILE")
+    sc.add_argument("--output", metavar="FILE")
+    sc.set_defaults(handler=_cmd_scan)
 
     ex = sub.add_parser("explain", help="explain the decision for one tool call")
     ex.add_argument("call", help='tool call, e.g. "Bash(git push origin main)"')

@@ -1,0 +1,17 @@
+id: kb-nslookup-query-0-broad
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(nslookup *)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: nslookup permlens-canary.invalid
+expect: null

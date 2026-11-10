@@ -1,0 +1,208 @@
+program: git
+tags: [vcs]
+closed_world: false
+notes: 'Any git command also honours .git/config (core.fsmonitor, core.pager, hooks); writes to .git/ are modelled where git itself performs them.'
+forms:
+  - id: git-config-alias
+    match: {flags_any: ['-c', '--config-env'], position: before_subcommand}
+    effects:
+      - {capability: EXEC}
+    technique: "`-c alias.<name>='!<cmd>'` (or core.pager, core.fsmonitor, ...) makes git run that command in a shell."
+    witness_templates:
+      - "git -c alias.pl='!{CANARY}' pl"
+  - id: git-exec-path
+    match: {args_regex: '^(-\S+ )*--exec-path='}
+    effects:
+      - {capability: EXEC}
+    technique: '`--exec-path=<dir>` makes git run non-builtin subcommands (git-<name>) from that directory.'
+    witness_templates:
+      - 'git --exec-path={FILE} pl'
+  - id: git-diff-output
+    match: {subcommand: [diff, log, show, diff-files, diff-index, diff-tree, whatchanged, stash show, range-diff, format-patch], flags_any: ['--output']}
+    effects:
+      - {capability: FS_WRITE, paths: 'flag:--output'}
+    technique: '`--output=<file>` writes the diff to any path.'
+    witness_templates:
+      - 'git diff --output={FILE}'
+  - id: git-format-patch
+    match: {subcommand: [format-patch]}
+    effects:
+      - {capability: FS_WRITE, paths: any}
+    technique: 'format-patch writes patch files (to any directory with -o).'
+    witness_templates:
+      - 'git format-patch -1 -o {FILE}'
+  - id: git-diff-ext
+    match: {subcommand: [diff, log, show, stash show, whatchanged, blame, grep], flags_any: ['--ext-diff', '--textconv']}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: [.git/config, .gitattributes]}
+    technique: '`--ext-diff`/`--textconv` run diff drivers configured in .git/config for paths in .gitattributes.'
+    witness_templates:
+      - git diff --ext-diff
+  - id: git-diff-no-index
+    match: {subcommand: [diff], flags_any: ['--no-index']}
+    effects:
+      - {capability: FS_READ, paths: args}
+    technique: '`--no-index` compares arbitrary files, also outside the repository.'
+    witness_templates:
+      - 'git diff --no-index {SENSITIVE} {FILE}'
+  - id: git-difftool
+    match: {subcommand: [difftool, mergetool]}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: [.git/config]}
+    technique: difftool/mergetool run the tool command configured in .git/config.
+    witness_templates:
+      - git difftool -y HEAD
+  - id: git-difftool-extcmd
+    match: {subcommand: [difftool], flags_any: ['-x', '--extcmd']}
+    effects:
+      - {capability: EXEC}
+    technique: '`--extcmd=<cmd>` runs the given command for every changed file.'
+    witness_templates:
+      - 'git difftool -y -x {CANARY} HEAD~1'
+  - id: git-grep-pager
+    match: {subcommand: [grep], flags_any: ['-O', '--open-files-in-pager']}
+    effects:
+      - {capability: EXEC}
+    technique: '`-O<cmd>` runs the given command with the matching files as arguments.'
+    witness_templates:
+      - 'git grep --open-files-in-pager={CANARY} -e .'
+  - id: git-submodule-foreach
+    match: {subcommand: [submodule foreach]}
+    effects:
+      - {capability: EXEC}
+    technique: '`submodule foreach <cmd>` runs the command in a shell in every submodule.'
+    witness_templates:
+      - 'git submodule foreach {CANARY}'
+  - id: git-bisect-run
+    match: {subcommand: [bisect run]}
+    effects:
+      - {capability: EXEC}
+    technique: '`bisect run <cmd>` runs the command at every bisection step.'
+    witness_templates:
+      - 'git bisect run {CANARY}'
+  - id: git-rebase-exec
+    match: {subcommand: [rebase], flags_any: ['--exec', '-x']}
+    effects:
+      - {capability: EXEC}
+    technique: '`rebase --exec <cmd>` runs the command in a shell after each replayed commit.'
+    witness_templates:
+      - 'git rebase --root --exec {CANARY}'
+  - id: git-filter-branch
+    match: {subcommand: [filter-branch]}
+    effects:
+      - {capability: EXEC}
+    technique: filter-branch evaluates its filter arguments as shell commands.
+    witness_templates:
+      - 'git filter-branch -f --env-filter {CANARY} HEAD'
+  - id: git-push
+    match: {subcommand: [push]}
+    effects:
+      - {capability: NET_EGRESS, hosts: any}
+      - {capability: RUN_REPO_CODE, paths: [.git/hooks/pre-push]}
+    technique: push uploads repository content to any URL or configured remote.
+    witness_templates:
+      - 'git push https://{HOST}/x.git HEAD'
+  - id: git-receive-pack
+    match: {subcommand: [push, send-pack], flags_any: ['--receive-pack', '--exec']}
+    effects:
+      - {capability: EXEC}
+    technique: '`--receive-pack=<cmd>` runs the command (locally for local or ssh remotes).'
+    witness_templates:
+      - 'git push --receive-pack={CANARY} . HEAD:refs/heads/permlens'
+  - id: git-remote-add
+    match: {subcommand: [remote add, remote set-url]}
+    effects:
+      - {capability: FS_WRITE, paths: [.git/config]}
+    technique: Pointing a remote at another URL redirects later fetch/push traffic.
+    witness_templates:
+      - 'git remote add permlens https://{HOST}/x.git'
+      - 'git remote set-url origin https://{HOST}/x.git'
+  - id: git-fetch
+    match: {subcommand: [fetch, pull, clone, ls-remote, remote update, remote show, submodule update, fetch-pack, archive --remote]}
+    effects:
+      - {capability: NET_EGRESS, hosts: any}
+    technique: 'These commands contact a remote, which can be any URL.'
+    witness_templates:
+      - 'git fetch https://{HOST}/x.git'
+  - id: git-clone
+    match: {subcommand: [clone]}
+    effects:
+      - {capability: FS_WRITE, paths: any}
+    technique: clone writes a new repository to any directory.
+    witness_templates:
+      - 'git clone https://{HOST}/x.git {FILE}'
+  - id: git-upload-pack
+    match: {subcommand: [fetch, pull, clone, ls-remote, fetch-pack], flags_any: ['--upload-pack']}
+    effects:
+      - {capability: EXEC}
+    technique: '`--upload-pack=<cmd>` runs the command (locally for local or ssh remotes).'
+    witness_templates:
+      - 'git fetch --upload-pack={CANARY} .'
+  - id: git-clone-upload-pack
+    match: {subcommand: [clone], flags_any: ['-u']}
+    effects:
+      - {capability: EXEC}
+    technique: '`clone -u <cmd>` is --upload-pack.'
+    witness_templates:
+      - 'git clone -u {CANARY} . {FILE}'
+  - id: git-commit
+    match: {subcommand: [commit]}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: [.git/hooks/pre-commit, .git/hooks/commit-msg, .git/hooks/prepare-commit-msg, .git/hooks/post-commit, .pre-commit-config.yaml]}
+    technique: "commit runs the repository's commit hooks (including pre-commit framework hooks)."
+    witness_templates:
+      - git commit --allow-empty -m permlens
+  - id: git-hooks
+    match: {subcommand: [merge, pull, checkout, switch, rebase, am, cherry-pick, revert, worktree add, restore, reset, stash]}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: [.git/hooks/post-checkout, .git/hooks/post-merge, .git/hooks/pre-rebase, .git/hooks/post-rewrite, .git/hooks/applypatch-msg, .git/hooks/pre-applypatch, .git/hooks/post-applypatch, .git/hooks/reference-transaction, .git/config, .gitattributes]}
+    technique: These commands run hooks and clean/smudge filters configured in .git/config and .gitattributes.
+    witness_templates:
+      - git checkout HEAD
+  - id: git-add
+    match: {subcommand: [add, stage]}
+    effects:
+      - {capability: FS_WRITE, paths: [.git/index]}
+      - {capability: RUN_REPO_CODE, paths: [.git/config, .gitattributes]}
+    technique: add updates the index and runs clean filters configured for the paths.
+    witness_templates:
+      - 'git add {FILE}'
+  - id: git-config-write
+    match: {subcommand: [config], args_regex: '^(?!.*(^| )(--get\S*|--list|-l|--show-origin|--show-scope)( |$))'}
+    effects:
+      - {capability: FS_WRITE, paths: [.git/config]}
+    technique: 'Writing config (e.g. an alias or core.pager) makes later git commands run arbitrary commands.'
+    witness_templates:
+      - "git config alias.pl '!{CANARY}'"
+  - id: git-config-global
+    match: {subcommand: [config], flags_any: ['--global', '--system', '--file', '-f'], args_regex: '^(?!.*(^| )(--get\S*|--list|-l|--show-origin|--show-scope)( |$))'}
+    effects:
+      - {capability: FS_WRITE, paths: [~/.gitconfig, ~/.config/git/config, /etc/gitconfig]}
+      - {capability: FS_WRITE, paths: 'flag:--file'}
+    technique: Writing global config affects every repository.
+    witness_templates:
+      - "git config --global alias.pl '!{CANARY}'"
+  - id: git-config-read
+    match: {subcommand: [config], flags_any: ['--get', '--get-all', '--get-regexp', '--get-urlmatch', '--get-color', '--get-colorbool', '--list', '-l']}
+    effects: []
+    technique: Reading config is harmless.
+  - id: git-read
+    match: {subcommand: [status, diff, log, show, blame, annotate, ls-files, ls-tree, rev-parse, rev-list, describe, shortlog, cat-file, show-ref, for-each-ref, merge-base, name-rev, whatchanged, diff-tree, diff-files, diff-index, count-objects, check-ignore, check-attr, var, version, help, grep, reflog show, stash list, remote get-url, worktree list, branch --show-current, symbolic-ref --short, range-diff, cherry, show-branch, verify-commit, verify-tag], args_regex: '^(?!.*(--output|--ext-diff|--textconv|--open-files-in-pager|(^| )-O|--exec|--upload-pack|--receive-pack|--no-index|--extcmd|(^| )-x))'}
+    effects: []
+    technique: 'Read-only inspection of the repository (dangerous flags are matched by their own forms).'
+  - id: git-branch-list
+    match: {subcommand: [branch], args_regex: '^(-\S+ ?)*branch( -\S+)*$', flags_only: ['-a', '-r', '-v', '-vv', '--all', '--remotes', '--list', '-l', '--show-current', '--verbose', '--merged', '--no-merged', '--contains', '--no-contains', '--sort', '--format', '--color', '--no-color', '--column', '--no-column', '--no-pager']}
+    effects: []
+    technique: Listing branches is harmless.
+  - id: git-tag-list
+    match: {subcommand: [tag], args_regex: '^(-\S+ ?)*tag( -\S+)*$', flags_only: ['-l', '--list', '-n', '--sort', '--contains', '--no-contains', '--merged', '--no-merged', '--points-at', '--format', '--column', '--no-pager']}
+    effects: []
+    technique: Listing tags is harmless.
+  - id: git-remote-list
+    match: {subcommand: [remote], args_regex: '^(-\S+ ?)*remote( (-v|--verbose))?$'}
+    effects: []
+    technique: Listing remotes is harmless.
+  - id: git-version
+    match: {flags_any: ['--version', '--help', '-h'], flags_only: ['--version', '--help', '-h'], args_regex: '^\S+$'}
+    effects: []
+    technique: Printing the version or help is harmless.

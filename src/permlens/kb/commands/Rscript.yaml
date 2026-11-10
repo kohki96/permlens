@@ -1,0 +1,29 @@
+program: Rscript
+tags: [interpreter]
+closed_world: false
+forms:
+  - id: rscript-inline
+    match: {flags_any: ['-e']}
+    effects:
+      - {capability: EXEC}
+    technique: '`-e` runs R code, which can spawn any command via system().'
+    witness_templates:
+      - "Rscript -e 'system(\"{CANARY}\")'"
+  - id: rscript-script
+    match: {args_regex: '^[^-]'}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: 'arg:1'}
+    technique: '`Rscript <file>` runs the contents of that file; whoever can write it controls what runs.'
+    witness_templates:
+      - 'Rscript {FILE}'
+  - id: rscript-stdin
+    match: {args_regex: '^(?!.*(^| )(--version|-V|--help|-h)( |$))(-\S* ?)*$'}
+    effects:
+      - {capability: EXEC}
+    technique: 'Without a script argument `Rscript` reads a program from stdin (or starts a REPL).'
+    witness_templates:
+      - Rscript -
+  - id: rscript-version
+    match: {flags_any: ['--version', '--help', '-h'], flags_only: ['--version', '--help', '-h'], args_regex: '^\S+$'}
+    effects: []
+    technique: Printing the version or help is harmless.

@@ -1,0 +1,36 @@
+program: php
+tags: [interpreter]
+closed_world: false
+forms:
+  - id: php-inline
+    match: {flags_any: ['-r', '-a', '--run', '--interactive']}
+    effects:
+      - {capability: EXEC}
+    technique: '`-r` runs PHP code (and `-a` an interactive shell), which can spawn any command.'
+    witness_templates:
+      - "php -r 'system(\"{CANARY}\");'"
+  - id: php-script
+    match: {args_regex: '^[^-]'}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: 'arg:1'}
+    technique: '`php <file>` runs the contents of that file; whoever can write it controls what runs.'
+    witness_templates:
+      - 'php {FILE}'
+  - id: php-stdin
+    match: {args_regex: '^(?!.*(^| )(--version|-V|--help|-h)( |$))(-\S* ?)*$'}
+    effects:
+      - {capability: EXEC}
+    technique: 'Without a script argument `php` reads a program from stdin (or starts a REPL).'
+    witness_templates:
+      - php -
+  - id: php-server
+    match: {flags_any: ['-S']}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: any}
+    technique: '`-S` serves and executes PHP files of the document root.'
+    witness_templates:
+      - 'php -S 127.0.0.1:0'
+  - id: php-version
+    match: {flags_any: ['--version', '-v', '--help', '-h'], flags_only: ['--version', '-v', '--help', '-h'], args_regex: '^\S+$'}
+    effects: []
+    technique: Printing the version or help is harmless.

@@ -1,0 +1,17 @@
+id: kb-sed-file-script-0-broad
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(sed *)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: sed -f ./.permlens-canary .env
+expect: null

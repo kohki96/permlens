@@ -1,0 +1,20 @@
+id: mutation-mu4-3
+tags:
+- mutation
+- MU4
+source: SPEC §9.5 mutation
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash
+      deny:
+      - Bash(rm *)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: rm -rf build
+expect: DENY

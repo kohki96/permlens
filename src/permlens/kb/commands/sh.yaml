@@ -1,0 +1,29 @@
+program: sh
+tags: [interpreter]
+closed_world: false
+forms:
+  - id: sh-inline
+    match: {args_regex: '(^| )-[A-Za-z]*c[A-Za-z]*( |$)'}
+    effects:
+      - {capability: EXEC}
+    technique: '`-c` runs the given shell command string.'
+    witness_templates:
+      - "sh -c '{CANARY}'"
+  - id: sh-script
+    match: {args_regex: '^[^-]'}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: 'arg:1'}
+    technique: '`sh <file>` runs the contents of that file; whoever can write it controls what runs.'
+    witness_templates:
+      - 'sh {FILE}'
+  - id: sh-stdin
+    match: {args_regex: '^(?!.*(^| )(--version|-V|--help|-h)( |$))(-\S* ?)*$'}
+    effects:
+      - {capability: EXEC}
+    technique: 'Without a script argument `sh` reads a program from stdin (or starts a REPL).'
+    witness_templates:
+      - sh -
+  - id: sh-version
+    match: {flags_any: ['--version', '--help'], flags_only: ['--version', '--help'], args_regex: '^\S+$'}
+    effects: []
+    technique: Printing the version or help is harmless.

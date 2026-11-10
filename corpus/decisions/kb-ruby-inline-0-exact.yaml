@@ -1,0 +1,17 @@
+id: kb-ruby-inline-0-exact
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(ruby -e 'system("true")')
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: ruby -e 'system("true")'
+expect: null

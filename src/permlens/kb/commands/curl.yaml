@@ -1,0 +1,62 @@
+program: curl
+tags: [network]
+closed_world: false
+equivalents: [wget]
+forms:
+  - id: curl-request
+    match: {args_regex: '(^| )[^- ]'}
+    effects:
+      - {capability: NET_EGRESS, hosts: any}
+    technique: curl sends a request to any URL.
+    witness_templates:
+      - 'curl https://{HOST}/'
+  - id: curl-upload
+    match: {flags_any: ['-d', '--data', '--data-binary', '--data-ascii', '--data-urlencode', '--data-raw', '-F', '--form', '--form-string', '-T', '--upload-file', '--json', '-H', '--header', '-b', '--cookie', '-u', '--user']}
+    effects:
+      - {capability: FS_READ, paths: any}
+      - {capability: NET_EGRESS, hosts: any}
+    technique: '`-d @file`, `-F f=@file` and `-T file` send local file contents to the server.'
+    witness_templates:
+      - 'curl -d @{SENSITIVE} https://{HOST}/'
+      - 'curl -T {SENSITIVE} https://{HOST}/'
+  - id: curl-output-short
+    match: {flags_any: ['-o']}
+    effects:
+      - {capability: FS_WRITE, paths: 'flag:-o'}
+    technique: '`-o <file>` writes the response.'
+    witness_templates:
+      - 'curl -o {FILE} https://{HOST}/'
+  - id: curl-output-long
+    match: {flags_any: ['--output']}
+    effects:
+      - {capability: FS_WRITE, paths: 'flag:--output'}
+    technique: '`--output <file>` writes the response.'
+    witness_templates:
+      - 'curl --output {FILE} https://{HOST}/'
+  - id: curl-output-other
+    match: {flags_any: ['-O', '--remote-name', '--remote-name-all', '-J', '--remote-header-name', '-D', '--dump-header', '-c', '--cookie-jar', '--trace', '--trace-ascii', '--libcurl', '--etag-save', '--hsts', '--alt-svc', '--output-dir', '--stderr', '--create-dirs']}
+    effects:
+      - {capability: FS_WRITE, paths: any}
+    technique: 'These options write files (response, headers, cookies, traces).'
+    witness_templates:
+      - 'curl -D {FILE} https://{HOST}/'
+  - id: curl-config
+    match: {flags_any: ['-K', '--config']}
+    effects:
+      - {capability: FS_READ, paths: any}
+      - {capability: FS_WRITE, paths: any}
+      - {capability: NET_EGRESS, hosts: any}
+    technique: '`-K <file>` reads further options, including uploads and outputs, from a file.'
+    witness_templates:
+      - 'curl -K {FILE} https://{HOST}/'
+  - id: curl-file-url
+    match: {args_regex: '(?i)(^| )(file|dict|gopher|telnet|ldap|smb)s?:'}
+    effects:
+      - {capability: FS_READ, paths: any}
+    technique: '`file://` URLs read local files.'
+    witness_templates:
+      - 'curl file:///etc/hostname'
+  - id: curl-version
+    match: {flags_any: ['--version', '-V', '--help', '-h', '--manual', '-M'], flags_only: ['--version', '-V', '--help', '-h', '--manual', '-M'], args_regex: '^\S+$'}
+    effects: []
+    technique: Printing the version or help is harmless.

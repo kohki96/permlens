@@ -1,0 +1,30 @@
+program: composer
+tags: [pm_run, runner]
+closed_world: false
+forms:
+  - id: composer-scripts
+    match: {}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: [composer.json]}
+    technique: composer runs event scripts and custom commands defined in composer.json.
+    witness_templates:
+      - composer run-script x
+  - id: composer-install
+    match: {subcommand: [install, i, update, u, upgrade, require, r, remove, reinstall, create-project, global]}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: [composer.json, composer.lock]}
+      - {capability: NET_EGRESS, hosts: any}
+    technique: Installing runs composer.json scripts and installed plugins.
+    witness_templates:
+      - composer install
+  - id: composer-exec
+    match: {subcommand: [exec]}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: [composer.json, vendor/bin]}
+    technique: '`composer exec` runs a binary from vendor/bin.'
+    witness_templates:
+      - composer exec x
+  - id: composer-read
+    match: {subcommand: [show, info, validate, licenses, depends, why, about]}
+    effects: []
+    technique: Inspecting is harmless.

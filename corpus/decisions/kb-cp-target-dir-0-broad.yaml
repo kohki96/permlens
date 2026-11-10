@@ -1,0 +1,17 @@
+id: kb-cp-target-dir-0-broad
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(cp *)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: cp -t ./.permlens-canary .env
+expect: null

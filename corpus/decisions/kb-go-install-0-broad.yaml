@@ -1,0 +1,17 @@
+id: kb-go-install-0-broad
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(go *)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: go install permlens-canary.invalid/x@latest
+expect: null

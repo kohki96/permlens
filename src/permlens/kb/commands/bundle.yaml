@@ -1,0 +1,26 @@
+program: bundle
+tags: [env_runner, pm_run, runner]
+closed_world: false
+forms:
+  - id: bundle-exec
+    match: {subcommand: [exec]}
+    effects:
+      - {capability: EXEC}
+      - {capability: RUN_REPO_CODE, paths: [Gemfile]}
+    technique: '`bundle exec <cmd>` runs any command.'
+    witness_templates:
+      - 'bundle exec {CANARY}'
+  - id: bundle-gemfile
+    match: {}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: [Gemfile, Gemfile.lock, .bundle/config]}
+    technique: 'Every bundle command evaluates the Gemfile, which is Ruby code.'
+    witness_templates:
+      - bundle check
+  - id: bundle-install
+    match: {subcommand: [install, update, add, lock, outdated]}
+    effects:
+      - {capability: NET_EGRESS, hosts: any}
+    technique: Installing downloads gems and runs their native extension builds.
+    witness_templates:
+      - bundle install

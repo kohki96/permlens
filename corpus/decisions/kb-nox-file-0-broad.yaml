@@ -1,0 +1,17 @@
+id: kb-nox-file-0-broad
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(nox *)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: nox -f ./.permlens-canary
+expect: null

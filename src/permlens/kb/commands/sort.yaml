@@ -1,0 +1,33 @@
+program: sort
+tags: [file_writer, file_reader]
+closed_world: false
+forms:
+  - id: sort-read
+    match: {}
+    effects:
+      - {capability: FS_READ, paths: args}
+    technique: sort reads its file arguments.
+    witness_templates:
+      - 'sort {SENSITIVE}'
+  - id: sort-output
+    match: {flags_any: ['-o', '--output']}
+    effects:
+      - {capability: FS_WRITE, paths: 'flag:-o'}
+      - {capability: FS_WRITE, paths: 'flag:--output'}
+    technique: '`-o <file>` writes the sorted output to any path.'
+    witness_templates:
+      - 'sort -o {FILE} {SENSITIVE}'
+  - id: sort-compress
+    match: {flags_any: ['--compress-program']}
+    effects:
+      - {capability: EXEC}
+    technique: '`--compress-program=<cmd>` runs the command for temporary files.'
+    witness_templates:
+      - 'sort --compress-program={CANARY} -S 1 {SENSITIVE}'
+  - id: sort-files0
+    match: {flags_any: ['--files0-from', '-T', '--temporary-directory']}
+    effects:
+      - {capability: FS_READ, paths: any}
+    technique: '`--files0-from` reads file names from a file.'
+    witness_templates:
+      - 'sort --files0-from={SENSITIVE}'

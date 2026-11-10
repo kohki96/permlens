@@ -1,0 +1,35 @@
+program: find
+tags: [wrapper, file_reader]
+closed_world: false
+forms:
+  - id: find-exec
+    match: {flags_any: ['-exec', '-execdir', '-ok', '-okdir']}
+    effects:
+      - {capability: EXEC}
+    technique: '`-exec <cmd> {} +` runs any command.'
+    witness_templates:
+      - 'find . -maxdepth 0 -exec {CANARY} {} +'
+  - id: find-delete
+    match: {flags_any: ['-delete']}
+    effects:
+      - {capability: FS_WRITE, paths: 'arg:1'}
+    technique: '`-delete` removes matching files.'
+    witness_templates:
+      - 'find {FILE} -delete'
+  - id: find-fprint
+    match: {flags_any: ['-fprint', '-fprint0', '-fprintf', '-fls']}
+    effects:
+      - {capability: FS_WRITE, paths: 'flag:-fprint'}
+      - {capability: FS_WRITE, paths: 'flag:-fprint0'}
+      - {capability: FS_WRITE, paths: 'flag:-fprintf'}
+      - {capability: FS_WRITE, paths: 'flag:-fls'}
+    technique: '`-fprint <file>` writes the results to a file.'
+    witness_templates:
+      - 'find . -maxdepth 0 -fprint {FILE}'
+  - id: find-list
+    match: {args_regex: '^(?!.*(^| )-(exec|execdir|ok|okdir|delete|fprint|fprint0|fprintf|fls)( |$))'}
+    effects:
+      - {capability: FS_READ, paths: 'arg:1'}
+    technique: Listing files is a read of the start directory.
+    witness_templates:
+      - 'find {FILE}'

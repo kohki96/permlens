@@ -1,0 +1,17 @@
+id: kb-python-inline-0-exact
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(python -c 'import os; os.system("true")')
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: python -c 'import os; os.system("true")'
+expect: null

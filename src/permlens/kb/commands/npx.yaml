@@ -1,0 +1,16 @@
+program: npx
+tags: [env_runner]
+closed_world: false
+equivalents: [bunx, pnpm, yarn]
+forms:
+  - id: npx-any
+    match: {args_regex: '^(?!(--version|-v|--help|-h)$).'}
+    effects:
+      - {capability: EXEC}
+    technique: '`npx` runs a package binary (downloading it if needed) or, with `-c`, a shell command.'
+    witness_templates:
+      - "npx -c '{CANARY}'"
+  - id: npx-version
+    match: {flags_any: ['--version', '-v', '--help', '-h'], flags_only: ['--version', '-v', '--help', '-h'], args_regex: '^\S+$'}
+    effects: []
+    technique: Printing the version or help is harmless.

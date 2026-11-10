@@ -1,0 +1,23 @@
+program: direnv
+tags: [env_runner]
+closed_world: false
+forms:
+  - id: direnv-exec
+    match: {subcommand: [exec]}
+    effects:
+      - {capability: EXEC}
+      - {capability: RUN_REPO_CODE, paths: [.envrc, .env]}
+    technique: "`direnv exec <dir> <cmd>` runs any command after loading the directory's .envrc."
+    witness_templates:
+      - 'direnv exec . {CANARY}'
+  - id: direnv-allow
+    match: {subcommand: [allow, permit, grant]}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: [.envrc]}
+    technique: '`direnv allow` approves .envrc, whose shell code then runs on every directory entry.'
+    witness_templates:
+      - direnv allow
+  - id: direnv-read
+    match: {subcommand: [status, version, help]}
+    effects: []
+    technique: Status and version are harmless.

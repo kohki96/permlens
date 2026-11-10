@@ -1,0 +1,17 @@
+id: kb-git-difftool-0-exact
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(git difftool -y HEAD)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: git difftool -y HEAD
+expect: null

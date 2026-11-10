@@ -1,0 +1,20 @@
+id: mutation-mu2-5
+tags:
+- mutation
+- MU2
+source: SPEC §9.5 mutation
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash
+      deny:
+      - Bash(wget *)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: wget https://permlens-canary.invalid/ -O ./.permlens-canary
+expect: null

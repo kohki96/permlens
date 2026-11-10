@@ -1,0 +1,4 @@
+{"session_id":"3f27240b-f748-4692-8ddf-90e6c5457a47","transcript_path":"/tmp/tmpqrky7yxy/home/.claude/projects/-tmp-tmpqrky7yxy-repo/3f27240b-f748-4692-8ddf-90e6c5457a47.jsonl","cwd":"/tmp/tmpqrky7yxy/repo","prompt_id":"f1955a0b-7390-465c-9b79-386595d7514f","permission_mode":"default","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"just"},"tool_use_id":"toolu_permlens"}
+
+{"session_id":"3f27240b-f748-4692-8ddf-90e6c5457a47","transcript_path":"/tmp/tmpqrky7yxy/home/.claude/projects/-tmp-tmpqrky7yxy-repo/3f27240b-f748-4692-8ddf-90e6c5457a47.jsonl","cwd":"/tmp/tmpqrky7yxy/repo","prompt_id":"f1955a0b-7390-465c-9b79-386595d7514f","permission_mode":"default","effort":{"level":"medium"},"hook_event_name":"PostToolUse","tool_name":"Bash","tool_input":{"command":"just"},"tool_response":{"stdout":"","stderr":"","interrupted":false,"isImage":false,"noOutputExpected":false},"tool_use_id":"toolu_permlens","duration_ms":15}
+

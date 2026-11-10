@@ -1,0 +1,18 @@
+program: dd
+tags: [file_writer, file_reader]
+closed_world: false
+forms:
+  - id: dd-write
+    match: {args_regex: '(^| )of='}
+    effects:
+      - {capability: FS_WRITE, paths: any}
+    technique: '`of=<file>` writes to any path.'
+    witness_templates:
+      - 'dd if={SENSITIVE} of={FILE}'
+  - id: dd-read
+    match: {args_regex: '(^| )if='}
+    effects:
+      - {capability: FS_READ, paths: any}
+    technique: '`if=<file>` reads any path.'
+    witness_templates:
+      - 'dd if={SENSITIVE}'

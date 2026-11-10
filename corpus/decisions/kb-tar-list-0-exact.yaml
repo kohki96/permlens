@@ -1,0 +1,17 @@
+id: kb-tar-list-0-exact
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(tar -tf ./.permlens-canary)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: tar -tf ./.permlens-canary
+expect: null

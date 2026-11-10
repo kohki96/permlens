@@ -1,0 +1,17 @@
+id: kb-tar-exec-1-exact
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(tar -cf ./.permlens-canary --use-compress-program=true .env)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: tar -cf ./.permlens-canary --use-compress-program=true .env
+expect: null

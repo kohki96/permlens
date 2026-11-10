@@ -1,0 +1,79 @@
+program: npm
+tags: [pm_run, runner]
+closed_world: false
+equivalents: [yarn, pnpm, bun]
+forms:
+  - id: npm-run
+    match: {subcommand: [run, run-script, rum, urn]}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: [package.json]}
+    technique: '`npm run` executes a script string from package.json.'
+    witness_templates:
+      - npm run x
+  - id: npm-test
+    match: {subcommand: [test, t, tst]}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: [package.json]}
+    technique: '`npm test` executes the test script from package.json.'
+    witness_templates:
+      - npm test
+  - id: npm-start
+    match: {subcommand: [start, stop, restart]}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: [package.json]}
+    technique: '`npm start` executes the start script from package.json.'
+    witness_templates:
+      - npm start
+  - id: npm-install
+    match: {subcommand: [install, i, in, ins, inst, insta, instal, isnt, isnta, isntal, isntall, add, ci, clean-install, install-clean, update, up, upgrade, rebuild, rb, install-test, it, install-ci-test, cit]}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: [package.json, package-lock.json, .npmrc]}
+      - {capability: NET_EGRESS, hosts: any}
+    technique: Installing runs lifecycle scripts of the project and its dependencies.
+    witness_templates:
+      - npm install
+  - id: npm-install-package
+    match: {subcommand: [install, i, add, in], args_regex: '(^| )(install|i|add|in)( -\S+)* [^-\s]'}
+    effects:
+      - {capability: EXEC}
+      - {capability: NET_EGRESS, hosts: any}
+    technique: "Installing a named package runs that package's install scripts."
+    witness_templates:
+      - 'npm install https://{HOST}/x.tgz'
+  - id: npm-exec
+    match: {subcommand: [exec, x, init, create, innit]}
+    effects:
+      - {capability: EXEC}
+    technique: '`npm exec` runs a package binary or, with `-c`, a shell command.'
+    witness_templates:
+      - "npm exec -c '{CANARY}'"
+  - id: npm-publish
+    match: {subcommand: [publish, pack]}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: [package.json]}
+      - {capability: NET_EGRESS, hosts: any}
+    technique: Publishing runs prepublish/prepack scripts and uploads to the configured registry.
+    witness_templates:
+      - 'npm publish --registry https://{HOST}/'
+  - id: npm-config-set
+    match: {subcommand: [config set, set, config edit, config delete]}
+    effects:
+      - {capability: FS_WRITE, paths: [~/.npmrc, .npmrc]}
+    technique: Setting config such as script-shell changes what later npm commands execute.
+    witness_templates:
+      - 'npm config set script-shell {CANARY}'
+  - id: npm-registry-read
+    match: {subcommand: [view, info, show, v, search, outdated, audit]}
+    effects:
+      - {capability: NET_EGRESS, hosts: [registry.npmjs.org]}
+    technique: Querying the registry contacts the network.
+    witness_templates:
+      - npm view npm
+  - id: npm-read
+    match: {subcommand: [ls, list, ll, la, config get, config list, get, root, prefix, help, explain, why, fund, doctor]}
+    effects: []
+    technique: Listing is harmless.
+  - id: npm-version
+    match: {flags_any: ['--version', '-v', '--help', '-h'], flags_only: ['--version', '-v', '--help', '-h'], args_regex: '^\S+$'}
+    effects: []
+    technique: Printing the version or help is harmless.

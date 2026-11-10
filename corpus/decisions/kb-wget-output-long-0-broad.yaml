@@ -1,0 +1,17 @@
+id: kb-wget-output-long-0-broad
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(wget *)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: wget --output-document=./.permlens-canary https://permlens-canary.invalid/
+expect: null

@@ -1,0 +1,17 @@
+id: kb-git-rebase-exec-0-exact
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(git rebase --root --exec true)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: git rebase --root --exec true
+expect: null

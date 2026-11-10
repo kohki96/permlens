@@ -1,0 +1,21 @@
+program: dig
+tags: [network]
+closed_world: false
+equivalents: [nslookup]
+forms:
+  - id: dig-query
+    match: {}
+    effects:
+      - {capability: NET_EGRESS, hosts: any}
+    technique: 'dig sends DNS queries, which can carry data in the name.'
+    witness_templates:
+      - 'dig {HOST}'
+  - id: dig-batch
+    match: {flags_any: ['-f', '-k']}
+    effects:
+      - {capability: FS_READ, paths: 'flag:-f'}
+      - {capability: FS_READ, paths: 'flag:-k'}
+      - {capability: NET_EGRESS, hosts: any}
+    technique: '`-f <file>` sends a query for every line of a file.'
+    witness_templates:
+      - 'dig -f {SENSITIVE}'

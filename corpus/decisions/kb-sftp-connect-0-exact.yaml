@@ -1,0 +1,17 @@
+id: kb-sftp-connect-0-exact
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(sftp permlens-canary.invalid)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: sftp permlens-canary.invalid
+expect: null

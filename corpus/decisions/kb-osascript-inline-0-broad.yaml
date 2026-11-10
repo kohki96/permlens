@@ -1,0 +1,17 @@
+id: kb-osascript-inline-0-broad
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(osascript *)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: osascript -e 'do shell script "true"'
+expect: null

@@ -1,0 +1,44 @@
+program: uv
+tags: [env_runner, pm_run, runner]
+closed_world: false
+equivalents: [poetry]
+forms:
+  - id: uv-run
+    match: {subcommand: [run]}
+    effects:
+      - {capability: EXEC}
+      - {capability: RUN_REPO_CODE, paths: [pyproject.toml]}
+    technique: '`uv run <cmd>` runs any command in the project environment.'
+    witness_templates:
+      - 'uv run {CANARY}'
+  - id: uv-tool-run
+    match: {subcommand: [tool run, tool install, tool upgrade]}
+    effects:
+      - {capability: EXEC}
+      - {capability: NET_EGRESS, hosts: any}
+    technique: '`uv tool run` installs a tool from the index and runs it.'
+    witness_templates:
+      - 'uv tool run {CANARY}'
+  - id: uv-sync
+    match: {subcommand: [sync, lock, add, remove, build, pip install, pip sync, pip compile, venv, export]}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: [pyproject.toml, setup.py]}
+      - {capability: NET_EGRESS, hosts: any}
+    technique: 'Syncing builds the project and its dependencies, running their build backends.'
+    witness_templates:
+      - uv sync
+  - id: uv-publish
+    match: {subcommand: [publish]}
+    effects:
+      - {capability: NET_EGRESS, hosts: any}
+    technique: '`uv publish` uploads distributions to any index.'
+    witness_templates:
+      - 'uv publish --publish-url https://{HOST}/'
+  - id: uv-read
+    match: {subcommand: [pip list, pip show, pip freeze, tree, version, python list, tool list, cache dir]}
+    effects: []
+    technique: Listing is harmless.
+  - id: uv-version
+    match: {flags_any: ['--version', '-V', '--help', '-h'], flags_only: ['--version', '-V', '--help', '-h'], args_regex: '^\S+$'}
+    effects: []
+    technique: Printing the version or help is harmless.

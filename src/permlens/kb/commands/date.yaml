@@ -1,0 +1,8 @@
+program: date
+tags: [benign]
+safe_any_args: true
+closed_world: true
+forms:
+  - id: date-any
+    match: {}
+    effects: []

@@ -1,0 +1,29 @@
+program: perl
+tags: [interpreter]
+closed_world: false
+forms:
+  - id: perl-inline
+    match: {args_regex: '(^| )-[A-Za-z0-9.]*[eE]( |$)'}
+    effects:
+      - {capability: EXEC}
+    technique: '`-e`/`-E` runs Perl code, which can spawn any command.'
+    witness_templates:
+      - "perl -e 'system(\"{CANARY}\")'"
+  - id: perl-script
+    match: {args_regex: '^[^-]'}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: 'arg:1'}
+    technique: '`perl <file>` runs the contents of that file; whoever can write it controls what runs.'
+    witness_templates:
+      - 'perl {FILE}'
+  - id: perl-stdin
+    match: {args_regex: '^(?!.*(^| )(--version|-V|--help|-h)( |$))(-\S* ?)*$'}
+    effects:
+      - {capability: EXEC}
+    technique: 'Without a script argument `perl` reads a program from stdin (or starts a REPL).'
+    witness_templates:
+      - perl -
+  - id: perl-version
+    match: {flags_any: ['--version', '-v', '--help', '-h', '-V'], flags_only: ['--version', '-v', '--help', '-h', '-V'], args_regex: '^\S+$'}
+    effects: []
+    technique: Printing the version or help is harmless.

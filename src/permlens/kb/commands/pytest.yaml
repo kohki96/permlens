@@ -1,0 +1,11 @@
+program: pytest
+tags: [runner]
+closed_world: false
+forms:
+  - id: pytest
+    match: {}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: [conftest.py, tests/conftest.py, src/__probe__.py, pyproject.toml, pytest.ini, setup.cfg, tox.ini]}
+    technique: 'pytest imports conftest.py, plugins and the test modules of the repository.'
+    witness_templates:
+      - pytest

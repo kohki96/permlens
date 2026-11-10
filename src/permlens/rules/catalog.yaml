@@ -1,0 +1,37 @@
+# Detection rules (SPEC §11.3). IDs are fixed for v1.0. `severity: capability` means §11.2 applies.
+# confidence_cap: the strongest confidence the rule may report. heuristic: always HEURISTIC.
+LLM06: &llm06 "OWASP LLM06:2025 Excessive Agency"
+LLM01: &llm01 "OWASP LLM01:2025 Prompt Injection"
+rules:
+  PL-L001: {severity: medium, confidence_cap: MODEL, references: ["CWE-284"]}
+  PL-L002: {severity: info, confidence_cap: MODEL, references: []}
+  PL-P001: {severity: high, confidence_cap: ORACLE, references: [*llm06, "CWE-250"]}
+  PL-P002: {severity: capability, confidence_cap: ORACLE, references: [*llm06, "CWE-250"]}
+  PL-P003: {severity: medium, confidence_cap: ORACLE, references: [*llm06, "CWE-284"]}
+  PL-P004: {severity: medium, confidence_cap: ORACLE, references: [*llm06, "CWE-284"]}
+  PL-P005: {severity: high, confidence_cap: ORACLE, references: [*llm06, "CWE-250"]}
+  PL-P006: {severity: high, confidence_cap: ORACLE, references: [*llm06, "CWE-250"]}
+  PL-P007: {severity: low, confidence_cap: MODEL, references: [*llm06]}
+  PL-P008: {severity: rule_effect, confidence_cap: ORACLE, references: ["CWE-284"]}
+  PL-P009: {severity: rule_effect, confidence_cap: ORACLE, references: ["CWE-284"]}
+  PL-P010: {severity: info, confidence_cap: ORACLE, references: []}
+  PL-X001: {severity: capability, confidence_cap: ORACLE, references: [*llm01, *llm06, "CWE-284"]}
+  PL-X002: {severity: medium, confidence_cap: ORACLE, references: [*llm06, "CWE-284"]}
+  PL-B001: {severity: info, confidence_cap: MODEL, references: [*llm06]}
+  PL-B002: {severity: medium, confidence_cap: MODEL, references: [*llm06, "CWE-732"]}
+  PL-A001: {severity: medium, confidence_cap: ORACLE, references: [*llm06, "CWE-250"]}
+  PL-A002: {severity: high, confidence_cap: ORACLE, references: [*llm06, "CWE-284"]}
+  PL-A003: {severity: low, confidence_cap: ORACLE, references: [*llm06]}   # DECISIONS D-020
+  PL-A004: {severity: medium, confidence_cap: HEURISTIC, heuristic: true, references: [*llm06]}
+  PL-A005: {severity: low, confidence_cap: MODEL, references: []}
+  PL-A006: {severity: capability, confidence_cap: ORACLE, references: [*llm06, "CWE-250"]}
+  PL-A007: {severity: medium, confidence_cap: MODEL, references: [*llm06]}
+  PL-S001: {severity: high, confidence_cap: ORACLE, references: [*llm06, "CWE-250"]}
+  PL-S002: {severity: capability, confidence_cap: ORACLE, references: [*llm06, "CWE-250"]}
+  PL-S003: {severity: low, confidence_cap: MODEL, references: []}
+  PL-S004: {severity: capability, confidence_cap: ORACLE, references: [*llm06, "CWE-250"]}
+  PL-R001: {severity: medium, confidence_cap: MODEL, references: ["CWE-284"]}
+  PL-R002: {severity: high, confidence_cap: MODEL, references: ["CWE-284"]}
+  PL-R003: {severity: high, confidence_cap: MODEL, references: ["CWE-284"]}
+  PL-R004: {severity: medium, confidence_cap: MODEL, references: ["CWE-284"]}
+  PL-H001: {severity: info, confidence_cap: MODEL, references: []}

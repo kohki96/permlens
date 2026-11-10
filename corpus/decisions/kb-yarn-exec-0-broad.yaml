@@ -1,0 +1,17 @@
+id: kb-yarn-exec-0-broad
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(yarn *)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: yarn exec true
+expect: null

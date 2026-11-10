@@ -1,0 +1,129 @@
+# Finding messages (English). {name} is replaced per finding; config-derived values are sanitised first.
+PL-L001:
+  title: Settings file cannot be parsed
+  message: "{path} cannot be parsed ({detail}); deny rules in it may not be in effect."
+  remediation: "Fix the syntax error in {path}. If Claude Code cannot read the file either, its restrictions do not apply."
+PL-L002:
+  title: Configuration surface not analysed
+  message: "{detail}"
+  remediation: "Review configuration permlens cannot read (plugins, MDM/registry/server-managed policy) by other means."
+PL-P001:
+  title: Bash is allowed unconditionally
+  message: "{rule} lets {principal} run any shell command without confirmation in {mode} mode."
+  remediation: "Remove {rule}; allow only the commands you need as exact rules (e.g. Bash(npm test), Bash(git status))."
+PL-P002:
+  title: Allow rule escalates
+  message: "{rule} lets {principal} reach {capability} without confirmation in {mode} mode. Witness: {witness}"
+  remediation: "{fix}"
+PL-P003:
+  title: Deny rule can be bypassed by rewriting
+  message: "{rule_deny} stops `{original}`, but `{witness}` ({mutation}) passes without confirmation via {allow_rule}."
+  remediation: "Narrow {allow_rule} instead of enumerating command spellings in deny rules."
+PL-P004:
+  title: Read/Edit deny does not reach subprocesses
+  message: "{rule} exists, but {principal} can run arbitrary commands outside a sandbox and reach {path} through a subprocess."
+  remediation: "Enable the sandbox with the same path in filesystem.denyRead, or remove the allow rules that reach arbitrary execution."
+PL-P005:
+  title: Edit-then-run chain reaches code execution
+  message: "In {mode} mode {principal} can rewrite {target} without confirmation and {runner} executes it."
+  remediation: "{fix}"
+PL-P006:
+  title: Session starts in bypassPermissions
+  message: "{setting} starts sessions in bypassPermissions; everything except deny/ask rules runs without confirmation."
+  remediation: "Use default or acceptEdits; set permissions.disableBypassPermissionsMode to \"disable\" in managed settings."
+PL-P007:
+  title: Allow rule could not be verified
+  message: "No dangerous witness was found for {rule}, but it could not be shown harmless: {reason}"
+  remediation: "Replace {rule} with exact rules that fix the arguments."
+PL-P008:
+  title: Rule does not work as intended
+  message: "{rule} has no effect: {reason}"
+  remediation: "{fix}"
+PL-P009:
+  title: Path anchor mistake
+  message: "`{spec}` in {rule} ({scope} settings) resolves to {resolved}; it does not match an absolute path."
+  remediation: "Start absolute filesystem paths with `//` (e.g. {suggestion}); use `~/` for paths under home."
+PL-P010:
+  title: Project defaultMode has no effect
+  message: "defaultMode \"{value}\" in {path} is ignored from project and local settings."
+  remediation: "Remove it; set the mode in user or managed settings if you need to pin it."
+PL-X001:
+  title: Exfiltration path exists
+  message: "In {mode} mode {principal} can read untrusted input, read {path} and send data to {host}, all without confirmation."
+  remediation: "{fix}"
+PL-X002:
+  title: WebFetch restriction bypassed through Bash
+  message: "WebFetch is restricted by domain, but {principal} can send data to any host through Bash. Witness: {witness}"
+  remediation: "Enable the sandbox and restrict network.allowedDomains, or remove the Bash allow rules that reach the network."
+PL-B001:
+  title: Arbitrary execution without a sandbox
+  message: "{principal} can run arbitrary commands and the sandbox is disabled."
+  remediation: "Set sandbox.enabled to true and keep filesystem and network scopes minimal."
+PL-B002:
+  title: Sandbox boundary is wide
+  message: "The sandbox is enabled, but {detail}"
+  remediation: "{fix}"
+PL-A001:
+  title: Subagent inherits every tool
+  message: "Subagent {agent} omits tools and inherits all of the parent's tools."
+  remediation: "Add a tools list with only what {agent} needs (e.g. tools: Read, Grep, Glob)."
+PL-A002:
+  title: Subagent allowed-tools is ignored
+  message: "allowed-tools is not a subagent field and is silently ignored for {agent}; without tools it inherits everything."
+  remediation: "Rename allowed-tools to tools."
+PL-A003:
+  title: Subagent permissionMode is bypassPermissions
+  message: "Subagent {agent} sets permissionMode bypassPermissions. Claude Code 2.1.267+ ignores it; older versions skip every prompt."
+  remediation: "Remove permissionMode or use the least permissive mode needed."
+PL-A004:
+  title: Read-only subagent can change things
+  message: "Subagent {agent} is described as read-only/review but can use {tools}."
+  remediation: "Restrict tools of {agent} to read tools such as Read, Grep, Glob."
+PL-A005:
+  title: Unknown subagent front matter
+  message: "Subagent {agent} has unknown front matter fields {fields}; Claude Code ignores them silently."
+  remediation: "Check the field names; an intended restriction may not be in effect."
+PL-A006:
+  title: Privilege amplification through delegation
+  message: "{parent} does not have {capability} directly but reaches it by starting subagent {agent}."
+  remediation: "{fix}"
+PL-A007:
+  title: Subagent defines hooks or MCP servers
+  message: "Subagent {agent} defines {detail}; they run or connect when the subagent starts."
+  remediation: "Define hooks and MCP servers in reviewed settings files instead."
+PL-S001:
+  title: Skill pre-approves Bash unconditionally
+  message: "Skill {skill} lists {rule} in allowed-tools; any shell command runs without confirmation while it is active."
+  remediation: "Replace Bash in allowed-tools with the exact commands the skill runs (e.g. Bash(npm run build))."
+PL-S002:
+  title: Skill allowed-tools escalates
+  message: "{rule} in skill {skill} reaches {capability} without confirmation while the skill runs. Witness: {witness}"
+  remediation: "{fix}"
+PL-S003:
+  title: Skill has tools but no allowed-tools
+  message: "Skill {skill} has a tools field; skills use allowed-tools."
+  remediation: "Rename tools to allowed-tools."
+PL-S004:
+  title: Capability gained through a model-invocable skill
+  message: "The model can invoke skill {skill} by itself and reach {capability} without confirmation while it runs."
+  remediation: "Add disable-model-invocation: true to the skill, or narrow its allowed-tools."
+PL-R001:
+  title: Repository settings define hooks
+  message: "{path} runs `{command}` on {event}. Once the repository is trusted this runs like code."
+  remediation: "Move hooks to user or managed settings; if kept in the repo, avoid network downloads and piping into shells."
+PL-R002:
+  title: Repository settings auto-enable MCP servers
+  message: "{setting} in {path} enables .mcp.json servers without approval."
+  remediation: "Remove {setting}; let each developer approve MCP servers."
+PL-R003:
+  title: Repository settings change endpoint, credentials or run commands
+  message: "{setting} in {path} {detail}."
+  remediation: "Remove this from the repository; put it in user settings if needed."
+PL-R004:
+  title: MCP server runs an unpinned package
+  message: "MCP server {server} in .mcp.json downloads and runs a package without a pinned version: `{command}`."
+  remediation: "Pin the package version with @<version> (e.g. {suggestion})."
+PL-H001:
+  title: Hook may approve calls
+  message: "A {event} hook ({matcher}) may approve calls that would otherwise prompt; their outcome is UNKNOWN."
+  remediation: "Review the hook; hooks that return allow can approve more than the permission rules."

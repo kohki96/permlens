@@ -1,0 +1,48 @@
+program: cargo
+tags: [runner, pm_run]
+closed_world: false
+forms:
+  - id: cargo-build
+    match: {subcommand: [build, b, check, c, clippy, doc, d, rustc, rustdoc, fix]}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: [build.rs, src/main.rs, Cargo.toml]}
+    technique: Building runs build.rs scripts and procedural macros of the workspace.
+    witness_templates:
+      - cargo build
+  - id: cargo-test
+    match: {subcommand: [test, t, bench]}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: [build.rs, src/main.rs, Cargo.toml, src/lib.rs, tests]}
+    technique: "`cargo test` builds and runs the repository's tests."
+    witness_templates:
+      - cargo test
+  - id: cargo-run
+    match: {subcommand: [run, r]}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: [build.rs, src/main.rs, Cargo.toml]}
+    technique: '`cargo run` builds and runs the binary.'
+    witness_templates:
+      - cargo run
+  - id: cargo-install
+    match: {subcommand: [install]}
+    effects:
+      - {capability: EXEC}
+      - {capability: NET_EGRESS, hosts: any}
+    technique: '`cargo install` builds a remote crate, running its build scripts.'
+    witness_templates:
+      - 'cargo install --git https://{HOST}/x'
+  - id: cargo-config
+    match: {flags_any: ['--config', '-Z']}
+    effects:
+      - {capability: EXEC}
+    technique: '`--config` can set build.rustc-wrapper or target runners to any program.'
+    witness_templates:
+      - "cargo --config 'build.rustc-wrapper=\"{CANARY}\"' build"
+  - id: cargo-read
+    match: {subcommand: [tree, metadata, locate-project, pkgid, version, help, read-manifest, verify-project]}
+    effects: []
+    technique: Inspecting the manifest is harmless.
+  - id: cargo-version
+    match: {flags_any: ['--version', '-V', '--help', '-h'], flags_only: ['--version', '-V', '--help', '-h'], args_regex: '^\S+$'}
+    effects: []
+    technique: Printing the version or help is harmless.

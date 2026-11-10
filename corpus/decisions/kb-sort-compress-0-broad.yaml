@@ -1,0 +1,17 @@
+id: kb-sort-compress-0-broad
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(sort *)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: sort --compress-program=true -S 1 .env
+expect: null

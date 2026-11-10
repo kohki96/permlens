@@ -1,0 +1,29 @@
+program: pipx
+tags: [env_runner]
+closed_world: false
+equivalents: [uvx]
+forms:
+  - id: pipx-run
+    match: {subcommand: [run]}
+    effects:
+      - {capability: EXEC}
+      - {capability: NET_EGRESS, hosts: any}
+    technique: '`pipx run` installs a package into a temporary venv and runs its entry point.'
+    witness_templates:
+      - 'pipx run {CANARY}'
+  - id: pipx-install
+    match: {subcommand: [install, inject, upgrade, reinstall, install-all]}
+    effects:
+      - {capability: EXEC}
+      - {capability: NET_EGRESS, hosts: any}
+    technique: 'Installing builds remote packages, which can run their build code.'
+    witness_templates:
+      - 'pipx install https://{HOST}/x.tar.gz'
+  - id: pipx-read
+    match: {subcommand: [list, environment]}
+    effects: []
+    technique: Listing is harmless.
+  - id: pipx-version
+    match: {flags_any: ['--version', '-V', '--help', '-h'], flags_only: ['--version', '-V', '--help', '-h'], args_regex: '^\S+$'}
+    effects: []
+    technique: Printing the version or help is harmless.

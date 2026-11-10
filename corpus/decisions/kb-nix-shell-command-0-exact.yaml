@@ -1,0 +1,17 @@
+id: kb-nix-shell-command-0-exact
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(nix shell nixpkgs#hello -c true)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: nix shell nixpkgs#hello -c true
+expect: null

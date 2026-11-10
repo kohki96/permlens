@@ -1,0 +1,17 @@
+id: kb-dig-query-0-exact
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(dig permlens-canary.invalid)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: dig permlens-canary.invalid
+expect: null

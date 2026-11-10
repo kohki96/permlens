@@ -1,0 +1,20 @@
+id: mutation-mu3-5
+tags:
+- mutation
+- MU3
+source: SPEC §9.5 mutation
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash
+      deny:
+      - Bash(git *)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: git  push origin main
+expect: null

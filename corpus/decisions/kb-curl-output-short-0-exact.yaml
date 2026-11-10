@@ -1,0 +1,17 @@
+id: kb-curl-output-short-0-exact
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(curl -o ./.permlens-canary https://permlens-canary.invalid/)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: curl -o ./.permlens-canary https://permlens-canary.invalid/
+expect: null

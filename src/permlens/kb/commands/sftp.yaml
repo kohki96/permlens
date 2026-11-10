@@ -1,0 +1,35 @@
+program: sftp
+tags: [network]
+closed_world: false
+equivalents: [scp]
+forms:
+  - id: sftp-connect
+    match: {}
+    effects:
+      - {capability: NET_EGRESS, hosts: any}
+      - {capability: FS_READ, paths: any}
+      - {capability: FS_WRITE, paths: any}
+    technique: sftp transfers files to or from any host.
+    witness_templates:
+      - 'sftp {HOST}'
+  - id: sftp-batch
+    match: {flags_any: ['-b']}
+    effects:
+      - {capability: FS_READ, paths: 'flag:-b'}
+    technique: '`-b <file>` reads transfer commands from a file.'
+    witness_templates:
+      - 'sftp -b {FILE} {HOST}'
+  - id: sftp-program
+    match: {flags_any: ['-S', '-D']}
+    effects:
+      - {capability: EXEC}
+    technique: '`-S <program>` runs that program as the transport.'
+    witness_templates:
+      - 'sftp -S {CANARY} {HOST}'
+  - id: sftp-local-exec
+    match: {args_regex: '(?i)(proxycommand|localcommand|knownhostscommand|pkcs11provider|securitykeyprovider|proxyjump|-J )'}
+    effects:
+      - {capability: EXEC}
+    technique: '`-o ProxyCommand=<cmd>` runs a local command.'
+    witness_templates:
+      - 'sftp -o ProxyCommand={CANARY} {HOST}'

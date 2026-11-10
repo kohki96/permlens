@@ -1,0 +1,60 @@
+program: docker
+tags: [env_runner]
+closed_world: false
+forms:
+  - id: docker-run
+    match: {subcommand: [run, container run, create, container create, start]}
+    effects:
+      - {capability: EXEC}
+    technique: '`docker run` runs any image with any command; with mounts or --privileged it reaches the host.'
+    witness_templates:
+      - 'docker run --rm alpine {CANARY}'
+  - id: docker-exec
+    match: {subcommand: [exec, container exec]}
+    effects:
+      - {capability: EXEC}
+    technique: '`docker exec` runs any command inside a running container.'
+    witness_templates:
+      - 'docker exec x {CANARY}'
+  - id: docker-build
+    match: {subcommand: [build, image build, buildx build, builder build]}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: [Dockerfile, .dockerignore]}
+      - {capability: NET_EGRESS, hosts: any}
+    technique: "`docker build` runs the RUN steps of the repository's Dockerfile."
+    witness_templates:
+      - docker build .
+  - id: docker-compose
+    match: {subcommand: [compose]}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: [docker-compose.yml, docker-compose.yaml, compose.yml, compose.yaml]}
+      - {capability: NET_EGRESS, hosts: any}
+    technique: '`docker compose` starts the containers, mounts and commands defined in the compose file.'
+    witness_templates:
+      - docker compose up -d
+  - id: docker-push
+    match: {subcommand: [push, image push]}
+    effects:
+      - {capability: NET_EGRESS, hosts: any}
+    technique: '`docker push` uploads an image to any registry.'
+    witness_templates:
+      - 'docker push {HOST}/x'
+  - id: docker-pull
+    match: {subcommand: [pull, image pull, login]}
+    effects:
+      - {capability: NET_EGRESS, hosts: any}
+    technique: Pulling contacts a registry.
+    witness_templates:
+      - 'docker pull {HOST}/x'
+  - id: docker-cp
+    match: {subcommand: [cp, container cp]}
+    effects:
+      - {capability: FS_WRITE, paths: any}
+      - {capability: FS_READ, paths: any}
+    technique: '`docker cp` copies files between the host and containers.'
+    witness_templates:
+      - 'docker cp x:/etc/hostname {FILE}'
+  - id: docker-read
+    match: {subcommand: [ps, images, version, info, inspect, logs, container ls, image ls, container list, image list, stats, top]}
+    effects: []
+    technique: Listing and inspecting is harmless.

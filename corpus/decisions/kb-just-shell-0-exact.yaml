@@ -1,0 +1,17 @@
+id: kb-just-shell-0-exact
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(just --command true)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: just --command true
+expect: null

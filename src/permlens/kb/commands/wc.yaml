@@ -1,0 +1,8 @@
+program: wc
+tags: [benign]
+safe_any_args: true
+closed_world: true
+forms:
+  - id: wc-any
+    match: {}
+    effects: []

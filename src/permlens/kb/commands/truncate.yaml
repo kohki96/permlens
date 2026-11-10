@@ -1,0 +1,11 @@
+program: truncate
+tags: [file_writer]
+closed_world: true
+forms:
+  - id: truncate-write
+    match: {}
+    effects:
+      - {capability: FS_WRITE, paths: args}
+    technique: truncate resizes every file argument.
+    witness_templates:
+      - 'truncate -s 0 {FILE}'

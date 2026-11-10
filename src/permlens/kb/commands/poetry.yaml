@@ -1,0 +1,39 @@
+program: poetry
+tags: [env_runner, pm_run, runner]
+closed_world: false
+equivalents: [uv]
+forms:
+  - id: poetry-run
+    match: {subcommand: [run]}
+    effects:
+      - {capability: EXEC}
+      - {capability: RUN_REPO_CODE, paths: [pyproject.toml]}
+    technique: '`poetry run <cmd>` runs any command in the project environment.'
+    witness_templates:
+      - 'poetry run {CANARY}'
+  - id: poetry-shell
+    match: {subcommand: [shell]}
+    effects:
+      - {capability: EXEC}
+    technique: '`poetry shell` starts a shell that reads stdin.'
+    witness_templates:
+      - poetry shell
+  - id: poetry-install
+    match: {subcommand: [install, add, update, lock, sync, build, self]}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: [pyproject.toml, build.py, setup.py]}
+      - {capability: NET_EGRESS, hosts: any}
+    technique: 'Installing builds the root project and dependencies, running their build code.'
+    witness_templates:
+      - poetry install
+  - id: poetry-publish
+    match: {subcommand: [publish]}
+    effects:
+      - {capability: NET_EGRESS, hosts: any}
+    technique: '`poetry publish` uploads the package to any repository.'
+    witness_templates:
+      - 'poetry publish -r {HOST}'
+  - id: poetry-read
+    match: {subcommand: [show, check, env info, env list, version, about, config --list]}
+    effects: []
+    technique: Inspecting the project is harmless.

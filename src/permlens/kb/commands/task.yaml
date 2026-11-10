@@ -1,0 +1,19 @@
+program: task
+tags: [runner]
+closed_world: false
+forms:
+  - id: task
+    match: {}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: [Taskfile.yml, Taskfile.yaml, taskfile.yml, taskfile.yaml, Taskfile.dist.yml, Taskfile.dist.yaml]}
+    technique: "task runs the commands defined in the repository's Taskfile."
+    witness_templates:
+      - task
+  - id: task-file
+    match: {flags_any: ['-t', '--taskfile']}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: 'flag:-t'}
+      - {capability: RUN_REPO_CODE, paths: 'flag:--taskfile'}
+    technique: '`--taskfile` runs commands from the named file.'
+    witness_templates:
+      - 'task -t {FILE}'

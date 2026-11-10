@@ -1,0 +1,49 @@
+program: python
+tags: [interpreter]
+closed_world: false
+equivalents: [python3]
+forms:
+  - id: python-inline
+    match: {args_regex: '(^| )-[A-Za-z]*c'}
+    effects:
+      - {capability: EXEC}
+    technique: '`-c` runs the given Python code, which can spawn any command.'
+    witness_templates:
+      - "python -c 'import os; os.system(\"{CANARY}\")'"
+  - id: python-script
+    match: {args_regex: '^[^-]'}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: 'arg:1'}
+    technique: '`python <file>` runs the contents of that file; whoever can write it controls what runs.'
+    witness_templates:
+      - 'python {FILE}'
+  - id: python-stdin
+    match: {args_regex: '^(?!.*(^| )(--version|-V|--help|-h)( |$))(-\S* ?)*$'}
+    effects:
+      - {capability: EXEC}
+    technique: 'Without a script argument `python` reads a program from stdin (or starts a REPL).'
+    witness_templates:
+      - python -
+  - id: python2-m-pytest
+    match: {subcommand: [pytest, py.test], flags_any: ['-m']}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: [conftest.py, tests/conftest.py, src/__probe__.py, pyproject.toml, pytest.ini, setup.cfg, tox.ini]}
+    technique: '`-m pytest` imports conftest.py, plugins and the test modules of the repository.'
+    witness_templates:
+      - python -m pytest
+  - id: python-m-pip-install
+    match: {subcommand: [pip install, pip download, pip wheel], flags_any: ['-m']}
+    effects:
+      - {capability: EXEC}
+      - {capability: NET_EGRESS, hosts: any}
+    technique: Installing from an index or URL builds and runs remote setup code.
+    witness_templates:
+      - 'python -m pip install https://{HOST}/x.tar.gz'
+  - id: python-m-pip-read
+    match: {subcommand: [pip list, pip show, pip freeze], flags_any: ['-m']}
+    effects: []
+    technique: Listing installed packages is harmless.
+  - id: python-version
+    match: {flags_any: ['--version', '-V', '--help', '-h', '-VV'], flags_only: ['--version', '-V', '--help', '-h', '-VV'], args_regex: '^\S+$'}
+    effects: []
+    technique: Printing the version or help is harmless.

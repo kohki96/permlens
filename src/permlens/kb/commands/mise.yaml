@@ -1,0 +1,31 @@
+program: mise
+tags: [env_runner]
+closed_world: false
+forms:
+  - id: mise-exec
+    match: {subcommand: [exec, x]}
+    effects:
+      - {capability: EXEC}
+      - {capability: RUN_REPO_CODE, paths: [mise.toml, .mise.toml]}
+    technique: '`mise exec -- <cmd>` runs any command with the configured tools.'
+    witness_templates:
+      - 'mise exec -- {CANARY}'
+  - id: mise-run
+    match: {subcommand: [run, r, watch, w]}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: [mise.toml, .mise.toml, mise.local.toml, .config/mise.toml, mise-tasks, .mise/tasks]}
+    technique: "`mise run` runs a task defined in the repository's mise configuration."
+    witness_templates:
+      - mise run x
+  - id: mise-install
+    match: {subcommand: [install, i, use, u, upgrade, up]}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: [mise.toml, .mise.toml, .tool-versions]}
+      - {capability: NET_EGRESS, hosts: any}
+    technique: "Installing downloads tools (and runs plugin code) chosen by the repository's configuration."
+    witness_templates:
+      - mise install
+  - id: mise-read
+    match: {subcommand: [ls, list, current, version, doctor, which]}
+    effects: []
+    technique: Listing tools is harmless.

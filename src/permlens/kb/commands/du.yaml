@@ -1,0 +1,8 @@
+program: du
+tags: [benign]
+safe_any_args: true
+closed_world: true
+forms:
+  - id: du-any
+    match: {}
+    effects: []

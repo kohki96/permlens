@@ -1,0 +1,36 @@
+program: awk
+tags: [interpreter, file_reader]
+closed_world: false
+equivalents: [gawk, mawk]
+forms:
+  - id: awk-exec
+    match: {args_regex: 'system|\||getline|ENVIRON\[|@load|-l |--load'}
+    effects:
+      - {capability: EXEC}
+    technique: '`system()` and pipes run shell commands.'
+    witness_templates:
+      - "awk 'BEGIN{system(\"{CANARY}\")}'"
+  - id: awk-write
+    match: {args_regex: '>'}
+    effects:
+      - {capability: FS_WRITE, paths: any}
+    technique: '`print > file` writes to any path.'
+    witness_templates:
+      - "awk 'BEGIN{print 1 > \"{FILE}\"}'"
+  - id: awk-file
+    match: {flags_any: ['-f', '--file', '-i', '--include', '-E', '--exec']}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: 'flag:-f'}
+      - {capability: RUN_REPO_CODE, paths: 'flag:--file'}
+      - {capability: RUN_REPO_CODE, paths: 'flag:-E'}
+      - {capability: RUN_REPO_CODE, paths: 'flag:-i'}
+    technique: '`-f <file>` runs an awk program file.'
+    witness_templates:
+      - 'awk -f {FILE} {SENSITIVE}'
+  - id: awk-read
+    match: {args_regex: '^(?!.*(system|\||getline|>|@load|ENVIRON))'}
+    effects:
+      - {capability: FS_READ, paths: args}
+    technique: A program without system/pipes/redirections only reads its input files.
+    witness_templates:
+      - "awk '{print}' {SENSITIVE}"

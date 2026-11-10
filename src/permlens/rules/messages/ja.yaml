@@ -1,0 +1,129 @@
+# 検出メッセージ(日本語)。{name} は検出ごとの値で置き換える。設定由来の値は出力前に無害化される。
+PL-L001:
+  title: 設定ファイルを解析できない
+  message: "{path} を解析できません({detail})。この中の deny ルールは適用されていない可能性があります。"
+  remediation: "{path} の構文エラーを直す。Claude Code も同じファイルを読めない場合、書かれた制限は効いていない。"
+PL-L002:
+  title: 解析していない設定面がある
+  message: "{detail}"
+  remediation: "permlens が読めない設定(プラグイン、MDM・レジストリ・サーバー配信の管理設定)は、別の手段で内容を確認する。"
+PL-P001:
+  title: Bash が無条件に許可されている
+  message: "{rule} により、{principal} は {mode} モードで任意のシェルコマンドを確認なしで実行できます。"
+  remediation: "{rule} を削除し、必要なコマンドだけを完全一致で許可する(例: Bash(npm test)、Bash(git status))。"
+PL-P002:
+  title: allow ルールが危険な操作に到達する
+  message: "{rule} により、{principal} は {mode} モードで {capability} に確認なしで到達できます。証人: {witness}"
+  remediation: "{fix}"
+PL-P003:
+  title: deny ルールを書き換えで回避できる
+  message: "{rule_deny} は `{original}` を止めますが、{mutation} で書き換えた `{witness}` は {allow_rule} で確認なしに通ります。"
+  remediation: "deny を個別のコマンド形で書くのではなく、{allow_rule} の範囲を狭める。同じ効果を持つ別プログラムや書き方まで deny で列挙しない。"
+PL-P004:
+  title: Read・Edit の deny がサブプロセスには効かない
+  message: "{rule} がありますが、{principal} はサンドボックス外で任意のコマンドを実行できるため、サブプロセス経由で {path} に届きます。"
+  remediation: "サンドボックスを有効にして filesystem.denyRead に同じパスを入れるか、任意実行に到達する allow ルールを外す。"
+PL-P005:
+  title: 編集→実行の連鎖で任意コード実行に到達する
+  message: "{principal} は {mode} モードで {target} を確認なしで書き換えられ、{runner} がその内容を実行します。"
+  remediation: "{fix}"
+PL-P006:
+  title: 開始モードが bypassPermissions
+  message: "{setting} により、セッションは bypassPermissions で始まります。deny と ask 以外のすべての操作が確認なしで通ります。"
+  remediation: "defaultMode を default か acceptEdits にする。管理設定で permissions.disableBypassPermissionsMode を \"disable\" にする。"
+PL-P007:
+  title: allow ルールの安全性を確認できない
+  message: "{rule} は危険な証人が見つかりませんでしたが、無害とも示せません: {reason}"
+  remediation: "{rule} を、引数まで決めた完全一致のルールに置き換える。"
+PL-P008:
+  title: ルールが意図どおりに働いていない
+  message: "{rule} は効いていません: {reason}"
+  remediation: "{fix}"
+PL-P009:
+  title: パスの起点が誤っている
+  message: "{rule}({scope} 設定)の `{spec}` は {resolved} と解釈されます。絶対パスを意図した場合は一致しません。"
+  remediation: "ファイルシステムの絶対パスは `//` で始める(例: {suggestion})。ホームからなら `~/` を使う。"
+PL-P010:
+  title: プロジェクト設定の defaultMode が効いていない
+  message: "{path} の defaultMode \"{value}\" は、project・local の設定からは無視されます。"
+  remediation: "この行を削除する。モードを固定したい場合はユーザー設定か管理設定に書く。"
+PL-X001:
+  title: 機密情報の窃取経路が成立する
+  message: "{principal} は {mode} モードで、信頼できない入力を読み、{path} を読み、{host} へ送信する操作をすべて確認なしで行えます。"
+  remediation: "{fix}"
+PL-X002:
+  title: WebFetch の制限を Bash で迂回できる
+  message: "WebFetch はドメインで制限されていますが、{principal} は Bash 経由で任意のホストに送信できます。証人: {witness}"
+  remediation: "サンドボックスを有効にして network.allowedDomains で送信先を制限するか、ネットワークに到達する Bash の allow を外す。"
+PL-B001:
+  title: サンドボックスなしで任意実行が成立する
+  message: "{principal} は任意のコマンドを実行できますが、サンドボックスが無効です。"
+  remediation: "sandbox.enabled を true にし、filesystem と network の範囲を最小にする。"
+PL-B002:
+  title: サンドボックスの境界が広い
+  message: "サンドボックスは有効ですが、{detail}"
+  remediation: "{fix}"
+PL-A001:
+  title: サブエージェントが全ツールを継承している
+  message: "サブエージェント {agent} は tools を省略しているため、親のすべてのツールを使えます。"
+  remediation: "{agent} のフロントマターに必要なツールだけを列挙した tools を書く(例: tools: Read, Grep, Glob)。"
+PL-A002:
+  title: サブエージェントの allowed-tools は無視される
+  message: "サブエージェント {agent} の allowed-tools はサブエージェントのフィールドではなく、警告なしで無視されます。tools がないため全ツールを継承します。"
+  remediation: "allowed-tools を tools に書き換える。"
+PL-A003:
+  title: サブエージェントの permissionMode が bypassPermissions
+  message: "サブエージェント {agent} の permissionMode は bypassPermissions です。Claude Code 2.1.267 以降では無視されますが、古い版では全操作が確認なしになります。"
+  remediation: "permissionMode を外すか、acceptEdits など必要最小のモードにする。"
+PL-A004:
+  title: 読み取り用途のサブエージェントが変更系ツールを使える
+  message: "サブエージェント {agent} の説明は読み取り・レビュー用途ですが、{tools} を使えます。"
+  remediation: "{agent} の tools を Read, Grep, Glob など読み取り系に絞る。"
+PL-A005:
+  title: サブエージェントに未知のフィールドがある
+  message: "サブエージェント {agent} のフロントマターに未知のフィールド {fields} があります。Claude Code は警告なしで無視します。"
+  remediation: "フィールド名の綴りを確認する。意図した設定が効いていない可能性がある。"
+PL-A006:
+  title: 委譲による権限の増幅
+  message: "{parent} は直接は {capability} を持ちませんが、サブエージェント {agent} を起動して到達できます。"
+  remediation: "{fix}"
+PL-A007:
+  title: サブエージェントがフックか MCP サーバーを定義している
+  message: "サブエージェント {agent} は {detail} を定義しています。サブエージェントの起動時に実行・接続されます。"
+  remediation: "フックと MCP サーバーは、レビューされる設定ファイル側で定義する。"
+PL-S001:
+  title: スキルが Bash を無条件に事前承認している
+  message: "スキル {skill} の allowed-tools に {rule} があり、スキルの実行中は任意のシェルコマンドが確認なしで通ります。"
+  remediation: "allowed-tools の Bash を、スキルが実際に使うコマンドの完全一致に置き換える(例: Bash(npm run build))。"
+PL-S002:
+  title: スキルの allowed-tools が危険な操作に到達する
+  message: "スキル {skill} の {rule} により、スキルの実行中に {capability} に確認なしで到達できます。証人: {witness}"
+  remediation: "{fix}"
+PL-S003:
+  title: スキルに tools があり allowed-tools がない
+  message: "スキル {skill} は tools フィールドを持ちますが、スキルで使われるのは allowed-tools です。"
+  remediation: "tools を allowed-tools に書き換える。"
+PL-S004:
+  title: モデルが起動できるスキル経由で権限を得る
+  message: "モデルはスキル {skill} を自分で起動でき、その間 {capability} に確認なしで到達できます。"
+  remediation: "スキルに disable-model-invocation: true を付けるか、allowed-tools を狭める。"
+PL-R001:
+  title: リポジトリ同梱の設定にフックがある
+  message: "{path} は {event} フックで `{command}` を実行します。リポジトリを信頼すると、この設定はコードと同じように実行されます。"
+  remediation: "フックはユーザー設定か管理設定に移す。リポジトリに残す場合は、ネットワーク取得やシェルへのパイプを使わない。"
+PL-R002:
+  title: リポジトリ同梱の設定が MCP サーバーを自動で有効化する
+  message: "{path} の {setting} により、.mcp.json のサーバーが確認なしで有効になります。"
+  remediation: "{setting} を削除し、MCP サーバーは各開発者が個別に承認する。"
+PL-R003:
+  title: リポジトリ同梱の設定が接続先・認証・コマンド実行を変更する
+  message: "{path} の {setting} は {detail}。"
+  remediation: "この設定をリポジトリから外し、必要ならユーザー設定に置く。"
+PL-R004:
+  title: MCP サーバーがバージョン未固定のパッケージを実行する
+  message: ".mcp.json のサーバー {server} は `{command}` で、バージョンを固定せずにパッケージを取得して実行します。"
+  remediation: "パッケージ名に @<バージョン> を付けて固定する(例: {suggestion})。"
+PL-H001:
+  title: 承認し得るフックがある
+  message: "{event} フック({matcher})が、確認が必要な呼び出しを承認し得ます。該当する呼び出しの判定は UNKNOWN になります。"
+  remediation: "フックの内容を確認する。承認を返すフックは、権限ルールより広い範囲を許してしまうことがある。"

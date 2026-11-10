@@ -1,0 +1,23 @@
+program: crontab
+tags: [wrapper]
+closed_world: false
+forms:
+  - id: crontab-install
+    match: {args_regex: '(^| )[^- ]|(^| )-e( |$)|^-$'}
+    effects:
+      - {capability: EXEC}
+      - {capability: FS_READ, paths: args}
+    technique: Installing a crontab schedules arbitrary commands.
+    witness_templates:
+      - 'crontab {FILE}'
+  - id: crontab-remove
+    match: {flags_any: ['-r']}
+    effects:
+      - {capability: FS_WRITE, paths: any}
+    technique: "`-r` removes the user's crontab."
+    witness_templates:
+      - crontab -r
+  - id: crontab-list
+    match: {flags_only: ['-l', '-u'], flags_any: ['-l']}
+    effects: []
+    technique: Listing the crontab is harmless.

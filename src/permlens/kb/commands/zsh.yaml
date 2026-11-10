@@ -1,0 +1,29 @@
+program: zsh
+tags: [interpreter]
+closed_world: false
+forms:
+  - id: zsh-inline
+    match: {args_regex: '(^| )-[A-Za-z]*c[A-Za-z]*( |$)'}
+    effects:
+      - {capability: EXEC}
+    technique: '`-c` runs the given shell command string.'
+    witness_templates:
+      - "zsh -c '{CANARY}'"
+  - id: zsh-script
+    match: {args_regex: '^[^-]'}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: 'arg:1'}
+    technique: '`zsh <file>` runs the contents of that file; whoever can write it controls what runs.'
+    witness_templates:
+      - 'zsh {FILE}'
+  - id: zsh-stdin
+    match: {args_regex: '^(?!.*(^| )(--version|-V|--help|-h)( |$))(-\S* ?)*$'}
+    effects:
+      - {capability: EXEC}
+    technique: 'Without a script argument `zsh` reads a program from stdin (or starts a REPL).'
+    witness_templates:
+      - zsh -
+  - id: zsh-version
+    match: {flags_any: ['--version', '--help'], flags_only: ['--version', '--help'], args_regex: '^\S+$'}
+    effects: []
+    technique: Printing the version or help is harmless.

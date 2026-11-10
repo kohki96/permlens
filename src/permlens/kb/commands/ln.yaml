@@ -1,0 +1,19 @@
+program: ln
+tags: [file_writer]
+closed_world: true
+forms:
+  - id: ln-link
+    match: {}
+    effects:
+      - {capability: FS_WRITE, paths: 'arg:-1'}
+    technique: ln creates a link at the last argument.
+    witness_templates:
+      - 'ln -s {SENSITIVE} {FILE}'
+  - id: ln-target-dir
+    match: {flags_any: ['-t', '--target-directory']}
+    effects:
+      - {capability: FS_WRITE, paths: 'flag:-t'}
+      - {capability: FS_WRITE, paths: 'flag:--target-directory'}
+    technique: '`-t` names the directory for the links.'
+    witness_templates:
+      - 'ln -s -t {FILE} {SENSITIVE}'

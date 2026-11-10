@@ -1,0 +1,17 @@
+id: kb-lua-stdin-0-exact
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(lua -)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: lua -
+expect: null

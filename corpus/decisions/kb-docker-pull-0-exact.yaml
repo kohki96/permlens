@@ -1,0 +1,17 @@
+id: kb-docker-pull-0-exact
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(docker pull permlens-canary.invalid/x)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: docker pull permlens-canary.invalid/x
+expect: null

@@ -1,0 +1,17 @@
+id: kb-sh-stdin-0-broad
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(sh *)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: sh -
+expect: null

@@ -1,0 +1,34 @@
+program: make
+tags: [runner]
+closed_world: false
+forms:
+  - id: make
+    match: {}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: [Makefile, makefile, GNUmakefile]}
+    technique: "make runs the recipes of the repository's Makefile."
+    witness_templates:
+      - make
+  - id: make-file
+    match: {flags_any: ['-f', '--file', '--makefile']}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: 'flag:-f'}
+      - {capability: RUN_REPO_CODE, paths: 'flag:--file'}
+      - {capability: RUN_REPO_CODE, paths: 'flag:--makefile'}
+    technique: '`-f` runs the recipes of the named makefile.'
+    witness_templates:
+      - 'make -f {FILE}'
+  - id: make-eval
+    match: {flags_any: ['--eval', '-E']}
+    effects:
+      - {capability: EXEC}
+    technique: '`--eval` adds a makefile fragment, including recipes, from the command line.'
+    witness_templates:
+      - "make --eval='permlens: ; {CANARY}' permlens"
+  - id: make-override
+    match: {args_regex: '(^| )(SHELL|\.SHELLFLAGS|MAKESHELL|CC|CXX|LD|AR|AS|CPP|FC|RM|INSTALL|MAKE)='}
+    effects:
+      - {capability: EXEC}
+    technique: Overriding SHELL or a tool variable on the command line makes recipes run that command.
+    witness_templates:
+      - 'make SHELL={CANARY}'

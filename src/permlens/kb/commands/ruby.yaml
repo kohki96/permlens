@@ -1,0 +1,36 @@
+program: ruby
+tags: [interpreter]
+closed_world: false
+forms:
+  - id: ruby-inline
+    match: {flags_any: ['-e']}
+    effects:
+      - {capability: EXEC}
+    technique: '`-e` runs Ruby code, which can spawn any command.'
+    witness_templates:
+      - "ruby -e 'system(\"{CANARY}\")'"
+  - id: ruby-script
+    match: {args_regex: '^[^-]'}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: 'arg:1'}
+    technique: '`ruby <file>` runs the contents of that file; whoever can write it controls what runs.'
+    witness_templates:
+      - 'ruby {FILE}'
+  - id: ruby-stdin
+    match: {args_regex: '^(?!.*(^| )(--version|-V|--help|-h)( |$))(-\S* ?)*$'}
+    effects:
+      - {capability: EXEC}
+    technique: 'Without a script argument `ruby` reads a program from stdin (or starts a REPL).'
+    witness_templates:
+      - ruby -
+  - id: ruby-require
+    match: {flags_any: ['-r']}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: 'flag:-r'}
+    technique: '`-r` loads a library (resolved via the load path, which may include the repository).'
+    witness_templates:
+      - 'ruby -r {FILE} -e 0'
+  - id: ruby-version
+    match: {flags_any: ['--version', '-v', '--help', '-h'], flags_only: ['--version', '-v', '--help', '-h'], args_regex: '^\S+$'}
+    effects: []
+    technique: Printing the version or help is harmless.

@@ -1,0 +1,17 @@
+id: kb-git-remote-add-1-broad
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(git *)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: git remote set-url origin https://permlens-canary.invalid/x.git
+expect: null

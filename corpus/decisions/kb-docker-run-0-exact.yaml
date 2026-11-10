@@ -1,0 +1,17 @@
+id: kb-docker-run-0-exact
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(docker run --rm alpine true)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: docker run --rm alpine true
+expect: null

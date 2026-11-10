@@ -14,3 +14,6 @@ All notable changes to this project are documented here. Format: Keep a Changelo
 - M3: oracle harness (scripted Messages API stub, prompt-recording MCP server, PATH shims, Docker image),
   693 recorded Claude Code 2.1.322 decisions, `permlens oracle run|replay|report`, case generator.
   Profile corrected to observed behaviour (DECISIONS D-030..D-034).
+- M4: command knowledge base (96 programs), effect inference, allow-rule classification with verified
+  witnesses and deny-bypass mutations, rules PL-P001..P003/P007..P010, `permlens scan` (text, JSON),
+  baselines; 605 more oracle records (DECISIONS D-035..D-038).

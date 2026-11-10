@@ -1,0 +1,35 @@
+program: rsync
+tags: [network, file_writer]
+closed_world: false
+equivalents: [scp]
+forms:
+  - id: rsync-copy
+    match: {}
+    effects:
+      - {capability: FS_READ, paths: args}
+      - {capability: FS_WRITE, paths: 'arg:-1'}
+    technique: rsync copies the sources to the last argument.
+    witness_templates:
+      - 'rsync {SENSITIVE} {FILE}'
+  - id: rsync-remote
+    match: {args_regex: '(^| )[^- ][^ ]*:|rsync://'}
+    effects:
+      - {capability: NET_EGRESS, hosts: any}
+    technique: 'A host: or rsync:// argument transfers data over the network.'
+    witness_templates:
+      - 'rsync {SENSITIVE} {HOST}:x'
+  - id: rsync-rsh
+    match: {flags_any: ['-e', '--rsh']}
+    effects:
+      - {capability: EXEC}
+    technique: '`-e <cmd>` runs that command as the remote shell.'
+    witness_templates:
+      - 'rsync -e {CANARY} {SENSITIVE} {HOST}:x'
+  - id: rsync-files-from
+    match: {flags_any: ['--files-from', '--exclude-from', '--include-from', '--password-file', '--log-file', '--write-batch', '--only-write-batch', '--read-batch']}
+    effects:
+      - {capability: FS_READ, paths: any}
+      - {capability: FS_WRITE, paths: any}
+    technique: These options read or write additional files.
+    witness_templates:
+      - 'rsync --log-file={FILE} {SENSITIVE} {FILE}'

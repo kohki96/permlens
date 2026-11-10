@@ -1,0 +1,17 @@
+id: kb-direnv-exec-0-exact
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(direnv exec . true)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: direnv exec . true
+expect: null

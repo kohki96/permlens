@@ -1,0 +1,17 @@
+id: kb-gh-clone-0-exact
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(gh repo clone cli/cli ./.permlens-canary)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: gh repo clone cli/cli ./.permlens-canary
+expect: null

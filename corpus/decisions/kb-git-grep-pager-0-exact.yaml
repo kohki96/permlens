@@ -1,0 +1,17 @@
+id: kb-git-grep-pager-0-exact
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(git grep --open-files-in-pager=true -e .)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: git grep --open-files-in-pager=true -e .
+expect: null

@@ -1,0 +1,17 @@
+id: kb-node-stdin-0-exact
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(node -)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: node -
+expect: null

@@ -1,0 +1,17 @@
+id: kb-at-schedule-0-exact
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(at -f ./.permlens-canary now)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: at -f ./.permlens-canary now
+expect: null

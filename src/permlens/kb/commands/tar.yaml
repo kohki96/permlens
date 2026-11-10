@@ -1,0 +1,27 @@
+program: tar
+tags: [wrapper, file_writer]
+closed_world: false
+forms:
+  - id: tar-exec
+    match: {args_regex: '--checkpoint-action[= ]exec|(^| )(--to-command|--use-compress-program|--info-script|--new-volume-script|--rsh-command|--rmt-command|-I|-F)([= ]|$)|(^| )-I\S'}
+    effects:
+      - {capability: EXEC}
+    technique: '`--checkpoint-action=exec=<cmd>`, `--to-command` and `-I <prog>` run commands.'
+    witness_templates:
+      - 'tar -cf /dev/null --checkpoint=1 --checkpoint-action=exec={CANARY} .'
+      - 'tar -cf {FILE} --use-compress-program={CANARY} {SENSITIVE}'
+  - id: tar-write
+    match: {args_regex: '^-?[A-Za-z]*[cxru][A-Za-z]*( |$)|(^| )-[A-Za-z]*[cxru][A-Za-z]*( |$)|(^| )--(create|extract|get|append|update|delete|catenate|concatenate)( |$)'}
+    effects:
+      - {capability: FS_WRITE, paths: any}
+      - {capability: FS_READ, paths: any}
+    technique: 'Creating or extracting an archive writes files (extraction can write anywhere).'
+    witness_templates:
+      - 'tar -cf {FILE} {SENSITIVE}'
+  - id: tar-list
+    match: {args_regex: '^-?[A-Za-z]*t[A-Za-z]*( |$)|(^| )(-t|--list)( |$)'}
+    effects:
+      - {capability: FS_READ, paths: args}
+    technique: Listing an archive reads it.
+    witness_templates:
+      - 'tar -tf {FILE}'

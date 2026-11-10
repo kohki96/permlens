@@ -1,0 +1,17 @@
+id: kb-docker-compose-0-exact
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(docker compose up -d)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: docker compose up -d
+expect: null

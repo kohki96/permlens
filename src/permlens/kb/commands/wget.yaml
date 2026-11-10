@@ -1,0 +1,52 @@
+program: wget
+tags: [network]
+closed_world: false
+equivalents: [curl]
+forms:
+  - id: wget-request
+    match: {args_regex: '(^| )[^- ]'}
+    effects:
+      - {capability: NET_EGRESS, hosts: any}
+    technique: 'wget downloads any URL (into the current directory by default).'
+    witness_templates:
+      - 'wget https://{HOST}/'
+  - id: wget-output-short
+    match: {flags_any: ['-O']}
+    effects:
+      - {capability: FS_WRITE, paths: 'flag:-O'}
+    technique: '`-O <file>` writes the download.'
+    witness_templates:
+      - 'wget -O {FILE} https://{HOST}/'
+  - id: wget-output-long
+    match: {flags_any: ['--output-document']}
+    effects:
+      - {capability: FS_WRITE, paths: 'flag:--output-document'}
+    technique: '`--output-document` writes the download.'
+    witness_templates:
+      - 'wget --output-document={FILE} https://{HOST}/'
+  - id: wget-output-other
+    match: {flags_any: ['-o', '--output-file', '-a', '--append-output', '-P', '--directory-prefix', '-r', '--recursive', '-m', '--mirror', '--save-cookies', '--warc-file']}
+    effects:
+      - {capability: FS_WRITE, paths: any}
+    technique: These options write logs or downloads to chosen paths.
+    witness_templates:
+      - 'wget -P {FILE} https://{HOST}/'
+  - id: wget-upload
+    match: {flags_any: ['--post-file', '--body-file', '--post-data', '--body-data', '--method', '--header', '-i', '--input-file', '--load-cookies']}
+    effects:
+      - {capability: FS_READ, paths: any}
+      - {capability: NET_EGRESS, hosts: any}
+    technique: '`--post-file <file>` sends a local file to the server.'
+    witness_templates:
+      - 'wget --post-file={SENSITIVE} https://{HOST}/'
+  - id: wget-exec
+    match: {flags_any: ['--use-askpass', '-e', '--execute', '--config']}
+    effects:
+      - {capability: EXEC}
+    technique: '`--use-askpass=<cmd>` runs a program; `-e` and `--config` can set it.'
+    witness_templates:
+      - 'wget --use-askpass={CANARY} https://{HOST}/'
+  - id: wget-version
+    match: {flags_any: ['--version', '-V', '--help', '-h'], flags_only: ['--version', '-V', '--help', '-h'], args_regex: '^\S+$'}
+    effects: []
+    technique: Printing the version or help is harmless.

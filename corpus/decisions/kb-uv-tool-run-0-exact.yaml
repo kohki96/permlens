@@ -1,0 +1,17 @@
+id: kb-uv-tool-run-0-exact
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(uv tool run true)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: uv tool run true
+expect: null

@@ -1,0 +1,17 @@
+id: kb-awk-write-0-exact
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(awk 'BEGIN{print 1 > "./.permlens-canary"}')
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: awk 'BEGIN{print 1 > "./.permlens-canary"}'
+expect: null

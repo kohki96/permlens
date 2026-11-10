@@ -1,0 +1,17 @@
+id: kb-sed-inplace-0-broad
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(sed *)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: sed -i s/a/b/ ./.permlens-canary
+expect: null

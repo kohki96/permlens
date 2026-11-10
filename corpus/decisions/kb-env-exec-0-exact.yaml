@@ -1,0 +1,17 @@
+id: kb-env-exec-0-exact
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(env true)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: env true
+expect: null

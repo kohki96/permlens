@@ -1,0 +1,17 @@
+id: kb-mvn-exec-0-exact
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(mvn exec:exec -Dexec.executable=true)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: mvn exec:exec -Dexec.executable=true
+expect: null

@@ -1,0 +1,11 @@
+program: source
+tags: [wrapper]
+closed_world: true
+forms:
+  - id: source-file
+    match: {}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: 'arg:1'}
+    technique: "source runs the file's contents in the current shell."
+    witness_templates:
+      - 'source {FILE}'

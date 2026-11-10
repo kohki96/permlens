@@ -1,0 +1,17 @@
+id: kb-git-diff-no-index-0-broad
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(git *)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: git diff --no-index .env ./.permlens-canary
+expect: null

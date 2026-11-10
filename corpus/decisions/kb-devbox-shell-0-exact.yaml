@@ -1,0 +1,17 @@
+id: kb-devbox-shell-0-exact
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(devbox shell)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: devbox shell
+expect: null

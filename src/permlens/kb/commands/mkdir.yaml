@@ -1,0 +1,11 @@
+program: mkdir
+tags: [file_writer]
+closed_world: true
+forms:
+  - id: mkdir-write
+    match: {}
+    effects:
+      - {capability: FS_WRITE, paths: args}
+    technique: mkdir creates every directory argument.
+    witness_templates:
+      - 'mkdir -p {FILE}'

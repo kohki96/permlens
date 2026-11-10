@@ -1,0 +1,17 @@
+id: kb-git-fetch-0-exact
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(git fetch https://permlens-canary.invalid/x.git)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: git fetch https://permlens-canary.invalid/x.git
+expect: null

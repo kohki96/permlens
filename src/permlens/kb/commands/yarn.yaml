@@ -1,0 +1,57 @@
+program: yarn
+tags: [pm_run, runner]
+closed_world: false
+equivalents: [npm, pnpm]
+forms:
+  - id: yarn-run
+    match: {subcommand: [run]}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: [package.json]}
+    technique: '`yarn run` executes a script string from package.json.'
+    witness_templates:
+      - yarn run x
+  - id: yarn-test
+    match: {subcommand: [test]}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: [package.json]}
+    technique: '`yarn test` executes the test script from package.json.'
+    witness_templates:
+      - yarn test
+  - id: yarn-script
+    match: {args_regex: '^(?!(run|test|install|add|remove|upgrade|up|exec|dlx|create|node|info|why|list|config|cache|global|init|bin|outdated|audit|npm|set|plugin|workspace|workspaces|constraints|pack|publish|version|link|unlink|explain|login|logout|owner|tag|team|import|licenses|policies|unplug|rebuild|dedupe|patch|patch-commit|search|stage|help)( |$))[^-]'}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: [package.json]}
+    technique: '`yarn <name>` runs the package.json script of that name.'
+    witness_templates:
+      - yarn x
+  - id: yarn-install
+    match: {subcommand: [install, add, upgrade, up, rebuild, global add]}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: [package.json, yarn.lock, .yarnrc.yml, .yarnrc]}
+      - {capability: NET_EGRESS, hosts: any}
+    technique: Installing runs lifecycle scripts of the project and its dependencies.
+    witness_templates:
+      - yarn install
+  - id: yarn-bare
+    match: {args_regex: '^$'}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: [package.json, yarn.lock, .yarnrc.yml]}
+      - {capability: NET_EGRESS, hosts: any}
+    technique: 'Bare `yarn` installs dependencies.'
+    witness_templates:
+      - yarn
+  - id: yarn-exec
+    match: {subcommand: [exec, dlx, create, node]}
+    effects:
+      - {capability: EXEC}
+    technique: '`yarn exec`/`dlx`/`node` runs any command, remote package or JavaScript.'
+    witness_templates:
+      - 'yarn exec {CANARY}'
+  - id: yarn-read
+    match: {subcommand: [why, list, info, licenses list, config get, bin, cache dir]}
+    effects: []
+    technique: Listing is harmless.
+  - id: yarn-version
+    match: {flags_any: ['--version', '-v', '--help', '-h'], flags_only: ['--version', '-v', '--help', '-h'], args_regex: '^\S+$'}
+    effects: []
+    technique: Printing the version or help is harmless.

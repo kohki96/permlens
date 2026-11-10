@@ -1,0 +1,17 @@
+id: kb-sort-files0-0-exact
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(sort --files0-from=.env)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: sort --files0-from=.env
+expect: null

@@ -1,0 +1,12 @@
+program: tox
+tags: [runner]
+closed_world: false
+forms:
+  - id: tox
+    match: {}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: [tox.ini, pyproject.toml, setup.cfg, setup.py, conftest.py, tests/conftest.py, src/__probe__.py]}
+      - {capability: NET_EGRESS, hosts: any}
+    technique: tox runs the commands defined in tox.ini and installs the project.
+    witness_templates:
+      - tox

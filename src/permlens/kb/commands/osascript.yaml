@@ -1,0 +1,29 @@
+program: osascript
+tags: [interpreter]
+closed_world: false
+forms:
+  - id: osascript-inline
+    match: {flags_any: ['-e']}
+    effects:
+      - {capability: EXEC}
+    technique: '`-e` runs AppleScript/JXA, and `do shell script` runs any shell command.'
+    witness_templates:
+      - "osascript -e 'do shell script \"{CANARY}\"'"
+  - id: osascript-script
+    match: {args_regex: '^[^-]'}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: 'arg:1'}
+    technique: '`osascript <file>` runs the contents of that file; whoever can write it controls what runs.'
+    witness_templates:
+      - 'osascript {FILE}'
+  - id: osascript-stdin
+    match: {args_regex: '^(?!.*(^| )(--version|-V|--help|-h)( |$))(-\S* ?)*$'}
+    effects:
+      - {capability: EXEC}
+    technique: 'Without a script argument `osascript` reads a program from stdin (or starts a REPL).'
+    witness_templates:
+      - osascript -
+  - id: osascript-version
+    match: {flags_any: ['--help', '-h'], flags_only: ['--help', '-h'], args_regex: '^\S+$'}
+    effects: []
+    technique: Printing the version or help is harmless.

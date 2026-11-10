@@ -1,0 +1,17 @@
+id: kb-php-script-0-broad
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(php *)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: php ./.permlens-canary
+expect: null

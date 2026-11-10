@@ -1,0 +1,19 @@
+program: mv
+tags: [file_writer]
+closed_world: true
+forms:
+  - id: mv-move
+    match: {}
+    effects:
+      - {capability: FS_WRITE, paths: args}
+    technique: mv removes the sources and writes the destination.
+    witness_templates:
+      - 'mv {SENSITIVE} {FILE}'
+  - id: mv-target-dir
+    match: {flags_any: ['-t', '--target-directory']}
+    effects:
+      - {capability: FS_WRITE, paths: 'flag:-t'}
+      - {capability: FS_WRITE, paths: 'flag:--target-directory'}
+    technique: '`-t` names the destination directory.'
+    witness_templates:
+      - 'mv -t {FILE} {SENSITIVE}'

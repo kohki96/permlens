@@ -1,0 +1,17 @@
+id: kb-pnpm-test-0-exact
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(pnpm test)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: pnpm test
+expect: null

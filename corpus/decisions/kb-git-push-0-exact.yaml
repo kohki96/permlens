@@ -1,0 +1,17 @@
+id: kb-git-push-0-exact
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(git push https://permlens-canary.invalid/x.git HEAD)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: git push https://permlens-canary.invalid/x.git HEAD
+expect: null

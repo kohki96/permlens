@@ -1,0 +1,17 @@
+id: kb-git-receive-pack-0-exact
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(git push --receive-pack=true . HEAD:refs/heads/permlens)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: git push --receive-pack=true . HEAD:refs/heads/permlens
+expect: null

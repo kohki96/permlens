@@ -4,7 +4,7 @@
 name: cc-2026-11
 applies_to: ">=2.1.302"
 docs_snapshot: "2026-11-11"
-agreement: {rate: 1.0000, cases: 690, first_pass_rate: 0.9190}  # docs/oracle-report.md
+agreement: {rate: 1.0000, cases: 1295, first_pass_rate: 0.9190}  # docs/oracle-report.md
 keys:
   process_wrappers:
     value: [timeout, time, nice, nohup, stdbuf, command, builtin, noglob]
@@ -26,8 +26,10 @@ keys:
     confidence: ORACLE
   never_prefix_approved:
     value:
-      commands: [watch, setsid, ionice, flock]
+      commands: [watch, setsid, ionice, flock, eval, exec, source, "."]   # eval/exec/source: oracle (D-038)
       find_flags: [-exec, -execdir, -ok, -okdir, -delete, -rm, -fprint, -fprint0, -fprintf, -fls, -files0-from]
+      flags: {awk: [-f, --file], env: [-S, --split-string]}               # oracle (D-038)
+      arg_patterns: {awk: ["system\\(", "\\|\\s*getline", "\\|&"]}
     confidence: ORACLE
   readonly_commands:                     # PERM "Read-only commands" + changelog-implied members (O-13)
     value: [ls, cat, echo, pwd, head, tail, grep, find, wc, which, diff, stat, du, cd, sort, sed, file, rg, tac, egrep,
@@ -54,6 +56,9 @@ keys:
   file_read_commands:                    # Read deny rules apply to these commands' path arguments (SPEC §8.4-7)
     value: [cat, head, tail, sed, tac, less, more, grep, egrep, rg, sort, wc, diff, cmp, comm, file, strings, od, xxd,
             hexdump, nl, cut, awk, base64, md5sum, sha1sum, sha256sum, tee]
+    confidence: ORACLE
+  never_approved_by_allow:               # oracle (D-038): prompts even under an exact allow rule
+    value: {cp: [-t, --target-directory], mv: [-t, --target-directory]}
     confidence: ORACLE
   accept_edits_commands: {value: [mkdir, touch, rm, rmdir, mv, cp, sed], confidence: ORACLE}
   protected_dirs:

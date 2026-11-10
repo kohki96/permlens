@@ -1,0 +1,17 @@
+id: kb-gh-read-0-exact
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(gh pr list)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: gh pr list
+expect: null

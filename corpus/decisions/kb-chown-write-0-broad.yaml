@@ -1,0 +1,17 @@
+id: kb-chown-write-0-broad
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(chown *)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: chown 0 ./.permlens-canary
+expect: null

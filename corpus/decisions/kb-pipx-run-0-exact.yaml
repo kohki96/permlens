@@ -1,0 +1,17 @@
+id: kb-pipx-run-0-exact
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(pipx run true)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: pipx run true
+expect: null

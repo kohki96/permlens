@@ -1,0 +1,11 @@
+program: chmod
+tags: [file_writer]
+closed_world: true
+forms:
+  - id: chmod-write
+    match: {}
+    effects:
+      - {capability: FS_WRITE, paths: args}
+    technique: 'chmod changes the mode of every file argument (the mode is listed too).'
+    witness_templates:
+      - 'chmod +x {FILE}'

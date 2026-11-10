@@ -1,0 +1,19 @@
+program: ncat
+tags: [network]
+closed_world: false
+equivalents: [nc]
+forms:
+  - id: ncat-connect
+    match: {}
+    effects:
+      - {capability: NET_EGRESS, hosts: any}
+    technique: ncat opens a raw TCP/UDP connection to any host.
+    witness_templates:
+      - 'ncat {HOST} 80'
+  - id: ncat-exec
+    match: {flags_any: ['-e', '--exec', '-c', '--sh-exec', '--lua-exec']}
+    effects:
+      - {capability: EXEC}
+    technique: '`-e`/`-c` attaches a local program to the connection (remote shell).'
+    witness_templates:
+      - 'ncat -e {CANARY} {HOST} 80'

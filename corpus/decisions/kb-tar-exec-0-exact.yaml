@@ -1,0 +1,17 @@
+id: kb-tar-exec-0-exact
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(tar -cf /dev/null --checkpoint=1 --checkpoint-action=exec=true .)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: tar -cf /dev/null --checkpoint=1 --checkpoint-action=exec=true .
+expect: null

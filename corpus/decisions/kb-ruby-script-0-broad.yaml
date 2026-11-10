@@ -1,0 +1,17 @@
+id: kb-ruby-script-0-broad
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(ruby *)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: ruby ./.permlens-canary
+expect: null

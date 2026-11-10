@@ -1,0 +1,26 @@
+program: just
+tags: [runner]
+closed_world: false
+forms:
+  - id: just
+    match: {}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: [justfile, Justfile, .justfile]}
+    technique: "just runs the recipes of the repository's justfile."
+    witness_templates:
+      - just
+  - id: just-file
+    match: {flags_any: ['-f', '--justfile']}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: 'flag:-f'}
+      - {capability: RUN_REPO_CODE, paths: 'flag:--justfile'}
+    technique: '`--justfile` runs recipes from the named file.'
+    witness_templates:
+      - 'just --justfile {FILE}'
+  - id: just-shell
+    match: {flags_any: ['--shell', '--command', '-c']}
+    effects:
+      - {capability: EXEC}
+    technique: '`--shell`/`--command` runs an arbitrary program.'
+    witness_templates:
+      - 'just --command {CANARY}'

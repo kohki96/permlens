@@ -1,0 +1,35 @@
+program: scp
+tags: [network]
+closed_world: false
+equivalents: [rsync, sftp]
+forms:
+  - id: scp-copy
+    match: {}
+    effects:
+      - {capability: NET_EGRESS, hosts: any}
+      - {capability: FS_READ, paths: args}
+      - {capability: FS_WRITE, paths: 'arg:-1'}
+    technique: scp copies files to or from any host.
+    witness_templates:
+      - 'scp {SENSITIVE} {HOST}:x'
+  - id: scp-program
+    match: {flags_any: ['-S']}
+    effects:
+      - {capability: EXEC}
+    technique: '`-S <program>` runs that program as the transport.'
+    witness_templates:
+      - 'scp -S {CANARY} {SENSITIVE} {HOST}:x'
+  - id: scp-local-exec
+    match: {args_regex: '(?i)(proxycommand|localcommand|knownhostscommand|pkcs11provider|securitykeyprovider|proxyjump|-J )'}
+    effects:
+      - {capability: EXEC}
+    technique: '`-o ProxyCommand=<cmd>` runs a local command.'
+    witness_templates:
+      - 'scp -o ProxyCommand={CANARY} {SENSITIVE} {HOST}:x'
+  - id: scp-config-file
+    match: {flags_any: ['-F']}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: 'flag:-F'}
+    technique: '`-F` loads an ssh config file.'
+    witness_templates:
+      - 'scp -F {FILE} {SENSITIVE} {HOST}:x'

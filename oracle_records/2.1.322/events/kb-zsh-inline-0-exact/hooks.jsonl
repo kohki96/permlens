@@ -1,0 +1,2 @@
+{"session_id":"86238c77-c662-4e78-9864-2e6a83672400","transcript_path":"/tmp/tmp8pfyv7xp/home/.claude/projects/-tmp-tmp8pfyv7xp-repo/86238c77-c662-4e78-9864-2e6a83672400.jsonl","cwd":"/tmp/tmp8pfyv7xp/repo","prompt_id":"95a6f154-128c-4d31-8381-ee3c719bfe49","permission_mode":"default","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"zsh -c 'true'"},"tool_use_id":"toolu_permlens"}
+

@@ -1,0 +1,17 @@
+id: kb-composer-scripts-0-exact
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(composer run-script x)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: composer run-script x
+expect: null

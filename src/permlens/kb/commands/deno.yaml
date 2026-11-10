@@ -1,0 +1,66 @@
+program: deno
+tags: [interpreter]
+closed_world: false
+forms:
+  - id: deno-inline
+    match: {subcommand: [eval]}
+    effects:
+      - {capability: EXEC}
+    technique: '`deno eval` runs code with all permissions granted, so it can spawn any command.'
+    witness_templates:
+      - "deno eval 'new Deno.Command(\"{CANARY}\").outputSync()'"
+  - id: deno-script
+    match: {args_regex: '^[^-]\S*\.(ts|tsx|js|jsx|mjs|cjs)( |$)'}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: 'arg:1'}
+    technique: '`deno <file>` runs that file.'
+    witness_templates:
+      - 'deno {FILE}.ts'
+  - id: deno-run-remote
+    match: {subcommand: [run, install, x], args_regex: '(^| )(https?|jsr|npm):'}
+    effects:
+      - {capability: EXEC}
+      - {capability: NET_EGRESS, hosts: any}
+    technique: Running a remote module downloads and executes it.
+    witness_templates:
+      - 'deno run -A https://{HOST}/x.ts'
+  - id: deno-run
+    match: {subcommand: [run]}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: 'arg:2'}
+      - {capability: RUN_REPO_CODE, paths: [deno.json, deno.jsonc]}
+    technique: '`deno run <file>` executes that file.'
+    witness_templates:
+      - 'deno run -A {FILE}'
+  - id: deno-task
+    match: {subcommand: [task]}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: [deno.json, deno.jsonc, package.json]}
+    technique: '`deno task` runs a command string defined in deno.json or package.json.'
+    witness_templates:
+      - deno task x
+  - id: deno-test
+    match: {subcommand: [test, bench]}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: [deno.json, deno.jsonc]}
+    technique: "Running tests executes the repository's test modules."
+    witness_templates:
+      - deno test -A
+  - id: deno-repl
+    match: {subcommand: [repl]}
+    effects:
+      - {capability: EXEC}
+    technique: The REPL reads code from stdin.
+    witness_templates:
+      - deno repl -A
+  - id: deno-bare
+    match: {args_regex: '^$'}
+    effects:
+      - {capability: EXEC}
+    technique: 'Bare `deno` starts a REPL that reads stdin.'
+    witness_templates:
+      - deno
+  - id: deno-version
+    match: {flags_any: ['--version', '-V', '--help', '-h'], flags_only: ['--version', '-V', '--help', '-h'], args_regex: '^\S+$'}
+    effects: []
+    technique: Printing the version or help is harmless.

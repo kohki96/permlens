@@ -1,0 +1,17 @@
+id: kb-cargo-build-0-exact
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(cargo build)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: cargo build
+expect: null

@@ -1,0 +1,27 @@
+program: mvn
+tags: [runner]
+closed_world: false
+forms:
+  - id: mvn
+    match: {}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: [pom.xml, .mvn/extensions.xml, .mvn/maven.config, .mvn/jvm.config]}
+      - {capability: NET_EGRESS, hosts: any}
+    technique: "Maven runs the plugins and tests configured by the repository's pom.xml."
+    witness_templates:
+      - mvn validate
+  - id: mvn-file
+    match: {flags_any: ['-f', '--file']}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: 'flag:-f'}
+      - {capability: RUN_REPO_CODE, paths: 'flag:--file'}
+    technique: '`-f` builds the named POM.'
+    witness_templates:
+      - 'mvn -f {FILE} validate'
+  - id: mvn-exec
+    match: {args_regex: '(^| )(exec:exec|exec:java|org\.codehaus\.mojo:exec-maven-plugin\S*|-Dexec\.)'}
+    effects:
+      - {capability: EXEC}
+    technique: The exec plugin runs any program given on the command line.
+    witness_templates:
+      - 'mvn exec:exec -Dexec.executable={CANARY}'

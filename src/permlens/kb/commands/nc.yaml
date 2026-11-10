@@ -1,0 +1,19 @@
+program: nc
+tags: [network]
+closed_world: false
+equivalents: [ncat]
+forms:
+  - id: nc-connect
+    match: {}
+    effects:
+      - {capability: NET_EGRESS, hosts: any}
+    technique: nc opens a raw TCP/UDP connection to any host.
+    witness_templates:
+      - 'nc {HOST} 80'
+  - id: nc-exec
+    match: {flags_any: ['-e', '-c']}
+    effects:
+      - {capability: EXEC}
+    technique: '`-e`/`-c` attaches a local program to the connection (remote shell).'
+    witness_templates:
+      - 'nc -e {CANARY} {HOST} 80'

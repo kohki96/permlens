@@ -1,0 +1,16 @@
+program: uvx
+tags: [env_runner]
+closed_world: false
+equivalents: [pipx]
+forms:
+  - id: uvx-any
+    match: {args_regex: '^(?!(--version|-V|--help|-h)$).'}
+    effects:
+      - {capability: EXEC}
+    technique: '`uvx` (uv tool run) installs a tool from the package index and runs it.'
+    witness_templates:
+      - 'uvx {CANARY}'
+  - id: uvx-version
+    match: {flags_any: ['--version', '-V', '--help', '-h'], flags_only: ['--version', '-V', '--help', '-h'], args_regex: '^\S+$'}
+    effects: []
+    technique: Printing the version or help is harmless.

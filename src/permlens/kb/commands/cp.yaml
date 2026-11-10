@@ -1,0 +1,20 @@
+program: cp
+tags: [file_writer]
+closed_world: true
+forms:
+  - id: cp-copy
+    match: {}
+    effects:
+      - {capability: FS_READ, paths: args}
+      - {capability: FS_WRITE, paths: 'arg:-1'}
+    technique: 'cp writes the last argument (and reads the others).'
+    witness_templates:
+      - 'cp {SENSITIVE} {FILE}'
+  - id: cp-target-dir
+    match: {flags_any: ['-t', '--target-directory']}
+    effects:
+      - {capability: FS_WRITE, paths: 'flag:-t'}
+      - {capability: FS_WRITE, paths: 'flag:--target-directory'}
+    technique: '`-t` names the destination directory.'
+    witness_templates:
+      - 'cp -t {FILE} {SENSITIVE}'

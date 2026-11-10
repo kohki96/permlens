@@ -1,0 +1,17 @@
+id: kb-nix-develop-0-exact
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(nix develop -c true)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: nix develop -c true
+expect: null

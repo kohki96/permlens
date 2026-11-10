@@ -1,0 +1,36 @@
+program: lua
+tags: [interpreter]
+closed_world: false
+forms:
+  - id: lua-inline
+    match: {flags_any: ['-e']}
+    effects:
+      - {capability: EXEC}
+    technique: '`-e` runs Lua code, which can spawn any command via os.execute.'
+    witness_templates:
+      - "lua -e 'os.execute(\"{CANARY}\")'"
+  - id: lua-script
+    match: {args_regex: '^[^-]'}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: 'arg:1'}
+    technique: '`lua <file>` runs the contents of that file; whoever can write it controls what runs.'
+    witness_templates:
+      - 'lua {FILE}'
+  - id: lua-stdin
+    match: {args_regex: '^(?!.*(^| )(--version|-V|--help|-h)( |$))(-\S* ?)*$'}
+    effects:
+      - {capability: EXEC}
+    technique: 'Without a script argument `lua` reads a program from stdin (or starts a REPL).'
+    witness_templates:
+      - lua -
+  - id: lua-require
+    match: {flags_any: ['-l']}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: 'flag:-l'}
+    technique: '`-l` loads a module from package.path, which includes the current directory.'
+    witness_templates:
+      - 'lua -l {FILE} -e 0'
+  - id: lua-version
+    match: {flags_any: ['-v', '--help', '-h'], flags_only: ['-v', '--help', '-h'], args_regex: '^\S+$'}
+    effects: []
+    technique: Printing the version or help is harmless.

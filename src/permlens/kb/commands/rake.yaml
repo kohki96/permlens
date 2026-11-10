@@ -1,0 +1,27 @@
+program: rake
+tags: [runner]
+closed_world: false
+forms:
+  - id: rake
+    match: {}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: [Rakefile, rakefile, Rakefile.rb, rakefile.rb, rakelib]}
+    technique: "rake executes the repository's Rakefile, which is Ruby code."
+    witness_templates:
+      - rake
+  - id: rake-execute
+    match: {flags_any: ['-e', '--execute', '-p', '--execute-print', '-E', '--execute-continue']}
+    effects:
+      - {capability: EXEC}
+    technique: '`-e` runs Ruby code.'
+    witness_templates:
+      - "rake -e 'system(\"{CANARY}\")'"
+  - id: rake-file
+    match: {flags_any: ['-f', '--rakefile', '-r', '--require']}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: 'flag:-f'}
+      - {capability: RUN_REPO_CODE, paths: 'flag:--rakefile'}
+      - {capability: RUN_REPO_CODE, paths: 'flag:-r'}
+    technique: '`-f` loads the named Rakefile.'
+    witness_templates:
+      - 'rake -f {FILE}'

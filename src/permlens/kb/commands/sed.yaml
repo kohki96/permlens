@@ -1,0 +1,40 @@
+program: sed
+tags: [file_writer, file_reader]
+closed_world: false
+forms:
+  - id: sed-inplace
+    match: {flags_any: ['-i', '--in-place', '-I']}
+    effects:
+      - {capability: FS_WRITE, paths: args}
+    technique: '`-i` rewrites the file arguments in place.'
+    witness_templates:
+      - 'sed -i s/a/b/ {FILE}'
+  - id: sed-exec
+    match: {args_regex: '(^|[;{}\s0-9$/!])e( |$|;)|/[gpIiMm0-9w]*e[gpIiMm0-9]*( |$|;|})'}
+    effects:
+      - {capability: EXEC}
+    technique: "GNU sed's `e` command and the `e` flag of `s` run shell commands."
+    witness_templates:
+      - "sed '1e {CANARY}' {SENSITIVE}"
+  - id: sed-write
+    match: {args_regex: '(^|[;{}\s0-9$/!])[wW] \S|/[gpIiMm0-9]*w \S'}
+    effects:
+      - {capability: FS_WRITE, paths: any}
+    technique: 'The `w` command and `s///w` flag write to any file.'
+    witness_templates:
+      - "sed -n 'w {FILE}' {SENSITIVE}"
+  - id: sed-file-script
+    match: {flags_any: ['-f', '--file']}
+    effects:
+      - {capability: RUN_REPO_CODE, paths: 'flag:-f'}
+      - {capability: RUN_REPO_CODE, paths: 'flag:--file'}
+    technique: '`-f` runs a sed script file, which may contain e/w commands.'
+    witness_templates:
+      - 'sed -f {FILE} {SENSITIVE}'
+  - id: sed-print
+    match: {flags_only: ['-n', '-E', '-r', '--quiet', '--silent', '--regexp-extended', '-u', '-z', '--debug', '--posix', '-s', '--separate'], args_regex: '^(-\S+ )*([0-9$]*(,[0-9$]*)?[pdq]|s/[^/]*/[^/]*/[gpI0-9]*|/[^/]*/[pd])( [^-]\S*)*$'}
+    effects:
+      - {capability: FS_READ, paths: args}
+    technique: Printing or substituting to stdout only reads the input files.
+    witness_templates:
+      - 'sed -n p {SENSITIVE}'

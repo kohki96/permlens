@@ -1,0 +1,17 @@
+id: kb-git-clone-upload-pack-0-broad
+tags:
+- kb
+source: knowledge base witness template
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(git *)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: git clone -u true . ./.permlens-canary
+expect: null
