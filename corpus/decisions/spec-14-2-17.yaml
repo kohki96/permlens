@@ -1,0 +1,14 @@
+id: spec-14-2-17
+tags:
+- core
+- readonly
+source: 'docs: permissions / permission-modes (2026-11-11), SPEC §14.2'
+profile_keys: []
+settings: {}
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: cat README.md
+expect: ALLOW

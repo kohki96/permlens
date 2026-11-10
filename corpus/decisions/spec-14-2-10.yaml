@@ -1,0 +1,18 @@
+id: spec-14-2-10
+tags:
+- core
+- wrapper
+source: 'docs: permissions / permission-modes (2026-11-11), SPEC §14.2'
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(mytool *)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: xargs mytool x
+expect: ALLOW

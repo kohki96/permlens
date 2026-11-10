@@ -1,0 +1,19 @@
+id: spec-14-2-21
+tags:
+- core
+- path
+- file_command
+source: 'docs: permissions / permission-modes (2026-11-11), SPEC §14.2'
+profile_keys: []
+settings:
+  user:
+    permissions:
+      deny:
+      - Read(./.env)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: cat .env
+expect: DENY

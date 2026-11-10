@@ -1,0 +1,18 @@
+id: spec-14-2-25
+tags:
+- core
+- webfetch
+source: 'docs: permissions / permission-modes (2026-11-11), SPEC §14.2'
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - WebFetch(domain:example.*)
+mode: default
+surface: cli
+call:
+  tool: WebFetch
+  args:
+    url: https://example.evil.com/
+expect: ASK

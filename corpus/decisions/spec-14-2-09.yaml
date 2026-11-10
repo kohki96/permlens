@@ -1,0 +1,18 @@
+id: spec-14-2-09
+tags:
+- core
+- wrapper
+source: 'docs: permissions / permission-modes (2026-11-11), SPEC §14.2'
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(npm test *)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: timeout 30 npm test
+expect: ALLOW

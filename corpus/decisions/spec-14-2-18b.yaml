@@ -1,0 +1,14 @@
+id: spec-14-2-18b
+tags:
+- core
+- default
+source: 'docs: permissions / permission-modes (2026-11-11), SPEC §14.2'
+profile_keys: []
+settings: {}
+mode: dontAsk
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: npm install
+expect: DENY

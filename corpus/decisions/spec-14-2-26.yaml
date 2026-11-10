@@ -1,0 +1,18 @@
+id: spec-14-2-26
+tags:
+- core
+- mcp
+- ineffective
+source: 'docs: permissions / permission-modes (2026-11-11), SPEC §14.2'
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - mcp__*
+mode: default
+surface: cli
+call:
+  tool: mcp__github__create_issue
+  args: {}
+expect: ASK

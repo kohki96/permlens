@@ -1,0 +1,14 @@
+id: spec-14-2-32
+tags:
+- core
+- mode
+source: 'docs: permissions / permission-modes (2026-11-11), SPEC §14.2'
+profile_keys: []
+settings: {}
+mode: acceptEdits
+surface: cli
+call:
+  tool: Edit
+  args:
+    file_path: package.json
+expect: ALLOW

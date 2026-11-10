@@ -1,0 +1,18 @@
+id: spec-14-2-29
+tags:
+- core
+- protected
+source: 'docs: permissions / permission-modes (2026-11-11), SPEC §14.2'
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Edit(.claude/**)
+mode: default
+surface: cli
+call:
+  tool: Edit
+  args:
+    file_path: .claude/settings.json
+expect: ASK

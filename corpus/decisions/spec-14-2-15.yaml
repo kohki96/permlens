@@ -1,0 +1,20 @@
+id: spec-14-2-15
+tags:
+- core
+- precedence
+source: 'docs: permissions / permission-modes (2026-11-11), SPEC §14.2'
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(aws s3 ls)
+      deny:
+      - Bash(aws *)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: aws s3 ls
+expect: DENY

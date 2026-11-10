@@ -1,0 +1,15 @@
+id: start-mode-06
+tags:
+- core
+- start_mode
+source: 'docs: permission-modes (2026-11-11), SPEC §14.2'
+profile_keys:
+- project_mode_ignored
+- builtin_start_mode
+settings:
+  user:
+    permissions:
+      defaultMode: bypassPermissions
+      disableBypassPermissionsMode: disable
+surface: cli
+start_mode: default

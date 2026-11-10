@@ -1,0 +1,18 @@
+id: spec-14-2-34
+tags:
+- core
+- bypass
+source: 'docs: permissions / permission-modes (2026-11-11), SPEC §14.2'
+profile_keys: []
+settings:
+  user:
+    permissions:
+      ask:
+      - Bash(git push *)
+mode: bypassPermissions
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: git push origin main
+expect: ASK

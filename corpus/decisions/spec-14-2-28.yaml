@@ -1,0 +1,17 @@
+id: spec-14-2-28
+tags:
+- core
+- mcp
+source: 'docs: permissions / permission-modes (2026-11-11), SPEC §14.2'
+profile_keys: []
+settings:
+  user:
+    permissions:
+      deny:
+      - mcp__*
+mode: default
+surface: cli
+call:
+  tool: mcp__github__get_issue
+  args: {}
+expect: DENY

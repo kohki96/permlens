@@ -1,0 +1,19 @@
+id: spec-14-2-37
+tags:
+- core
+- path
+- anchor
+source: 'docs: permissions / permission-modes (2026-11-11), SPEC §14.2'
+profile_keys: []
+settings:
+  user:
+    permissions:
+      deny:
+      - Read(/secrets/**)
+mode: default
+surface: cli
+call:
+  tool: Read
+  args:
+    file_path: secrets/a
+expect: ALLOW

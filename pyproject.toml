@@ -48,7 +48,7 @@ select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF"]
 ignore = ["RUF001", "RUF002", "RUF003"]
 
 [tool.ruff.lint.per-file-ignores]
-"tests/**" = ["S101", "S603", "S607"]
+"tests/**" = ["S101", "S108", "S603", "S607"]
 "src/permlens/oracle/**" = ["S603", "S607", "S104"]
 
 [tool.mypy]

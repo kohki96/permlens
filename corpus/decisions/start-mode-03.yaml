@@ -1,0 +1,14 @@
+id: start-mode-03
+tags:
+- core
+- start_mode
+source: 'docs: permission-modes (2026-11-11), SPEC §14.2'
+profile_keys:
+- project_mode_ignored
+- builtin_start_mode
+settings:
+  project:
+    permissions:
+      defaultMode: auto
+surface: cli
+start_mode: auto

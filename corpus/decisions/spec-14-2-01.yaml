@@ -1,0 +1,18 @@
+id: spec-14-2-01
+tags:
+- core
+- wildcard
+source: 'docs: permissions / permission-modes (2026-11-11), SPEC §14.2'
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(deploy *)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: deploy prod
+expect: ALLOW

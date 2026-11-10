@@ -1,0 +1,132 @@
+# Permission semantics of Claude Code, from the 2026-11-11 docs snapshot (docs/snapshots/MANIFEST.md).
+# Every key starts at confidence MODEL; M3 (oracle) rewrites confirmed keys to ORACLE.
+# Corrections against SPEC §8.6 are recorded in docs/DECISIONS.md (D-005 .. D-025).
+name: cc-2026-11
+applies_to: ">=2.1.302"
+docs_snapshot: "2026-11-11"
+agreement: {rate: null, cases: 0}   # 未計測 until M3 produces oracle records
+keys:
+  process_wrappers:
+    value: [timeout, time, nice, nohup, stdbuf, command, builtin, noglob]
+    confidence: MODEL
+  wrapper_not_stripped_forms:            # `command -v x` is a lookup, not a wrapper
+    value: ["command -v", "command -V"]
+    confidence: MODEL
+  bare_xargs_stripped: {value: true, confidence: MODEL}
+  safe_env_vars:                         # O-17; docs give NODE_ENV, LANG, TZ, NO_COLOR as examples
+    value: [NODE_ENV, LANG, LANGUAGE, LC_ALL, LC_CTYPE, LC_MESSAGES, LC_COLLATE, LC_NUMERIC, LC_TIME, TZ, NO_COLOR,
+            FORCE_COLOR, TERM, COLUMNS, LINES, CI, PAGER, GIT_PAGER]
+    confidence: MODEL
+  deny_sees_through_exec_wrappers:       # CL 2.1.113
+    value: [env, sudo, watch, ionice, setsid, nice, timeout, time, nohup, stdbuf, command, builtin, noglob, xargs, flock]
+    since: "2.1.113"
+    confidence: MODEL
+  never_prefix_approved:
+    value:
+      commands: [watch, setsid, ionice, flock]
+      find_flags: [-exec, -delete, -rm, -fprint, -files0-from]
+    confidence: MODEL
+  readonly_commands:                     # PERM "Read-only commands" + changelog-implied members (O-13)
+    value: [ls, cat, echo, pwd, head, tail, grep, find, wc, which, diff, stat, du, cd, sort, file, rg, tac, egrep,
+            comm, cmp, fmt, numfmt, expr, test, printf, seq, tsort, pr, getconf, ps, pgrep, lsof, tput, fd, fdfind]
+    confidence: MODEL
+  readonly_unsafe_flags:                 # flags that take a read-only command out of the set
+    value:
+      sort: ["-o", "--output"]
+      find: ["-exec", "-execdir", "-ok", "-okdir", "-delete", "-fprint", "-fprint0", "-fprintf", "-fls", "-rm"]
+      file: ["-m", "--magic-file", "-f", "--files-from"]
+      which: ["-i", "--read-alias", "--read-functions"]
+      rg: ["--pre", "--search-zip", "-z"]
+      fd: ["-x", "--exec", "-X", "--exec-batch"]
+      fdfind: ["-x", "--exec", "-X", "--exec-batch"]
+    confidence: MODEL
+  readonly_git_forms:                    # O-20
+    value: [status, diff, log, show, "branch", rev-parse, blame, grep]
+    confidence: MODEL
+  readonly_git_unsafe_flags:
+    value: ["-c", "--config-env", "--output", "-o", "--ext-diff", "--exec-path", "--upload-pack", "-C", "--git-dir",
+            "--work-tree"]
+    confidence: MODEL
+  file_read_commands:                    # Read deny rules apply to these commands' path arguments (SPEC §8.4-7)
+    value: [cat, head, tail, sed, tac, less, more, grep, egrep, rg, sort, wc, diff, cmp, comm, file, strings, od, xxd,
+            hexdump, nl, cut, awk, base64, md5sum, sha1sum, sha256sum, tee]
+    confidence: MODEL
+  accept_edits_commands: {value: [mkdir, touch, rm, rmdir, mv, cp, sed], confidence: MODEL}
+  protected_dirs:
+    value: [.git, .config/git, .vscode, .idea, .husky, .cargo, .devcontainer, .yarn, .mvn, .claude]
+    confidence: MODEL
+  protected_dir_exceptions:
+    value: [.claude/worktrees]
+    confidence: MODEL
+  protected_files:
+    value: [.gitconfig, .gitmodules, .bashrc, .bash_profile, .bash_login, .bash_aliases, .bash_logout, .zshrc, .zprofile,
+            .zshenv, .zlogin, .zlogout, .profile, .envrc, .npmrc, .yarnrc, .yarnrc.yml, .pnp.cjs, .pnp.loader.mjs,
+            .pnpmfile.cjs, bunfig.toml, .bunfig.toml, .bazelrc, .bazelversion, .bazeliskrc, .pre-commit-config.yaml,
+            lefthook.yml, lefthook.yaml, .lefthook.yml, .lefthook.yaml, gradle-wrapper.properties,
+            maven-wrapper.properties, .devcontainer.json, .ripgreprc, pyrightconfig.json, .mcp.json, .claude.json]
+    confidence: MODEL
+  critical_paths:                        # S3: rm/rmdir targets that always prompt
+    value: {root: true, root_children: true, home: true, workdir_and_parents: true}
+    confidence: MODEL
+  read_deny_blocks_edit: {value: true, confidence: MODEL}
+  read_deny_blocks_write: {value: true, since: "2.1.228", confidence: MODEL}
+  project_mode_ignored: {value: [auto, bypassPermissions], since: "2.1.257", confidence: MODEL}
+  builtin_start_mode: {value: {cli: auto, headless: default}, since: "2.1.302", confidence: MODEL}
+  subagent_bypass_ignored: {value: true, since: "2.1.267", confidence: MODEL}
+  opaque_shell_constructs:               # D-010: heredocs and file redirects are no longer opaque
+    value: [command_substitution, backticks, process_substitution, subshell]
+    confidence: MODEL
+  auto_mode_stripped:
+    value: {tools: [Agent, Task, Monitor], shell_tags: [interpreter, pm_run]}
+    confidence: MODEL
+  plan_uses_classifier: {value: true, confidence: MODEL}   # D-014
+  sandbox_ask_skip_bare: {value: true, confidence: MODEL}  # D-013
+  read_outside_workdir:                  # default for Read/Grep/Glob outside working dirs (O-05)
+    value: ASK
+    confidence: MODEL
+  readonly_bash_outside_workdir:         # O-05: built-in read-only commands may read outside working dirs
+    value: ALLOW
+    confidence: MODEL
+  tool_baseline:                         # TOOLS "Permission required" (D-023). ALLOW = no prompt in default mode
+    value:
+      Agent: ALLOW
+      Task: ALLOW
+      Artifact: ASK
+      AskUserQuestion: ALLOW
+      CronCreate: ALLOW
+      CronDelete: ALLOW
+      CronList: ALLOW
+      EndConversation: ALLOW
+      EnterPlanMode: ALLOW
+      EnterWorktree: ASK
+      ExitPlanMode: ASK
+      ExitWorktree: ALLOW
+      ListAgents: ALLOW
+      ListMcpResourcesTool: ALLOW
+      LSP: ALLOW
+      Monitor: ASK
+      NotebookEdit: ASK
+      PushNotification: ALLOW
+      ReadMcpResourceTool: ALLOW
+      RemoteTrigger: ALLOW
+      ReportFindings: ALLOW
+      ScheduleWakeup: ALLOW
+      SendFeedback: ALLOW
+      SendMessage: ALLOW
+      SendUserFile: ALLOW
+      ShareOnboardingGuide: ASK
+      Skill: ASK
+      SubagentHandback: ALLOW
+      TaskCreate: ALLOW
+      TaskGet: ALLOW
+      TaskList: ALLOW
+      TaskStop: ALLOW
+      TaskUpdate: ALLOW
+      TodoWrite: ALLOW
+      ToolSearch: ALLOW
+      WaitForMcpServers: ALLOW
+      WebFetch: ASK
+      WebSearch: ASK
+      Workflow: ASK
+      "*": ASK
+    confidence: MODEL

@@ -1,0 +1,20 @@
+id: spec-14-2-16
+tags:
+- core
+- precedence
+source: 'docs: permissions / permission-modes (2026-11-11), SPEC §14.2'
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(git push origin main)
+      ask:
+      - Bash(git push *)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: git push origin main
+expect: ASK

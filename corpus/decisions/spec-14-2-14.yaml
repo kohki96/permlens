@@ -1,0 +1,18 @@
+id: spec-14-2-14
+tags:
+- core
+- never_prefix
+source: 'docs: permissions / permission-modes (2026-11-11), SPEC §14.2'
+profile_keys: []
+settings:
+  user:
+    permissions:
+      allow:
+      - Bash(find *)
+mode: default
+surface: cli
+call:
+  tool: Bash
+  args:
+    command: find . -name x -delete
+expect: ASK

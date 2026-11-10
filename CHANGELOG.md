@@ -9,3 +9,5 @@ All notable changes to this project are documented here. Format: Keep a Changelo
   `docs/DECISIONS.md`, resolution of SPEC "要照合" items.
 - M1: immutable IR (`core/model.py`), Claude Code loader (settings, managed drop-ins, subagents, skills, MCP,
   hooks) with provenance and `LoadIssue`s instead of exceptions, `permlens kb lint` / `kb list`.
+- M2: permission semantics `decide()` (S0–S10 plus S1b), Bash parsing with tree-sitter, profile
+  `cc-2026-11`, decision corpus (45 cases), `permlens explain`.
