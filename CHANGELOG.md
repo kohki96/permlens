@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented here. Format: Keep a Changelog; versions follow SemVer.
 
+## [Unreleased]
+
+### Changed
+- `--lang ja`: remediation texts, details and reasons composed by the checks (e.g. "Replace Bash(git *) with exact
+  rules ...", UNVERIFIED/INEFFECTIVE reasons, load issues, sandbox details) are now Japanese. Texts are stored in both
+  languages (`permlens.rules.i18n.L`) and chosen when a finding is rendered. English output is unchanged except that
+  PL-L002 messages now end with a period.
+
 ## [1.0.1] - 2026-11-12
 
 ### Fixed

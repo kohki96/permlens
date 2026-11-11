@@ -294,3 +294,11 @@ SUB=sub-agents.md、HOOKS=hooks.md、CL=changelog.md、ENV=env-vars.md)。
   ただし s004 の元のラベルにも入っていた検出である。`Skill(name)` の allow ルールが権限を増やすスキルの確認を省くことは、ドキュメントに基づく推定で、オラクルでは未確認。
 - 2026-11-12 時点で、Anthropic への「報告候補」は取り下げた(`docs/oracle-report.md`)。
 
+
+### D-049 検出の文の日本語化(`--lang ja`)
+- 検出は出力言語が決まる前に作られるので、チェックが組み立てる文(修正案、詳細、理由)は日英の両方を持つ値 `permlens.rules.i18n.L` にし、
+  検出を文章にする時点(`rules.base.build`)で言語を選ぶ。英語の出力は変えない(PL-L002 の文末に句点を足しただけ)。
+- core とローダーが英語で返す理由(UNVERIFIED・INEFFECTIVE の理由、読み込みの問題)は、`i18n.reason` の対応表で訳す。表にない文は英語のまま出す。
+  core の文言が変わって訳が外れないよう、主な理由はテストで core から生成して照合している(`tests/unit/test_i18n.py`)。
+- 日本語化していないもの: 判定の根拠の文(`explain` の各ステップや「コマンド自体が承認されません: …」の後ろ)、テキスト出力の見出し
+  (`workspace:`、`scenarios:`)、証人の注記。いずれも Claude Code の設定名やツール呼び出しが中心で、英語のままでも読める。

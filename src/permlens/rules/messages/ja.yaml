@@ -5,7 +5,7 @@ PL-L001:
   remediation: "{path} の構文エラーを直す。Claude Code も同じファイルを読めない場合、書かれた制限は効いていない。"
 PL-L002:
   title: 解析していない設定面がある
-  message: "{detail}"
+  message: "{detail}。"
   remediation: "permlens が読めない設定(プラグイン、MDM・レジストリ・サーバー配信の管理設定)は、別の手段で内容を確認する。"
 PL-P001:
   title: Bash が無条件に許可されている
@@ -33,11 +33,11 @@ PL-P006:
   remediation: "defaultMode を default か acceptEdits にする。管理設定で permissions.disableBypassPermissionsMode を \"disable\" にする。"
 PL-P007:
   title: allow ルールの安全性を確認できない
-  message: "{rule} は危険な証人が見つかりませんでしたが、無害とも示せません: {reason}"
+  message: "{rule} は危険な証人が見つかりませんでしたが、無害とも示せません。理由: {reason}。"
   remediation: "{rule} を、引数まで決めた完全一致のルールに置き換える。"
 PL-P008:
   title: ルールが意図どおりに働いていない
-  message: "{rule} は効いていません: {reason}"
+  message: "{rule} は効いていません。理由: {reason}。"
   remediation: "{fix}"
 PL-P009:
   title: パスの起点が誤っている
@@ -49,7 +49,7 @@ PL-P010:
   remediation: "この行を削除する。モードを固定したい場合はユーザー設定か管理設定に書く。"
 PL-X001:
   title: 機密情報の窃取経路が成立する
-  message: "{principal} は {mode} モードで、信頼できない入力を読み、{path} を読み、{host} へ送信する操作をすべて確認なしで行えます。"
+  message: "{principal} は {mode} モードで、信頼できない入力を読み、{path} を読み、{host}へ送信する操作をすべて確認なしで行えます。"
   remediation: "{fix}"
 PL-X002:
   title: WebFetch の制限を Bash で迂回できる

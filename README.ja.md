@@ -14,7 +14,7 @@ CRITICAL PL-P002  allow ルールが危険な操作に到達する  [MODEL]
   主体: session   モード: acceptEdits, auto, default
   Bash(git *) により、session は auto モードで EXEC に確認なしで到達できます。証人: Bash(git bisect run true)
   経路: 1. Bash(git bisect run true) → ALLOW  Bash(git *)  .claude/settings.json:4 [project]
-  修正: Replace Bash(git *) with exact rules for the harmless forms, e.g. Bash(git status), Bash(git annotate), ...
+  修正: Bash(git *) を、無害な形式だけの完全一致のルールに置き換える(例: Bash(git status)、Bash(git annotate)、...)。
   ...
 ```
 

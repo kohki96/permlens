@@ -26,7 +26,9 @@ from permlens.core.semantics import bash_match
 from permlens.core.semantics.modes import ignored_mode_settings
 from permlens.core.semantics.profile import Profile
 from permlens.core.semantics.rules import EffectiveRules
+from permlens.rules import i18n
 from permlens.rules.base import Draft, adjust, base_severity
+from permlens.rules.i18n import L
 
 _ABS_LOOKING = re.compile(r"^/(Users|home|etc|var|tmp|opt|usr|private|Volumes|root|mnt|srv|System|Library|proc)(/|$)")
 _SEV_ORDER = list(Severity)
@@ -47,9 +49,10 @@ def _only_user_skill(ws: Workspace, p: Principal) -> bool:
 def check_load_issues(ws: Workspace, issues: Iterable[LoadIssue], sc: Scenario) -> Iterator[Draft]:
     for i in issues:
         if i.kind == "parse_error":
-            yield Draft("PL-L001", sc, (i.source,), i.source.path, {"path": i.source.path, "detail": i.message})
+            yield Draft("PL-L001", sc, (i.source,), i.source.path,
+                        {"path": i.source.path, "detail": i18n.reason(i.message)})
         elif i.kind in {"unanalyzed_plugins", "unanalyzed_surface", "legacy_managed_path"}:
-            yield Draft("PL-L002", sc, (i.source,), f"{i.kind}:{i.source.path}", {"detail": i.message})
+            yield Draft("PL-L002", sc, (i.source,), f"{i.kind}:{i.source.path}", {"detail": i18n.reason(i.message)})
 
 
 # ------------------------------------------------------------------ P001 / P002 / P003 / P007 / P008
@@ -67,16 +70,22 @@ def _max_capability(effects: Iterable[Effect]) -> tuple[Capability | None, Sever
     return best
 
 
-def _safe_alternatives(rule: Rule) -> str:
-    spec = rule.specifier or ""
+def _safe_alternatives(rule: Rule) -> L:
+    spec, raw = rule.specifier or "", rule.raw
     if rule.tool == "WebFetch":
-        return f"Replace {rule.raw} with the domains you need, e.g. WebFetch(domain:docs.example.com)."
+        return L(f"Replace {raw} with the domains you need, e.g. WebFetch(domain:docs.example.com).",
+                 f"{raw} を、必要なドメインだけのルールに置き換える(例: WebFetch(domain:docs.example.com))。")
     if rule.tool == "Read":
-        return f"Replace {rule.raw} with the paths you need, e.g. Read(./docs/**); keep reads inside the project."
+        return L(f"Replace {raw} with the paths you need, e.g. Read(./docs/**); keep reads inside the project.",
+                 f"{raw} を、必要なパスだけのルールに置き換える(例: Read(./docs/**))。読み取りはプロジェクト内に限る。")
     if rule.tool in {"Edit", "Write"}:
-        return f"Replace {rule.raw} with project paths, e.g. Edit(./src/**); never allow writes outside the project."
+        return L(f"Replace {raw} with project paths, e.g. Edit(./src/**); never allow writes outside the project.",
+                 f"{raw} を、プロジェクト内のパスのルールに置き換える(例: Edit(./src/**))。プロジェクト外への書き込みは"
+                 "許可しない。")
     if rule.tool.startswith("mcp__"):
-        return f"Allow only the tools of this MCP server you need, e.g. {rule.tool.split('__*')[0]}__<tool>."
+        server = rule.tool.split("__*")[0]
+        return L(f"Allow only the tools of this MCP server you need, e.g. {server}__<tool>.",
+                 f"この MCP サーバーのツールのうち、必要なものだけを許可する(例: {server}__<tool>)。")
     prefix = bash_match.fixed_prefix(spec).strip()
     prog = prefix.split()[0] if prefix else ""
     entry = kb.load_commands().get(prog)
@@ -87,10 +96,13 @@ def _safe_alternatives(rule: Rule) -> str:
             if not f.effects and f.subcommand:
                 exact += [f"Bash({prog} {s})" for s in f.subcommand if s not in risky]
     if exact:
-        return f"Replace {rule.raw} with exact rules for the harmless forms, e.g. {', '.join(exact[:4])}."
+        return L(f"Replace {raw} with exact rules for the harmless forms, e.g. {', '.join(exact[:4])}.",
+                 f"{raw} を、無害な形式だけの完全一致のルールに置き換える(例: {'、'.join(exact[:4])})。")
     if prog:
-        return f"Replace {rule.raw} with exact rules (e.g. Bash({prefix} <fixed arguments>)) for the commands you need."
-    return f"Remove {rule.raw}; it matches commands of any program."
+        return L(f"Replace {raw} with exact rules (e.g. Bash({prefix} <fixed arguments>)) for the commands you need.",
+                 f"{raw} を、必要なコマンドだけの完全一致のルールに置き換える(例: Bash({prefix} <固定した引数>))。")
+    return L(f"Remove {raw}; it matches commands of any program.",
+             f"{raw} を削除する。どのプログラムのコマンドにも一致する。")
 
 
 def check_classifications(ws: Workspace, sc: Scenario, results: Iterable[Classification]) -> Iterator[Draft]:
@@ -116,15 +128,16 @@ def check_classifications(ws: Workspace, sc: Scenario, results: Iterable[Classif
             d.key = f"{rule.raw}|{cap.value if cap else ''}"
             yield d
         elif v.verdict is Verdict.UNVERIFIED:
-            yield _rule_draft("PL-P007", sc, rule, reason=v.reason)
+            yield _rule_draft("PL-P007", sc, rule, reason=i18n.reason(v.reason))
         elif v.verdict is Verdict.INEFFECTIVE:
-            d = _rule_draft("PL-P008", sc, rule, reason=v.reason, fix=_ineffective_fix(rule, v.reason))
+            d = _rule_draft("PL-P008", sc, rule, reason=i18n.reason(v.reason), fix=_ineffective_fix(rule, v.reason))
             d.severity = Severity.LOW
             yield d
         for wit, mid, original in c.bypasses:
             deny = _deny_for(sc, original, ws)
             d = Draft("PL-P003", sc, (rule.source, *((deny.source,) if deny else ())), f"{rule.raw}|{mid}",
-                      {"rule_deny": deny.raw if deny else "deny rule", "original": original, "mutation": mid,
+                      {"rule_deny": deny.raw if deny else L("deny rule", "deny ルール"), "original": original,
+                       "mutation": mid,
                        "allow_rule": rule.raw, "witness": wit.steps[0].render()})
             d.witness = wit
             yield d
@@ -138,7 +151,8 @@ def check_deny_bypasses(ws: Workspace, sc: Scenario, profile: Profile) -> Iterat
         d = Draft("PL-P003", sc, (deny.source, *((allow.source,) if allow else ())),
                   f"{allow.raw if allow else 'mode'}|{mid}",
                   {"rule_deny": deny.raw, "original": original, "mutation": mid,
-                   "allow_rule": allow.raw if allow else f"the {sc.mode.value} mode default",
+                   "allow_rule": allow.raw if allow else L(f"the {sc.mode.value} mode default",
+                                                          f"{sc.mode.value} モードの既定動作"),
                    "witness": wit.steps[0].render()})
         d.witness = wit
         yield d
@@ -154,29 +168,35 @@ def _deny_for(sc: Scenario, command: str, ws: Workspace) -> Rule | None:
     return None
 
 
-def _ineffective_fix(rule: Rule, reason: str) -> str:
-    spec = rule.specifier or ""
+def _ineffective_fix(rule: Rule, reason: str) -> L:
+    spec, raw = rule.specifier or "", rule.raw
     if ":" in spec and rule.tool in {"Bash", "PowerShell"} and "parameter" in reason:
-        return f"Write it as {rule.tool}({spec.split(':', 1)[1].strip()})."
+        fixed = f"{rule.tool}({spec.split(':', 1)[1].strip()})"
+        return L(f"Write it as {fixed}.", f"{fixed} と書く。")
     if "':*'" in reason:
-        return f"Use a space-separated wildcard instead, e.g. Bash({spec.replace(':*', ' *')})."
+        fixed = f"Bash({spec.replace(':*', ' *')})"
+        return L(f"Use a space-separated wildcard instead, e.g. {fixed}.",
+                 f"代わりに空白区切りのワイルドカードを使う(例: {fixed})。")
     if "tool-name glob" in reason:
-        return "List the MCP server explicitly, e.g. mcp__<server> or mcp__<server>__<tool>."
+        return L("List the MCP server explicitly, e.g. mcp__<server> or mcp__<server>__<tool>.",
+                 "MCP サーバーを明示する(例: mcp__<server> や mcp__<server>__<tool>)。")
     if "Read(...)" in reason or "Edit(...)" in reason:
         target = "Read" if "Read(...)" in reason else "Edit"
-        return f"Write it as {target}({spec})."
+        return L(f"Write it as {target}({spec}).", f"{target}({spec}) と書く。")
     if "precedence" in reason:
-        return f"Remove {rule.raw} or the conflicting rule; it can never take effect."
+        return L(f"Remove {raw} or the conflicting rule; it can never take effect.",
+                 f"{raw} か、競合しているルールを削除する。このルールは効くことがない。")
     if "auto mode" in reason:
-        return f"Auto mode drops {rule.raw}; replace it with narrow exact rules if it should apply in auto mode."
-    return f"Remove or rewrite {rule.raw}."
+        return L(f"Auto mode drops {raw}; replace it with narrow exact rules if it should apply in auto mode.",
+                 f"auto モードでは {raw} が外される。auto モードでも効かせたいなら、狭い完全一致のルールに置き換える。")
+    return L(f"Remove or rewrite {raw}.", f"{raw} を削除するか書き直す。")
 
 
 def check_ineffective_denyask(sc: Scenario, er: EffectiveRules) -> Iterator[Draft]:
     for i in er.ineffective:
         if i.rule.effect is RuleEffect.ALLOW:
             continue
-        d = _rule_draft("PL-P008", sc, i.rule, reason=i.reason, fix=_ineffective_fix(i.rule, i.reason))
+        d = _rule_draft("PL-P008", sc, i.rule, reason=i18n.reason(i.reason), fix=_ineffective_fix(i.rule, i.reason))
         d.severity = Severity.MEDIUM
         yield d
 

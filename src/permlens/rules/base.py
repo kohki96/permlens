@@ -27,6 +27,7 @@ from permlens.core.model import (
     shift_severity,
     weakest,
 )
+from permlens.rules.i18n import pick
 from permlens.textsafe import clean
 
 
@@ -131,7 +132,8 @@ def build(d: Draft, root: str, lang: str) -> Finding:
     if sev is None:
         raw = str(meta["severity"])
         sev = Severity(raw) if raw in {s.value for s in Severity} else Severity.LOW
-    values = {"principal": d.scenario.principal.label(), "mode": d.scenario.mode.value, **d.values}
+    values = {"principal": d.scenario.principal.label(), "mode": d.scenario.mode.value,
+              **{k: pick(v, lang) for k, v in d.values.items()}}
     if "witness" not in values and d.witness is not None:
         values["witness"] = " → ".join(c.render() for c in d.witness.steps)
     if "capability" not in values and d.capability is not None:

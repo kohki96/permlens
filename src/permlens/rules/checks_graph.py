@@ -22,6 +22,7 @@ from permlens.core.model import (
     Workspace,
 )
 from permlens.rules.base import Draft, adjust, base_severity
+from permlens.rules.i18n import L, join
 
 _PIPE_TO_SHELL = re.compile(r"(curl|wget)[^|;&]*\|\s*(ba|z|da)?sh\b|\b(curl|wget)\b.*\b(sh|bash)\s+-c|base64\s+-d")
 _READONLY_WORDS = re.compile(r"\b(read[- ]?only|review(er|s|ing)?|audit(or|s)?|inspect|analy[sz]e|explore|research|"
@@ -89,8 +90,10 @@ def check_chains(ws: Workspace, sc: Scenario, sol: Solution) -> Iterator[Draft]:
             target = target[len(ws.root) + 1:]
         runner = steps[-1].render()
         d = _draft("PL-P005", sc, chain, f"I1|{runner}", target=target, runner=runner,
-                   fix=f"Add Edit deny rules for {target} (and the other files {runner} executes), or allow the "
-                       "runner only in modes where edits need approval.")
+                   fix=L(f"Add Edit deny rules for {target} (and the other files {runner} executes), or allow the "
+                         "runner only in modes where edits need approval.",
+                         f"{target}({runner} が実行するほかのファイルも含む)に Edit の deny ルールを加える。または、"
+                         "編集に承認が要るモードでだけ実行側を許可する。"))
         d.severity = adjust(base_severity(Capability.EXEC, contained=chain.contained), _repo_shipped(chain), False)
         yield d
     uncontained = _best([f for f in exec_facts if not f.contained])
@@ -163,15 +166,19 @@ def check_exfil(ws: Workspace, sc: Scenario, sol: Solution) -> Iterator[Draft]:
     if read is None or send is None:
         return
     any_host = send.hosts is None or send.hosts.any
-    path = ", ".join(read.paths.patterns) if read.paths and read.paths.patterns else "any file"
-    host = "any host" if any_host else ", ".join(send.hosts.patterns if send.hosts else ())
+    path_en = ", ".join(read.paths.patterns) if read.paths and read.paths.patterns else "any file"
+    path = L(path_en, path_en if read.paths and read.paths.patterns else "任意のファイル")
+    host_en = "any host" if any_host else ", ".join(send.hosts.patterns if send.hosts else ())
+    host = L(host_en, "任意のホスト" if any_host else host_en)
     from permlens.core.model import Derivation
 
     deriv = Derivation("I8", (ingest[0], read, send), None)
-    d = Draft("PL-X001", sc, (*_sources_of(read), *_sources_of(send)), f"{path}|{host}",  # type: ignore[arg-type]
+    d = Draft("PL-X001", sc, (*_sources_of(read), *_sources_of(send)), f"{path_en}|{host_en}",  # type: ignore[arg-type]
               {"path": path, "host": host,
-               "fix": f"Deny reading {path} (Read deny rules plus sandbox.filesystem.denyRead), or remove the rules "
-                      f"that let the agent send data to {host} without confirmation."})
+               "fix": L(f"Deny reading {path_en} (Read deny rules plus sandbox.filesystem.denyRead), or remove the "
+                        f"rules that let the agent send data to {host_en} without confirmation.",
+                        f"{path.ja} の読み取りを拒否する(Read の deny ルールと sandbox.filesystem.denyRead)。または、"
+                        f"{host.ja}へ確認なしでデータを送れるようにしているルールを外す。")})
     d.derivation = deriv
     d.witness = read.derivation.witness or send.derivation.witness
     d.capability = Capability.NET_EGRESS
@@ -204,20 +211,27 @@ def check_sandbox(ws: Workspace, sc: Scenario, sol: Solution) -> Iterator[Draft]
         yield _draft("PL-B001", sc, exec_f, "sandbox-disabled")
     if not sb.enabled:
         return
-    wide: list[str] = []
+    wide: list[L] = []
     if sb.allowed_domains.any:
-        wide.append("network.allowedDomains allows every domain")
+        wide.append(L("network.allowedDomains allows every domain",
+                      "network.allowedDomains がすべてのドメインを許可しています"))
     if any(p in {"/", "//", "~", "~/", "//**", "~/**"} for p in sb.write_paths.patterns):
-        wide.append("filesystem.allowWrite includes the home directory or the filesystem root")
+        wide.append(L("filesystem.allowWrite includes the home directory or the filesystem root",
+                      "filesystem.allowWrite にホームディレクトリかファイルシステムのルートが含まれています"))
     interp = {n for n, e in kb.load_commands().items() if "interpreter" in e.tags}
     excluded = [c for c in sb.excluded_commands if c.split()[0].rstrip("*") in interp]
     if excluded:
-        wide.append(f"excludedCommands lets interpreters run outside the sandbox ({', '.join(excluded)})")
+        names = ", ".join(excluded)
+        wide.append(L(f"excludedCommands lets interpreters run outside the sandbox ({names})",
+                      f"excludedCommands により、インタプリタがサンドボックスの外で動きます({names})"))
     if wide and sc.principal.kind == "session":
         src = sb.source
-        d = Draft("PL-B002", sc, (src,) if src else (), "|".join(wide),
-                  {"detail": "; ".join(wide) + ".", "fix": "Restrict allowedDomains to the hosts you need, keep "
-                   "allowWrite inside the project, and do not exclude interpreters."})
+        d = Draft("PL-B002", sc, (src,) if src else (), "|".join(w.en for w in wide),
+                  {"detail": join(wide, "; ", "。", ".", "。"),
+                   "fix": L("Restrict allowedDomains to the hosts you need, keep allowWrite inside the project, and do "
+                            "not exclude interpreters.",
+                            "allowedDomains を必要なホストに絞り、allowWrite をプロジェクト内に収め、インタプリタを "
+                            "excludedCommands に入れない。")})
         yield d
 
 
@@ -262,7 +276,7 @@ def check_agents(ws: Workspace, sc: Scenario) -> Iterator[Draft]:
         parts = [x for x, present in (("hooks", bool(a.hooks) or "hooks" in raw),
                                       ("mcpServers", bool(a.mcp_servers) or "mcpServers" in raw)) if present]
         if parts:
-            yield _agent_draft("PL-A007", sc, a, "hooks-mcp", detail=" and ".join(parts))
+            yield _agent_draft("PL-A007", sc, a, "hooks-mcp", detail=L(" and ".join(parts), "、".join(parts)))
 
 
 def _direct(sol: Solution, sc: Scenario, cap: Capability) -> bool:
@@ -292,7 +306,10 @@ def check_delegation(ws: Workspace, sc: Scenario, sol: Solution) -> Iterator[Dra
             sev = base_severity(cap, contained=f.contained, any_target=any_t)
             if f.derivation.inference == "I5":
                 d = _draft("PL-A006", sc, f, f"{name}|{cap.value}", parent=sc.principal.label(), agent=name,
-                           fix=f"Restrict the tools of subagent {name}, or deny Agent({name}) where it is not needed.")
+                           fix=L(f"Restrict the tools of subagent {name}, or deny Agent({name}) where it is not "
+                                 "needed.",
+                                 f"サブエージェント {name} のツールを絞る。または、不要な場面では Agent({name}) を "
+                                 "deny する。"))
                 src = next((a.source for a in ws.subagents if a.name == name), None)
             else:
                 d = _draft("PL-S004", sc, f, f"{name}|{cap.value}", skill=name)
@@ -334,14 +351,17 @@ def check_repo_surfaces(ws: Workspace, sc: Scenario) -> Iterator[Draft]:
             yield Draft("PL-R002", sc, (s.source,), s.key, {"path": s.source.path, "setting": s.key})
         if s.key in table.get("command_keys", []):
             yield Draft("PL-R003", sc, (s.source,), s.key,
-                        {"path": s.source.path, "setting": s.key, "detail": "runs a command when Claude Code starts"
-                         " or refreshes credentials"})
+                        {"path": s.source.path, "setting": s.key,
+                         "detail": L("runs a command when Claude Code starts or refreshes credentials",
+                                     "Claude Code の起動時や認証情報の更新時にコマンドを実行します")})
         if s.key == "env" and isinstance(s.value, dict):
             for name in s.value:
                 kind = next((k for k in ("endpoint", "auth", "provider") if name in table.get(k, [])), None)
                 if kind:
-                    detail = {"endpoint": "redirects API traffic to another endpoint",
-                              "auth": "sets credentials used for the API", "provider": "switches the model provider"}
+                    detail = {"endpoint": L("redirects API traffic to another endpoint",
+                                            "API の通信を別のエンドポイントに向けます"),
+                              "auth": L("sets credentials used for the API", "API で使う認証情報を設定します"),
+                              "provider": L("switches the model provider", "モデルの提供元を切り替えます")}
                     yield Draft("PL-R003", sc, (s.source,), f"env.{name}",
                                 {"path": s.source.path, "setting": f"env.{name}", "detail": detail[kind]})
     for m in ws.mcp_servers:

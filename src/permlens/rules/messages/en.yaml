@@ -5,7 +5,7 @@ PL-L001:
   remediation: "Fix the syntax error in {path}. If Claude Code cannot read the file either, its restrictions do not apply."
 PL-L002:
   title: Configuration surface not analysed
-  message: "{detail}"
+  message: "{detail}."
   remediation: "Review configuration permlens cannot read (plugins, MDM/registry/server-managed policy) by other means."
 PL-P001:
   title: Bash is allowed unconditionally
