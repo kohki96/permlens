@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented here. Format: Keep a Changelog; versions follow SemVer.
 
-## [Unreleased]
+## [1.1.0] - 2026-11-12
 
 ### Changed
 - `--lang ja`: remediation texts, details and reasons composed by the checks (e.g. "Replace Bash(git *) with exact
