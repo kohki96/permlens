@@ -1,0 +1,26 @@
+id: profile-skill-invocation-1
+tags:
+- profile
+source: profile key skill_invocation
+profile_keys:
+- skill_invocation
+settings: {}
+mode: default
+surface: cli
+call:
+  tool: Skill
+  args:
+    skill: x
+expect: ALLOW
+files:
+  .claude/skills/x/SKILL.md: '---
+
+    name: x
+
+    description: probe
+
+    ---
+
+    Say done.
+
+    '

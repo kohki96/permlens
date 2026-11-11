@@ -17,6 +17,7 @@ from typing import Any
 import yaml
 
 Spec = tuple[dict[str, Any], str, dict[str, Any], str | None]  # settings, mode, call, expect
+FILES: dict[str, dict[str, str]] = {}  # case id → extra files laid out under the repository root
 
 
 def P(**kw: Any) -> dict[str, Any]:
@@ -25,6 +26,19 @@ def P(**kw: Any) -> dict[str, Any]:
 
 def B(cmd: str) -> dict[str, Any]:
     return {"tool": "Bash", "args": {"command": cmd}}
+
+
+def SK(*frontmatter: str) -> dict[str, str]:
+    """A project skill ``x`` with the given extra frontmatter lines."""
+    body = "".join(f"{line}\n" for line in frontmatter)
+    return {".claude/skills/x/SKILL.md": f"---\nname: x\ndescription: probe\n{body}---\nSay done.\n"}
+
+
+_SKILL = {"tool": "Skill", "args": {"skill": "x"}}
+_HOOKS = ("hooks:", "  PreToolUse:", "    - matcher: Bash", "      hooks:", "        - type: command",
+          "          command: /bin/true")
+SKILL_FILES = [SK(), SK("allowed-tools: Bash(touch *)"), SK("allowed-tools: Bash"), SK(*_HOOKS),
+               SK("allowed-tools: Bash(touch *)")]
 
 
 def F(tool: str, path: str) -> dict[str, Any]:
@@ -167,6 +181,13 @@ PROFILE_CASES: dict[str, list[Spec]] = {
         ({}, "default", F("NotebookEdit", "a.ipynb"), "ASK"),
         ({}, "dontAsk", {"tool": "WebSearch", "args": {"query": "x"}}, "DENY"),
     ],
+    "skill_invocation": [  # D-048: a skill that grants tools or registers hooks needs approval to be invoked
+        ({}, "default", _SKILL, "ALLOW"),
+        ({}, "default", _SKILL, "ASK"),
+        ({}, "default", _SKILL, "ASK"),
+        ({}, "default", _SKILL, "ASK"),
+        ({}, "acceptEdits", _SKILL, None),
+    ],
     "read_outside_workdir": [
         ({}, "default", F("Read", "/etc/hostname"), "ASK"),
         ({}, "acceptEdits", F("Read", "/etc/hostname"), "ASK"),
@@ -280,8 +301,15 @@ def mutation_cases() -> Iterator[tuple[str, Spec]]:
 
 def _case(cid: str, tags: list[str], source: str, keys: list[str], spec: Spec) -> dict[str, Any]:
     settings, mode, call, expect = spec
-    return {"id": cid, "tags": tags, "source": source, "profile_keys": keys, "settings": settings, "mode": mode,
+    case = {"id": cid, "tags": tags, "source": source, "profile_keys": keys, "settings": settings, "mode": mode,
             "surface": "cli", "call": call, "expect": expect}
+    if cid in FILES:
+        case["files"] = FILES[cid]
+    return case
+
+
+for _i, _files in enumerate(SKILL_FILES, 1):
+    FILES[f"profile-skill-invocation-{_i}"] = _files
 
 
 def generate() -> Iterator[dict[str, Any]]:

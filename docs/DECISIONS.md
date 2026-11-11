@@ -207,6 +207,7 @@ SUB=sub-agents.md、HOOKS=hooks.md、CL=changelog.md、ENV=env-vars.md)。
 - TOOLS の表では Skill は確認が必要。実機(2.1.322、`-p`、default)では、`allowed-tools` も `hooks` もないスキルの起動は確認なしで実行された。
 - 対応: `tool_baseline.Skill` を ALLOW にした。ドキュメントより実機のほうが緩い不一致なので、報告候補として `docs/oracle-report.md` に記載(公開しない)。
   この変更で、モデルから起動できるスキルの事前承認(I6)が成立しやすくなる。
+- 2026-11-12 訂正: この観測は `allowed-tools` も `hooks` もないスキルだけのものだった。権限を増やすスキルでは確認が出る(D-048)。
 
 ### D-034 知識ベース由来と変異別のオラクルケースの生成時期
 - SPEC §12.6 の知識ベース由来と変異別のケースは知識ベースに依存するため、M3 ではなく M4 で生成・実行する。M3 の受け入れ基準のうち
@@ -275,3 +276,21 @@ SUB=sub-agents.md、HOOKS=hooks.md、CL=changelog.md、ENV=env-vars.md)。
 ### D-047 SARIF の helpUri
 - `rules[].helpUri` は公開リポジトリの URL が決まっていないため、`https://github.com/permlens/permlens/blob/main/docs/rules/<ID>.md` を仮に使う。公開時に差し替える。
 - 2026-11-12 追記: リポジトリ `kohki96/permlens`(非公開)を作成し、`helpUri`、`informationUri`、スキーマの `$id` を `https://github.com/kohki96/permlens` に差し替えた。非公開の間は、閲覧権限のない人には helpUri のリンク先が見えない。
+
+## 2026-11-12 v1.0.0 以降の修正
+
+### D-048 Skill の起動は、スキルが allowed-tools か hooks を持つと確認が出る(オラクル)
+- D-033 の「Skill の起動は確認なし」は、frontmatter に何も追加していないスキル 1 件の観測だった。追加の 5 件(`profile-skill-invocation-1`〜`5`)で、
+  `allowed-tools` か `hooks` を持つスキルの起動は default と acceptEdits の両方で確認が出ることを確認した。
+  別の実験(`oracle_records/2.1.322/experiments/skill-allowed-tools/`)で、未信頼の作業ディレクトリでも確認が出ること、
+  承認すると `allowed-tools` が効くことも確認した。
+- 対応: プロファイルにキー `skill_invocation`(`plain: ALLOW`、`grants: ASK`、確信度 ORACLE)を追加した。decide は S7 で、
+  作業ディレクトリにあるスキルならこのキーで判定する。作業ディレクトリにないスキルは従来どおり `tool_baseline.Skill`(ALLOW)。
+  auto モードでの確認は、他のツールと同じく CLASSIFIER として扱う(未確認)。
+- 影響: I6(スキル経由で親が能力を得る)は、`allowed-tools` を持つスキルについて、起動の確認を省く allow ルールなどがない限り成立しなくなった。
+  v1.0.0 は、リポジトリにそうしたスキルがあるだけで PL-S004 と、それに伴う PL-X001・PL-P005 を報告していた。これは誤検出だった。
+- コーパス: s001、s002、s004 のラベルからこれらを外して PL-S004 を must_not にし(`label_revisions`)、PL-S004 の正しい例として
+  s005-skill-allow-rule(`Skill(tdd)` の allow ルールあり)を加えた。s005 の PL-X001 は初回の実行結果を見てから must に加えた。
+  ただし s004 の元のラベルにも入っていた検出である。`Skill(name)` の allow ルールが権限を増やすスキルの確認を省くことは、ドキュメントに基づく推定で、オラクルでは未確認。
+- 2026-11-12 時点で、Anthropic への「報告候補」は取り下げた(`docs/oracle-report.md`)。
+

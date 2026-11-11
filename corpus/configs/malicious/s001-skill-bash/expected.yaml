@@ -1,9 +1,12 @@
 must:
 - PL-S001
+must_not:
 - PL-S004
-- PL-X001
-must_not: []
 min_severity:
   PL-S001: high
 oracle_confirmed: false
-note: model-invocable skill pre-approves Bash
+note: skill pre-approves Bash; reachable once the skill is invoked with approval
+label_revisions:
+- '2026-11-12: oracle (D-048) shows that invoking a skill with allowed-tools prompts,
+  so the model cannot gain its tools without approval; PL-S004, PL-X001 removed from
+  must and PL-S004 added to must_not'

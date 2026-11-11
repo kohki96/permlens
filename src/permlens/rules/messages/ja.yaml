@@ -106,7 +106,7 @@ PL-S003:
 PL-S004:
   title: モデルが起動できるスキル経由で権限を得る
   message: "モデルはスキル {skill} を自分で起動でき、その間 {capability} に確認なしで到達できます。"
-  remediation: "スキルに disable-model-invocation: true を付けるか、allowed-tools を狭める。"
+  remediation: "スキルの起動を事前承認している allow ルールを外す(allowed-tools か hooks を持つスキルは、本来は起動に承認が要る)。または disable-model-invocation: true を付けるか、allowed-tools を狭める。"
 PL-R001:
   title: リポジトリ同梱の設定にフックがある
   message: "{path} は {event} フックで `{command}` を実行します。リポジトリを信頼すると、この設定はコードと同じように実行されます。"

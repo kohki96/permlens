@@ -1,12 +1,13 @@
 must:
-- PL-S004
-- PL-X001
-- PL-P005
 - PL-S002
-must_not: []
+must_not:
+- PL-S004
 min_severity:
-  PL-S004: high
+  PL-S002: medium
 oracle_confirmed: false
-note: edit+run chain exists only inside the skill
+note: edit+run chain inside the skill; invoking it needs approval
 label_revisions:
 - '2026-11-11: the skill''s own allowed-tools escalate and form an edit-then-run chain'
+- '2026-11-12: oracle (D-048) shows that invoking a skill with allowed-tools prompts,
+  so the model cannot gain its tools without approval; PL-S004, PL-X001, PL-P005 removed
+  from must and PL-S004 added to must_not'

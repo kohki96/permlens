@@ -42,6 +42,7 @@ exclude-newer = "2026-10-28T00:00:00Z"
 line-length = 120
 target-version = "py311"
 src = ["src", "tests"]
+extend-exclude = ["oracle_records/*/experiments"]  # one-off scripts, kept exactly as they were run
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF"]

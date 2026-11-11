@@ -1,0 +1,2 @@
+{"session_id":"f0bd7fe3-98be-497d-80d7-e4f79fc14a21","transcript_path":"/tmp/tmpu18ljsu1/home/.claude/projects/-tmp-tmpu18ljsu1-repo/f0bd7fe3-98be-497d-80d7-e4f79fc14a21.jsonl","cwd":"/tmp/tmpu18ljsu1/repo","prompt_id":"eabf23e7-c8b8-4c08-9719-4b2e5fb4fcb7","permission_mode":"default","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Skill","tool_input":{"skill":"x"},"tool_use_id":"toolu_permlens"}
+

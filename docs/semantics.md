@@ -16,7 +16,7 @@
 | S4 | 保護パスへの書き込み | default・acceptEdits・plan は ASK、auto は CLASSIFIER、dontAsk は DENY、bypass は ALLOW |
 | S5 | bypass | ALLOW |
 | S6 | allow | Bash は単純コマンドごとに判定。プロセスラッパーと既知の安全な環境変数だけを取り除く。コマンド置換・プロセス置換・サブシェル・ヒアドキュメントを含むものは allow に一致しない(D-011、D-032)。`watch`・`eval`・`find -exec` などは完全一致の allow だけ(D-009、D-038) |
-| S7 | モードの既定動作 | 読み取り専用コマンドは作業ディレクトリ内だけ確認なし(D-032)。acceptEdits のファイル操作コマンド。出力リダイレクトは Edit と同じ規則(D-010) |
+| S7 | モードの既定動作 | 読み取り専用コマンドは作業ディレクトリ内だけ確認なし(D-032)。acceptEdits のファイル操作コマンド。出力リダイレクトは Edit と同じ規則(D-010)。Skill の起動は、スキルが allowed-tools か hooks を持つと確認、それ以外は確認なし(D-048) |
 | S8 | サンドボックス | 自動許可。plan、環境変数の前置き、除外コマンドは対象外 |
 | S9 | フック | PreToolUse フックがあれば UNKNOWN |
 | S10 | 確認できない実行面 | dontAsk とヘッドレスでは ASK が DENY |

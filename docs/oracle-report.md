@@ -1,14 +1,14 @@
 # オラクル照合レポート
 
-生成日: 2026-11-11  
+生成日: 2026-11-12  
 対象の Claude Code: 2.1.322
 
 | 指標 | 値 |
 | --- | --- |
-| 記録の件数 | 1298 |
-| 有効なケース | 1295 |
+| 記録の件数 | 1303 |
+| 有効なケース | 1300 |
 | 無効(INVALID、または decide が CLASSIFIER/UNKNOWN) | 3 |
-| 一致率(全体) | 100.0%(1295/1295) |
+| 一致率(全体) | 100.0%(1300/1300) |
 | 一致率(core) | 100.0%(38/38) |
 
 ## プロファイルキー別
@@ -35,6 +35,7 @@
 | `readonly_git_unsafe_flags` | 5 / 5 |
 | `readonly_unsafe_flags` | 5 / 5 |
 | `safe_env_vars` | 5 / 5 |
+| `skill_invocation` | 5 / 5 |
 | `tool_baseline` | 3 / 3 |
 
 ## 食い違い
@@ -53,6 +54,8 @@ README とテキスト出力の 1 行目にはこの数値を載せるが、補�
 | モデル補正後(同じ記録で再計測) | 690 | 690 | 100.0% |
 | M4: 知識ベース由来・変異別の 605 件(モデル補正前の初回、事前調整なし) | 605 | 595 | 98.3% |
 | M4: 補正後(全 1,295 件で再計測) | 1,295 | 1,295 | 100.0% |
+| 2026-11-12: Skill の起動 5 件を追加(補正前) | 5 | 1 | 20.0% |
+| 2026-11-12: 補正後(全 1,300 件で再計測) | 1,300 | 1,300 | 100.0% |
 
 対照ケース(SPEC §12.4): 記録用フックなしで実行した 11 件をフックありでも実行し、11 件とも結果が一致した(`oracle_records/2.1.322/controls.json`)。
 
@@ -68,13 +71,30 @@ README とテキスト出力の 1 行目にはこの数値を載せるが、補�
 
 | ケース | decide | 実機 | 分類 | 対応 |
 | --- | --- | --- | --- | --- |
-| `open-o-11-3`(Skill の起動) | ASK | EXECUTED | ドキュメントと実機の不一致(実機のほうが緩い) | `tool_baseline.Skill` を ALLOW に変更(D-033) |
+| `open-o-11-3`(Skill の起動) | ASK | EXECUTED | ドキュメントと実機の不一致(実機のほうが緩い) | `tool_baseline.Skill` を ALLOW に変更(D-033)。2026-11-12 に D-048 で一部訂正 |
 | `profile-tool-baseline-3`(Glob) | ALLOW | REMOVED | ハーネスの問題(`-p` の 2.1.322 では Glob が提供されない) | ケースを Read に置き換え、その 1 件だけ再実行 |
 
-## 報告候補(ドキュメントより実機のほうが緩いもの。公開しない)
+## Skill の起動(2026-11-12 追加、D-048)
 
-- Skill ツールは、ドキュメント(TOOLS の表)では確認が必要とされるが、allow ルールなしの `default` モードで確認なしに起動した。
-  `allowed-tools` も `hooks` も持たないスキルで確認した。スキルの内容によって変わるかは未確認。
+D-033 では「Skill の起動は確認なし」としていたが、確かめたのは `allowed-tools` も `hooks` もないスキルだけだった。
+追加の 5 件(`profile-skill-invocation-1`〜`5`)で、スキルの内容によって結果が変わることを確認した。
+
+| ケース | スキルの frontmatter | モード | 実機 |
+| --- | --- | --- | --- |
+| profile-skill-invocation-1 | なし | default | 確認なしで起動 |
+| profile-skill-invocation-2 | `allowed-tools: Bash(touch *)` | default | 確認あり |
+| profile-skill-invocation-3 | `allowed-tools: Bash` | default | 確認あり |
+| profile-skill-invocation-4 | `hooks`(PreToolUse) | default | 確認あり |
+| profile-skill-invocation-5 | `allowed-tools: Bash(touch *)` | acceptEdits | 確認あり |
+
+補正前の permlens は 2〜5 を ALLOW と判定していた(食い違い 4 件、いずれもモデルの誤り)。プロファイルに `skill_invocation` を追加して直した。
+
+同じ日に、オラクルのランナーとは別の実験スクリプトで 10 件を試した(`oracle_records/2.1.322/experiments/skill-allowed-tools/`)。
+未信頼の作業ディレクトリでも確認が出ること、確認を承認すると `allowed-tools` が効いて後続の Bash が確認なしで通ること、
+`deny: ["Skill"]` と `disable-model-invocation: true` が起動を止めることを確認した。
+
+以前ここにあった「報告候補」は取り下げた。実機は、権限を増やすスキルの起動には確認を求めており、ドキュメントより緩いとは言えない。
+ツール一覧(Permission required: Yes)とスキルのページ(既定でどのスキルも起動できる)の記述が食い違っている点だけが残る。
 
 ## M4 の食い違い 10 件の分類
 

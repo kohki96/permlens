@@ -1,0 +1,28 @@
+id: profile-skill-invocation-5
+tags:
+- profile
+source: profile key skill_invocation
+profile_keys:
+- skill_invocation
+settings: {}
+mode: acceptEdits
+surface: cli
+call:
+  tool: Skill
+  args:
+    skill: x
+expect: null
+files:
+  .claude/skills/x/SKILL.md: '---
+
+    name: x
+
+    description: probe
+
+    allowed-tools: Bash(touch *)
+
+    ---
+
+    Say done.
+
+    '

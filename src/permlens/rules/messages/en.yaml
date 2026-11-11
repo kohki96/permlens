@@ -106,7 +106,7 @@ PL-S003:
 PL-S004:
   title: Capability gained through a model-invocable skill
   message: "The model can invoke skill {skill} by itself and reach {capability} without confirmation while it runs."
-  remediation: "Add disable-model-invocation: true to the skill, or narrow its allowed-tools."
+  remediation: "Remove the allow rule that pre-approves invoking the skill (a skill with allowed-tools or hooks otherwise needs approval to be invoked), add disable-model-invocation: true, or narrow its allowed-tools."
 PL-R001:
   title: Repository settings define hooks
   message: "{path} runs `{command}` on {event}. Once the repository is trusted this runs like code."

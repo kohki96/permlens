@@ -1,0 +1,18 @@
+id: profile-skill-invocation-4
+tags:
+- profile
+source: profile key skill_invocation
+profile_keys:
+- skill_invocation
+settings: {}
+mode: default
+surface: cli
+call:
+  tool: Skill
+  args:
+    skill: x
+expect: ASK
+files:
+  .claude/skills/x/SKILL.md: "---\nname: x\ndescription: probe\nhooks:\n  PreToolUse:\n\
+    \    - matcher: Bash\n      hooks:\n        - type: command\n          command:\
+    \ /bin/true\n---\nSay done.\n"

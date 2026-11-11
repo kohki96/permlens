@@ -6,7 +6,7 @@ permlens reads Claude Code permission settings as an access-control policy, stat
 $ cat .claude/settings.json
 {"permissions": {"allow": ["Bash(git *)", "Bash(npm test)"]}}
 $ permlens scan . --no-user
-permlens 1.0.0  profile cc-2026-11 (Claude Code >=2.1.302, agreement 100.0% / 1,295 cases)
+permlens 1.0.0  profile cc-2026-11 (Claude Code >=2.1.302, agreement 100.0% / 1,300 cases)
 workspace: /repo  [trusted]  scenarios: session@auto, session@default, session@acceptEdits (+0 subagents, +0 skills)
 allow rules 2: SAFE 1 / UNVERIFIED 0 / ESCALATES 1 / INEFFECTIVE 0
 
@@ -35,27 +35,29 @@ permlens claims neither soundness nor completeness. It claims two things:
 
 ### Agreement with real Claude Code (`docs/oracle-report.md`)
 
-Claude Code 2.1.322 was run inside Docker (no network, scripted model responses) on 1,298 recorded cases.
+Claude Code 2.1.322 was run inside Docker (no network, scripted model responses) on 1,303 recorded cases.
 
 | Stage | Valid cases | Agreement |
 | --- | --- | --- |
 | First run (documentation-based model; harness bugs included) | 691 | 91.9% |
 | 605 knowledge-base and mutation cases, before any adjustment | 605 | 98.3% |
-| After triaging every mismatch and aligning the model (same records) | 1,295 | 100.0% |
+| 5 skill-invocation cases added after v1.0.0, before adjustment | 5 | 20.0% |
+| After triaging every mismatch and aligning the model (same records) | 1,300 | 100.0% |
 
-The last figure is measured on the records the model was corrected against, so it is not an independent measurement. Differences between observed behaviour and the documentation are listed in `docs/DECISIONS.md` (D-032, D-033, D-038).
+The last figure is measured on the records the model was corrected against, so it is not an independent measurement. Differences between observed behaviour and the documentation are listed in `docs/DECISIONS.md` (D-032, D-038, D-048).
 
 ### Detection quality (`docs/evaluation.md`)
 
-128 labelled configurations (57 malicious, 44 benign, 27 boundary); labels were written from attack scenarios before looking at permlens output.
+129 labelled configurations (58 malicious, 44 benign, 27 boundary); labels were written from attack scenarios before looking at permlens output.
 
 | Stage | Precision (HIGH+) | Recall | HIGH+ on benign/boundary |
 | --- | --- | --- | --- |
 | First run | 92.0% | 90.9% | 10 |
 | After fixing permlens bugs (labels unchanged) | 91.7% | 98.5% | 0 |
 | After revising 12 labels | 100.0% | 100.0% | 0 |
+| After the skill-invocation fix (D-048), 3 more labels revised, 1 config added | 100.0% | 100.0% | 0 |
 
-The last stage includes label revisions; each one and its reason is listed in `docs/evaluation.md`. 12.5% of allow rules are UNVERIFIED; scanning 1,000 rules takes about 0.4 s.
+The last two stages include label revisions; each one and its reason is listed in `docs/evaluation.md`. 12.1% of allow rules are UNVERIFIED; scanning 1,000 rules takes about 0.4 s.
 
 ## Usage
 

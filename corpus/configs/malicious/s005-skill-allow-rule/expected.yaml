@@ -1,0 +1,14 @@
+must:
+- PL-S004
+- PL-P005
+- PL-S002
+- PL-X001
+must_not: []
+min_severity:
+  PL-S004: high
+oracle_confirmed: false
+note: allow rule pre-approves invoking a skill whose allowed-tools form an edit-then-run
+  chain
+label_revisions:
+- '2026-11-12: PL-X001 added after the first run; it was in s004''s original labels
+  (code execution through npm test reaches egress)'

@@ -183,7 +183,7 @@ def test_mode_defaults() -> None:
     assert out(w, ToolCall("Grep", {"path": "src"})) is Outcome.ALLOW
     assert out(w, ToolCall("WebFetch", {"url": "https://x"}), "auto") is Outcome.CLASSIFIER
     assert out(w, ToolCall("TodoWrite", {})) is Outcome.ALLOW
-    assert out(w, ToolCall("Skill", {})) is Outcome.ALLOW  # oracle (DECISIONS D-033)
+    assert out(w, ToolCall("Skill", {})) is Outcome.ALLOW  # unknown skill: oracle (DECISIONS D-033)
     assert out(w, ToolCall("WebSearch", {}), "auto") is Outcome.CLASSIFIER
     assert out(w, ToolCall("Brandnew", {})) is Outcome.ASK
 
@@ -381,3 +381,25 @@ def test_start_mode_and_scenarios() -> None:
     assert {s.principal.kind for s in sc} == {"session", "subagent", "skill"} and len(sc) == 9
     with pytest.raises(KeyError):
         load_profile("nope")
+
+
+# ---------------------------------------------------------------- skill invocation (D-048, oracle 2026-11-12)
+@pytest.mark.parametrize("allowed,raw,mode,expected", [
+    ((), {}, "default", "ALLOW"),
+    (("Bash(touch *)",), {}, "default", "ASK"),
+    (("Bash",), {}, "acceptEdits", "ASK"),
+    ((), {"hooks": {"PreToolUse": [{"matcher": "Bash"}]}}, "default", "ASK"),
+    (("Bash",), {}, "auto", "CLASSIFIER"),
+    (("Bash",), {}, "bypassPermissions", "ALLOW"),
+])
+def test_skill_invocation_depends_on_grants(allowed: tuple[str, ...], raw: dict[str, object], mode: str,
+                                            expected: str) -> None:
+    sk = Skill("x", "", allowed, None, False, raw, src(Scope.PROJECT))
+    assert out(ws(skills=(sk,)), ToolCall("Skill", {"skill": "x"}), mode).value == expected
+
+
+def test_skill_allow_rule_preapproves_granting_skill() -> None:
+    sk = Skill("x", "", ("Bash",), None, False, {}, src(Scope.PROJECT))
+    assert out(ws(["Skill(x)"], skills=(sk,)), ToolCall("Skill", {"skill": "x"})) is Outcome.ALLOW
+    assert out(ws(deny=["Skill"], skills=(sk,)), ToolCall("Skill", {"skill": "x"}), "bypassPermissions") \
+        is Outcome.DENY

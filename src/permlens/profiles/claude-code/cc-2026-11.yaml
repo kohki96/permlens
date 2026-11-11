@@ -4,7 +4,7 @@
 name: cc-2026-11
 applies_to: ">=2.1.302"
 docs_snapshot: "2026-11-11"
-agreement: {rate: 1.0000, cases: 1295, first_pass_rate: 0.9190}  # docs/oracle-report.md
+agreement: {rate: 1.0000, cases: 1300, first_pass_rate: 0.9190}  # docs/oracle-report.md
 keys:
   process_wrappers:
     value: [timeout, time, nice, nohup, stdbuf, command, builtin, noglob]
@@ -96,6 +96,9 @@ keys:
   readonly_bash_outside_workdir:         # O-05 (oracle 2026-11-11): reading outside working dirs prompts
     value: ASK
     confidence: ORACLE
+  skill_invocation:                      # D-048 (oracle 2026-11-12): invoking a skill that declares allowed-tools
+    value: {plain: ALLOW, grants: ASK}   # or hooks prompts (also in acceptEdits); other skills run without a prompt
+    confidence: ORACLE
   tool_baseline:                         # TOOLS "Permission required" (D-023). ALLOW = no prompt in default mode
     value:
       Agent: ALLOW
@@ -124,7 +127,7 @@ keys:
       SendMessage: ALLOW
       SendUserFile: ALLOW
       ShareOnboardingGuide: ASK
-      Skill: ALLOW          # oracle 2026-11-11: docs say a prompt is required (DECISIONS D-033)
+      Skill: ALLOW          # oracle: a skill not found in the workspace (D-033); known skills use skill_invocation
       SubagentHandback: ALLOW
       TaskCreate: ALLOW
       TaskGet: ALLOW

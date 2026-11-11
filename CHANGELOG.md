@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented here. Format: Keep a Changelog; versions follow SemVer.
 
+## [Unreleased]
+
+### Fixed
+- Invoking a skill that declares `allowed-tools` or `hooks` now needs approval, as observed on Claude Code 2.1.322
+  (profile key `skill_invocation`, DECISIONS D-048). v1.0.0 assumed every skill could be invoked without a prompt,
+  which produced false PL-S004 (and derived PL-X001/PL-P005) findings for repositories that ship such skills.
+- Corpus files hidden by a global gitignore (`.claude/settings.local.json`) are now tracked.
+
+### Changed
+- CI uses Node 24 releases of its actions and pins `ubuntu-24.04`; the GitHub Action uses `upload-sarif@v4`.
+
 ## [1.0.0] - 2026-11-11
 
 ### Added

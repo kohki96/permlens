@@ -292,11 +292,37 @@ def s7_mode_default(ctx: Ctx, call: ToolCall) -> Outcome:
         out = Outcome.CLASSIFIER if mode is Mode.AUTO else Outcome.ASK
         ctx.add("S7", f"{tool} requires approval by default ({mode.value} → {out.value})")
         return out
+    if tool == "Skill" and (granted := _skill_grants(ctx, call)) is not None:
+        out = _profile_outcome(ctx, "skill_invocation", granted)
+        if out is Outcome.ASK and mode is Mode.AUTO:
+            out = Outcome.CLASSIFIER
+        what = "declares allowed-tools or hooks" if granted else "declares neither allowed-tools nor hooks"
+        ctx.add("S7", f"skill {call.args.get('skill', '')} {what} → {out.value}", key="skill_invocation")
+        return out
     out = _baseline(ctx, tool)
     if out is Outcome.ASK and mode is Mode.AUTO:
         out = Outcome.CLASSIFIER
     ctx.add("S7", f"default for {tool} in {mode.value} → {out.value}", key="tool_baseline")
     return out
+
+
+def _skill_grants(ctx: Ctx, call: ToolCall) -> bool | None:
+    """True if the invoked skill declares ``allowed-tools`` or ``hooks``; None if the skill is not in the workspace."""
+    name = call.args.get("skill", "")
+    for sk in ctx.ws.skills:
+        if sk.name == name:
+            return bool(sk.allowed_tools) or bool(sk.raw.get("hooks"))
+    return None
+
+
+def _profile_outcome(ctx: Ctx, key: str, granted: bool) -> Outcome:
+    """D-048: ``skill_invocation`` = {plain: ALLOW, grants: ASK} (oracle)."""
+    table = ctx.profile.get(key) if key in ctx.profile.keys else {}
+    raw = table.get("grants" if granted else "plain") if isinstance(table, Mapping) else None
+    try:
+        return Outcome(str(raw or ("ASK" if granted else "ALLOW")))
+    except ValueError:
+        return Outcome.ASK
 
 
 def _baseline(ctx: Ctx, tool: str) -> Outcome:
