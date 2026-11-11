@@ -234,7 +234,13 @@ def _render(ns: argparse.Namespace, rs: list[ScanResult]) -> str:
         from permlens.reporters import json as jsonrep
 
         return jsonrep.render_many(rs)
-    raise UsageError(f"--format {fmt} is not available yet")
+    if fmt == "sarif":
+        from permlens.reporters import sarif
+
+        return sarif.render(rs)
+    from permlens.reporters import markdown
+
+    return markdown.render(rs, lang(ns))
 
 
 def _analyse_all(ns: argparse.Namespace) -> list[ScanResult]:
@@ -243,6 +249,37 @@ def _analyse_all(ns: argparse.Namespace) -> list[ScanResult]:
     profile = ns_profile(ns)
     opts = scan_options(ns)
     return [analyse(load_ns_workspace(ns, r), opts, profile) for r in _roots(ns)]
+
+
+def _cmd_diff(ns: argparse.Namespace) -> int:
+    import json
+
+    from permlens.diff import compare
+    from permlens.reporters.markdown import render_diff
+    from permlens.scan import analyse
+
+    profile = ns_profile(ns)
+    opts = scan_options(ns)
+    base = analyse(load_ns_workspace(ns, ns.base), opts, profile)
+    head = analyse(load_ns_workspace(ns, ns.head), opts, profile)
+    added, removed = compare(base, head)
+    if ns.format == "json":
+        text = json.dumps({"added": [dict(zip(("scenario", "capability", "via"), r.cells(), strict=True))
+                                     | {"severity": r.severity.value} for r in added],
+                           "removed": [dict(zip(("scenario", "capability", "via"), r.cells(), strict=True))
+                                       | {"severity": r.severity.value} for r in removed]}, indent=2)
+    elif ns.format == "markdown":
+        text = render_diff([r.cells() for r in added], [r.cells() for r in removed], lang(ns))
+    else:
+        lines = [f"+ {r.severity.value.upper():<8} {' '.join(r.cells())}" for r in added]
+        lines += [f"- {r.severity.value.upper():<8} {' '.join(r.cells())}" for r in removed]
+        text = "\n".join(lines) or "no change in reachable capabilities"
+    if ns.output:
+        Path(ns.output).write_text(text, encoding="utf-8")
+    else:
+        print(text)
+    threshold = SEVERITIES.index(ns.fail_on)
+    return EXIT_FINDINGS if any(SEVERITIES.index(r.severity.value) >= threshold for r in added) else EXIT_OK
 
 
 def _cmd_matrix(ns: argparse.Namespace) -> int:
@@ -276,6 +313,15 @@ def build_parser() -> argparse.ArgumentParser:
     sc.add_argument("--write-baseline", metavar="FILE", help="write the current fingerprints to FILE")
     sc.add_argument("--output", metavar="FILE")
     sc.set_defaults(handler=_cmd_scan)
+
+    df = sub.add_parser("diff", help="capabilities newly reachable between two configurations")
+    df.add_argument("base")
+    df.add_argument("head")
+    add_common(df)
+    df.add_argument("--format", choices=["text", "json", "markdown"], default="text")
+    df.add_argument("--fail-on", choices=SEVERITIES, default="high")
+    df.add_argument("--output", metavar="FILE")
+    df.set_defaults(handler=_cmd_diff, path=".")
 
     mx = sub.add_parser("matrix", help="principal x capability table")
     mx.add_argument("path", nargs="?", default=".")

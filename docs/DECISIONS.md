@@ -266,3 +266,11 @@ SUB=sub-agents.md、HOOKS=hooks.md、CL=changelog.md、ENV=env-vars.md)。
 ### D-045 コーパスのラベル修正
 - 修正後の指標は、ラベルを一部直した後の値である。直したのは、ルールの定義に照らして permlens の検出が正しいと個別に確認した 12 件だけで、
   理由は各 `expected.yaml` の `label_revisions` と `docs/evaluation.md` に残した。修正前の値も `docs/evaluation.md` に併記する。
+
+## 2026-11-11 M6
+
+### D-046 OWASP のエージェント向け Top 10 の ID
+- SPEC §11.4 は「原典を確認してから付ける」としている。M0 で原典を取得・確認していないため、v1.0 では付けない。付けているのは LLM01、LLM06(2025 版)と CWE だけ。
+
+### D-047 SARIF の helpUri
+- `rules[].helpUri` は公開リポジトリの URL が決まっていないため、`https://github.com/permlens/permlens/blob/main/docs/rules/<ID>.md` を仮に使う。公開時に差し替える。

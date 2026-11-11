@@ -20,3 +20,5 @@ All notable changes to this project are documented here. Format: Keep a Changelo
 - M5: capability graph (base facts, inference rules I1..I8, delegation and skills), all remaining detection
   rules, `permlens matrix` and `permlens graph`, labelled corpus of 128 configurations and the evaluator
   (DECISIONS D-039..D-045).
+- M6: SARIF 2.1.0 and Markdown reporters, JSON schema, `permlens diff`, GitHub Action, rule documentation
+  (`docs/rules/PL-*.md`), corpus metrics in `docs/evaluation.md`.

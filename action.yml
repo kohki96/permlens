@@ -1,0 +1,57 @@
+name: permlens
+description: Static reachability analysis of Claude Code permission settings, uploaded to GitHub code scanning.
+branding: {icon: shield, color: green}
+inputs:
+  path:
+    description: Directory to analyse.
+    default: "."
+  fail-on:
+    description: Fail the job when a finding at or above this severity exists (info|low|medium|high|critical).
+    default: high
+  baseline:
+    description: Optional baseline file; findings listed in it are suppressed.
+    default: ""
+  base-ref:
+    description: Optional git ref to compare against with `permlens diff` (written to the job summary).
+    default: ""
+runs:
+  using: composite
+  steps:
+    - name: Install permlens
+      shell: bash
+      run: python3 -m pip install --quiet "${{ github.action_path }}"
+    - name: Scan (SARIF)
+      id: scan
+      shell: bash
+      env:
+        PL_PATH: ${{ inputs.path }}
+        PL_FAIL_ON: ${{ inputs.fail-on }}
+        PL_BASELINE: ${{ inputs.baseline }}
+      run: |
+        set +e
+        args=(scan "$PL_PATH" --no-user --format sarif --output permlens.sarif --fail-on "$PL_FAIL_ON")
+        if [ -n "$PL_BASELINE" ]; then args+=(--baseline "$PL_BASELINE"); fi
+        permlens "${args[@]}"
+        echo "exit_code=$?" >> "$GITHUB_OUTPUT"
+    - name: Upload to code scanning
+      if: always()
+      uses: github/codeql-action/upload-sarif@v3
+      with:
+        sarif_file: permlens.sarif
+        category: permlens
+    - name: Diff against base
+      if: inputs.base-ref != ''
+      shell: bash
+      env:
+        PL_PATH: ${{ inputs.path }}
+        PL_BASE_REF: ${{ inputs.base-ref }}
+      run: |
+        base_dir="$(mktemp -d)"
+        git worktree add --detach "$base_dir" "$PL_BASE_REF"
+        permlens diff "$base_dir/$PL_PATH" "$PL_PATH" --no-user --format markdown >> "$GITHUB_STEP_SUMMARY" || true
+        git worktree remove --force "$base_dir"
+    - name: Set exit status
+      shell: bash
+      env:
+        PL_EXIT: ${{ steps.scan.outputs.exit_code }}
+      run: exit "${PL_EXIT:-3}"
