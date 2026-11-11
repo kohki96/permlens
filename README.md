@@ -6,7 +6,7 @@ permlens reads Claude Code permission settings as an access-control policy, stat
 $ cat .claude/settings.json
 {"permissions": {"allow": ["Bash(git *)", "Bash(npm test)"]}}
 $ permlens scan . --no-user
-permlens 1.0.0  profile cc-2026-11 (Claude Code >=2.1.302, agreement 100.0% / 1,300 cases)
+permlens 1.0.1  profile cc-2026-11 (Claude Code >=2.1.302, agreement 100.0% / 1,300 cases)
 workspace: /repo  [trusted]  scenarios: session@auto, session@default, session@acceptEdits (+0 subagents, +0 skills)
 allow rules 2: SAFE 1 / UNVERIFIED 0 / ESCALATES 1 / INEFFECTIVE 0
 

@@ -83,7 +83,7 @@ def document(results: list[ScanResult]) -> dict[str, Any]:
     runs = []
     for res in results:
         runs.append({
-            "tool": {"driver": {"name": "permlens", "version": __version__, "semanticVersion": "1.0.0",
+            "tool": {"driver": {"name": "permlens", "version": __version__, "semanticVersion": __version__,
                                 "informationUri": "https://github.com/kohki96/permlens", "rules": _rules()}},
             "originalUriBaseIds": {"%SRCROOT%": {"uri": "file://" + res.workspace.root.rstrip("/") + "/"}},
             "results": [_result(res, i) for i in range(len(res.findings))],

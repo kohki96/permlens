@@ -6,7 +6,7 @@ Claude Code の権限設定を「アクセス制御ポリシー」として読�
 $ cat .claude/settings.json
 {"permissions": {"allow": ["Bash(git *)", "Bash(npm test)"]}}
 $ permlens scan . --no-user --lang ja
-permlens 1.0.0  profile cc-2026-11 (Claude Code >=2.1.302, 判定一致率 100.0% / 1,300 件)
+permlens 1.0.1  profile cc-2026-11 (Claude Code >=2.1.302, 判定一致率 100.0% / 1,300 件)
 workspace: /repo  [信頼後]  scenarios: session@auto, session@default, session@acceptEdits (+0 subagents, +0 skills)
 allow ルール 2 件: SAFE 1 / UNVERIFIED 0 / ESCALATES 1 / INEFFECTIVE 0
 
