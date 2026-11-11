@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented here. Format: Keep a Changelog; versions follow SemVer.
 
-## [Unreleased]
+## [1.0.0] - 2026-11-11
 
 ### Added
 - M0: repository layout (SPEC §16), CI, documentation snapshots of Claude Code docs (2026-11-11),
@@ -22,3 +22,4 @@ All notable changes to this project are documented here. Format: Keep a Changelo
   (DECISIONS D-039..D-045).
 - M6: SARIF 2.1.0 and Markdown reporters, JSON schema, `permlens diff`, GitHub Action, rule documentation
   (`docs/rules/PL-*.md`), corpus metrics in `docs/evaluation.md`.
+- M7: README (English and Japanese), `docs/threat-model.md`, `docs/semantics.md`; version 1.0.0.

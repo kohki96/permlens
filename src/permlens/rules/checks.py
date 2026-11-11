@@ -82,9 +82,10 @@ def _safe_alternatives(rule: Rule) -> str:
     entry = kb.load_commands().get(prog)
     exact: list[str] = []
     if entry is not None:
+        risky = {sc for f in entry.forms if f.effects for sc in f.subcommand}
         for f in entry.forms:
             if not f.effects and f.subcommand:
-                exact += [f"Bash({prog} {s})" for s in f.subcommand]
+                exact += [f"Bash({prog} {s})" for s in f.subcommand if s not in risky]
     if exact:
         return f"Replace {rule.raw} with exact rules for the harmless forms, e.g. {', '.join(exact[:4])}."
     if prog:

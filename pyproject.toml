@@ -1,6 +1,6 @@
 [project]
 name = "permlens"
-version = "0.9.0.dev0"
+version = "1.0.0"
 description = "Static reachability analysis of Claude Code permission settings"
 readme = "README.md"
 license = "MIT"
