@@ -9,3 +9,6 @@ coverage.xml
 .hypothesis/
 dist/
 .DS_Store
+
+# Corpus fixtures are real Claude Code settings files; keep them even under a global ignore.
+!corpus/configs/**/.claude/settings.local.json
