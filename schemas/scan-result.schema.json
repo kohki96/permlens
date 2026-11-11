@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/permlens/permlens/schemas/scan-result.schema.json",
+  "$id": "https://github.com/kohki96/permlens/schemas/scan-result.schema.json",
   "title": "permlens scan result (schema_version 1, SPEC §13.5)",
   "type": "object",
   "required": ["schema_version", "tool", "profile", "workspace", "scenarios", "rule_verdicts", "facts", "findings",

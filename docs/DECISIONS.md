@@ -274,3 +274,4 @@ SUB=sub-agents.md、HOOKS=hooks.md、CL=changelog.md、ENV=env-vars.md)。
 
 ### D-047 SARIF の helpUri
 - `rules[].helpUri` は公開リポジトリの URL が決まっていないため、`https://github.com/permlens/permlens/blob/main/docs/rules/<ID>.md` を仮に使う。公開時に差し替える。
+- 2026-11-12 追記: リポジトリ `kohki96/permlens`(非公開)を作成し、`helpUri`、`informationUri`、スキーマの `$id` を `https://github.com/kohki96/permlens` に差し替えた。非公開の間は、閲覧権限のない人には helpUri のリンク先が見えない。

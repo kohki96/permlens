@@ -16,7 +16,7 @@ LEVEL = {Severity.CRITICAL: "error", Severity.HIGH: "error", Severity.MEDIUM: "w
          Severity.INFO: "note"}
 SECURITY_SEVERITY = {Severity.CRITICAL: "9.5", Severity.HIGH: "8.0", Severity.MEDIUM: "5.5", Severity.LOW: "3.0",
                      Severity.INFO: "1.0"}
-HELP_BASE = "https://github.com/permlens/permlens/blob/main/docs/rules/"
+HELP_BASE = "https://github.com/kohki96/permlens/blob/main/docs/rules/"
 
 
 def _uri(path: str, root: str) -> str:
@@ -84,7 +84,7 @@ def document(results: list[ScanResult]) -> dict[str, Any]:
     for res in results:
         runs.append({
             "tool": {"driver": {"name": "permlens", "version": __version__, "semanticVersion": "1.0.0",
-                                "informationUri": "https://github.com/permlens/permlens", "rules": _rules()}},
+                                "informationUri": "https://github.com/kohki96/permlens", "rules": _rules()}},
             "originalUriBaseIds": {"%SRCROOT%": {"uri": "file://" + res.workspace.root.rstrip("/") + "/"}},
             "results": [_result(res, i) for i in range(len(res.findings))],
             "properties": {"profile": res.profile.name,
