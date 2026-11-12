@@ -2,6 +2,8 @@
 
 取得日: 2026-11-11(取得元: `https://code.claude.com/docs/en/<page>.md`、索引は `llms.txt`)
 
+スナップショットの本文は公式ドキュメントの複製なので、リポジトリには含めない。下の一覧のページを取得日の版で参照した。`docs/DECISIONS.md` の根拠の略号(PERM など)はこのページ名を指す。
+
 実機: `claude --version` = `2.1.322 (Claude Code)`(macOS、取得時点)
 
 | ファイル | バイト数 | sha256(先頭16桁) |

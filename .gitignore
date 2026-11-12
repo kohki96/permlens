@@ -12,3 +12,10 @@ dist/
 
 # Corpus fixtures are real Claude Code settings files; keep them even under a global ignore.
 !corpus/configs/**/.claude/settings.local.json
+
+# Development notes kept locally, not published (spec for the implementing agent, milestone checklists,
+# and verbatim copies of the Claude Code documentation; docs/snapshots/MANIFEST.md lists their sources)
+CLAUDE.md
+docs/SPEC.md
+docs/milestones/
+docs/snapshots/claude-code/

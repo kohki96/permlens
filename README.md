@@ -78,4 +78,4 @@ Use `--no-user` in CI. `action.yml` uploads SARIF to GitHub code scanning.
 - Not analysed: plugin-provided configuration, `CLAUDE.md`, the code of MCP servers and skill scripts, MDM/server-managed policy (reported as PL-L002). PowerShell rules are UNVERIFIED.
 - Confidence: ORACLE when every decision step was confirmed on real Claude Code, MODEL when it relies on documentation-derived steps, HEURISTIC for heuristics. Most v1.0 findings are MODEL (subagent, skill and sandbox steps are not yet oracle-confirmed).
 
-Documentation: `docs/SPEC.md`, `docs/DECISIONS.md`, `docs/threat-model.md`, `docs/semantics.md`, `docs/rules/`, `docs/oracle-report.md`, `docs/evaluation.md`. License: MIT.
+Documentation: `docs/DECISIONS.md`, `docs/threat-model.md`, `docs/semantics.md`, `docs/rules/`, `docs/oracle-report.md`, `docs/evaluation.md`. License: MIT.

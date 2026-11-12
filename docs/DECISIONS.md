@@ -302,3 +302,10 @@ SUB=sub-agents.md、HOOKS=hooks.md、CL=changelog.md、ENV=env-vars.md)。
   core の文言が変わって訳が外れないよう、主な理由はテストで core から生成して照合している(`tests/unit/test_i18n.py`)。
 - 日本語化していないもの: 判定の根拠の文(`explain` の各ステップや「コマンド自体が承認されません: …」の後ろ)、テキスト出力の見出し
   (`workspace:`、`scenarios:`)、証人の注記。いずれも Claude Code の設定名やツール呼び出しが中心で、英語のままでも読める。
+
+### D-050 開発用の文書を公開リポジトリから外す
+- 実装エージェント向けの仕様書(`docs/SPEC.md`)、`CLAUDE.md`、マイルストーンごとの確認表(`docs/milestones/`)、公式ドキュメントの
+  スナップショット本文(`docs/snapshots/claude-code/`)を、履歴ごとリポジトリから外した(2026-11-12、公開前)。手元には残し、`.gitignore` に入れている。
+- スナップショットは公式ドキュメントの複製なので再配布しない。参照したページと取得日、ハッシュは `docs/snapshots/MANIFEST.md` に残した。
+- このファイルやコードのコメントにある「SPEC §n」は、非公開の仕様書の節番号を指す。判断の内容はこのファイルだけで読めるように書いてある。
+

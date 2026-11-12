@@ -80,7 +80,7 @@ CI では `--no-user` を付けて、リポジトリの設定だけを解析し�
 
 ## 文書
 
-- `docs/SPEC.md`(仕様)、`docs/DECISIONS.md`(仕様から外れた判断と実機での確認結果)
+- `docs/DECISIONS.md`(設計上の判断と実機での確認結果)
 - `docs/threat-model.md`、`docs/semantics.md`、`docs/rules/PL-*.md`
 - `docs/oracle-report.md`、`docs/evaluation.md`
 
