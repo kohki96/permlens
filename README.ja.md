@@ -1,6 +1,13 @@
 # permlens
 
+[![ci](https://github.com/kohki96/permlens/actions/workflows/ci.yml/badge.svg)](https://github.com/kohki96/permlens/actions/workflows/ci.yml)
+[![release](https://img.shields.io/github/v/release/kohki96/permlens)](https://github.com/kohki96/permlens/releases)
+[![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![python](https://img.shields.io/badge/python-3.11%2B-blue.svg)](pyproject.toml)
+
 Claude Code の権限設定を「アクセス制御ポリシー」として読み、**確認なしで到達できる操作**を静的に計算して、危険な到達経路を証拠付きで報告する CLI です。
+
+![permlens demo](docs/demo.gif)
 
 ```text
 $ cat .claude/settings.json
@@ -25,6 +32,28 @@ CRITICAL PL-P002  allow ルールが危険な操作に到達する  [MODEL]
 - **証拠付き**: 検出には、再現できるツール呼び出しの列(証人)、根拠のルールと設定ファイルの行、具体的な修正案が付きます。証人は必ず判定エンジンに通し直して ALLOW を確認しています。
 - **組み合わせの検出**: 「ソースを書き換えてからテストを実行する」(編集→実行)、サブエージェント経由の権限の増幅、スキルの事前承認、機密ファイルの読み取りと外部送信の組み合わせ(lethal trifecta)など、ルール単体では見えない経路を能力グラフで見つけます。
 - **読み取り専用**: スキャンは対象ファイルを実行せず、MCP サーバーを起動せず、ネットワークに接続しません。
+
+## permlens 自体は安全か
+
+セキュリティツールは、それ自体を信頼できるかが最初に問われます。permlens が触るものは次のとおりです。
+
+- **読むだけ**: `scan`、`explain`、`matrix`、`graph`、`diff` が読むのは Claude Code の設定だけです(プロジェクトの `.claude/` と `.mcp.json`、`~/.claude/`(`--no-user` で読まない)、OS の管理設定ディレクトリ)。書き込むのは `--output` と `--write-baseline` で指定したファイルだけです。
+- **何も送らない**: ネットワークに接続せず、テレメトリも更新確認もありません。`permlens.oracle` 以外のソースは、通信やプロセス起動のモジュール(`socket`、`urllib`、`http`、`subprocess` など)を import していません。`grep` で確かめられます。
+- **何も実行しない**: フック、スキルのスクリプト、MCP サーバー、解析対象リポジトリの中身を実行しません。ルール中のシェルコマンドは tree-sitter で構文解析するだけです。
+- **唯一の例外は明示的なオプトイン**: 実機の判定を記録する `permlens oracle run` だけが Claude Code を実行します。これは `PERMLENS_ORACLE_SANDBOXED=1`(同梱の Docker イメージの中でだけ設定される。`--network none`、非 root、使い捨ての HOME)と明示的な確認フラグの両方がないと起動を拒否します。通常の利用では不要で、`permlens oracle replay` はコミット済みの記録を読むだけです。
+- **実行時の依存は 4 つ**: PyYAML、pathspec、tree-sitter、tree-sitter-bash。`uv.lock` で固定し、pip-audit で確認しています。
+
+## 脅威モデル(要約)
+
+permlens は「権限エンジンが確認なしで通す範囲の中で、モデルは攻撃者に最も都合のよい操作を選び得る」という最悪ケースを前提に、その範囲の広さを測ります。全文は `docs/threat-model.md` にあります。
+
+| 攻撃者 | できること | できないこと |
+| --- | --- | --- |
+| 間接プロンプトインジェクション | エージェントが読む内容(コード、Issue、Web、MCP の結果)でモデルの選択を操る | 権限の判定を変える。確認ダイアログを承認する |
+| リポジトリ同梱設定の作成者 | `.claude/settings.json`、エージェント、スキル、`.mcp.json` をコミットする | ユーザー設定・管理設定を書き換える。信頼ダイアログを承認する |
+| 善意の設定ミス | 意図より広い許可、効いていない制限 | — |
+
+守る資産は、開発者のマシン上の認証情報(`~/.ssh`、`~/.aws`、`.env` など)、任意コード実行の権限、ネットワーク到達性、リポジトリと CI の完全性、Claude Code 自身の設定です。Claude Code 本体の脆弱性、モデルの脱獄、悪意あるユーザー本人、MCP サーバーやスキル同梱スクリプトの内部、auto モードの分類器の判断は対象外です。
 
 ## 主張していること(と、していないこと)
 
@@ -59,24 +88,53 @@ Docker の中で本物の Claude Code 2.1.322 を動かし(ネットワークな
 
 最後の 2 段階はラベルの一部修正を含みます。修正したラベルとその理由は `docs/evaluation.md` に載せています。allow ルールの UNVERIFIED の割合は 12.1%、ルール 1,000 件のスキャンは 0.4 秒前後でした。
 
+## インストール
+
+```bash
+pip install "git+https://github.com/kohki96/permlens.git@v1.1.0"   # Python 3.11 以上
+# またはクローンして
+git clone https://github.com/kohki96/permlens.git && cd permlens && pip install .
+```
+
 ## 使い方
 
 ```bash
-pip install .                       # Python 3.11 以上。実行時の依存は PyYAML、pathspec、tree-sitter、tree-sitter-bash
-permlens scan .                     # 監査(--format text|json|sarif|markdown、--fail-on high)
+permlens scan .                     # 監査(--format text|json|sarif|markdown、--fail-on high、--lang ja)
 permlens explain "Bash(git push origin main)" --mode default   # 1 つの呼び出しの判定と根拠
 permlens matrix .                   # 主体 × 能力の表
 permlens graph . --format mermaid   # 能力グラフと導出経路
 permlens diff base/ head/           # 設定変更で新たに到達可能になった能力
 ```
 
-CI では `--no-user` を付けて、リポジトリの設定だけを解析してください。GitHub Actions 用の `action.yml` があり、SARIF を code scanning に送ります。
+CI では `--no-user` を付けて、リポジトリの設定だけを解析してください。
+
+### GitHub Actions
+
+```yaml
+permissions:
+  contents: read
+  security-events: write   # SARIF を code scanning に送るため
+steps:
+  - uses: actions/checkout@v7
+  - uses: kohki96/permlens@v1.1.0
+    with:
+      fail-on: high          # info|low|medium|high|critical
+      # base-ref: origin/main  # PR で新たに到達可能になった能力もジョブのサマリーに出す
+```
 
 ## 対象と限界
 
 - 対象は Claude Code(プロファイル `cc-2026-11`、2.1.302 以上)です。権限エンジンが**決定的に**許可する範囲だけを扱い、auto モードの分類器の判断は予測しません(CLASSIFIER と表示します)。
 - 解析しないもの: プラグイン由来の設定、`CLAUDE.md`、MCP サーバーやスキル同梱スクリプトの中身、MDM・サーバー配信の管理設定(これらは PL-L002 として報告します)。PowerShell のルールは UNVERIFIED です。
 - 確信度: 実機で確認できた判定ステップだけに依存する検出は ORACLE、ドキュメントからの実装に依存するものは MODEL、ヒューリスティックは HEURISTIC と表示します。v1.0 の検出の多くは MODEL です(サブエージェント・スキル・サンドボックスまわりの判定はオラクルで未確認)。
+
+## 作り方(AI の使い方)
+
+permlens は AI コーディングエージェント(Claude Code)を大きく使って作りました。役割分担と、AI が書いた解析を鵜呑みにしないための確認の仕組みは次のとおりです。
+
+- **人間**: 仕様(権限エンジンの意味論、脅威モデル、検出ルールの一覧、マイルストーンごとの受け入れ基準)、設計判断、各マイルストーンのレビュー。
+- **AI エージェント**: 仕様に従った実装、テスト、知識ベースの大部分。関わったコミットには `Co-Authored-By` を付けています。
+- **モデルもエージェントも信用しない確認**: 判定エンジンをサンドボックス内の本物の Claude Code と突き合わせる(オラクル、1,303 件)。評価用のラベルは、permlens を一度も実行していない別のエージェントが攻撃の筋書きから書く。食い違いと、ドキュメントと実機の挙動が違った点は、すべて対応とともに `docs/DECISIONS.md` に記録する。
 
 ## 文書
 
