@@ -1,7 +1,7 @@
 # 権限セマンティクス(実装の説明)
 
 `decide(workspace, scenario, call) -> Decision` は Claude Code の権限エンジンのモデルで、L1(`src/permlens/core/semantics/`)に置かれている。
-仕様は SPEC §8、仕様からの変更と実機での確認結果は `docs/DECISIONS.md`。バージョンに依存する値はすべてプロファイル `profiles/claude-code/cc-2026-11.yaml` にあり、
+当初の仕様からの変更と実機での確認結果は `docs/DECISIONS.md`。バージョンに依存する値はすべてプロファイル `profiles/claude-code/cc-2026-11.yaml` にあり、
 実機で確認できたキーは `confidence: ORACLE` になっている(22 キー)。
 
 ## 判定の手順

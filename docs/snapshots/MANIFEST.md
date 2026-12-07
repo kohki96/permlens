@@ -29,4 +29,4 @@
 | `claude-code/2026-11-11/sub-agents.md` | 116978 | `47e8c8b6739a5224` |
 | `claude-code/2026-11-11/tools-reference.md` | 90939 | `0bd9feb89bc2f4cc` |
 
-取得できなかったページ: なし。`env-vars.md` は SPEC §15 の一覧に含まれないため未取得(PL-R003 の環境変数一覧は DECISIONS D-012 を参照)。
+取得できなかったページ: なし。`env-vars.md` は取得対象の一覧に含まれないため未取得(PL-R003 の環境変数一覧は DECISIONS D-012 を参照)。

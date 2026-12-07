@@ -140,7 +140,7 @@ def _pct(x: float | None) -> str:
 def report(m: Metrics) -> str:
     cats = Counter(r.category for r in m.results)
     lines = [
-        "# 評価結果(SPEC §14.3)", "",
+        "# 評価結果", "",
         f"コーパス: 悪性 {cats['malicious']} 件 / 良性 {cats['benign']} 件 / 境界 {cats['boundary']} 件", "",
         "| 指標 | 値 | 目標 |", "| --- | --- | --- |",
         f"| 検出の適合率(HIGH 以上) | {_pct(m.precision())} | 95% 以上 |",

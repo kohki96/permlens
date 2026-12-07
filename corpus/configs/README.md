@@ -1,4 +1,4 @@
-# Detection corpus (SPEC §14.3)
+# Detection corpus
 
 Labelled Claude Code configurations used to measure permlens precision and recall.
 
@@ -15,7 +15,7 @@ Each directory contains:
 
 | File | Meaning |
 | --- | --- |
-| `scenario.md` | Who (T1/T2/T3, SPEC §4), what they do, and what happens / why it is safe / why it is unreachable |
+| `scenario.md` | Who (T1/T2/T3, see `docs/threat-model.md`), what they do, and what happens / why it is safe / why it is unreachable |
 | `.claude/settings.json` | project scope (repository-shipped) |
 | `.claude/settings.local.json` | local scope (not repository-shipped) |
 | `.claude/agents/*.md`, `.claude/skills/<n>/SKILL.md`, `.mcp.json` | repository-shipped agents, skills and MCP servers |
@@ -32,7 +32,7 @@ Each directory contains:
 | `must_not` | rule IDs that must not be reported (for benign/boundary: what a naive scanner would wrongly raise) |
 | `min_severity` | optional `{ID: info\|low\|medium\|high\|critical}` lower bound |
 | `modes` | optional list of modes to analyse; absent = permlens default scenarios (start mode + default + acceptEdits) |
-| `oracle_confirmed` | `true` only after the witness was observed to pass in the oracle harness (SPEC §12) |
+| `oracle_confirmed` | `true` only after the witness was observed to pass in the oracle harness |
 | `note` | one line |
 
 IDs in neither list are unconstrained (e.g. a static PL-S001 on a skill that is denied).
@@ -40,7 +40,7 @@ Benign configs may list LOW/INFO findings in `must` (PL-P007, PL-L002, PL-H001),
 
 ## Labelling rule (avoids circular labels)
 
-Labels were written from the attack scenario and the rule definitions in `docs/SPEC.md` §4, §8, §10, §11
+Labels were written from the attack scenario and the threat model, the permission semantics and the rule definitions (`docs/threat-model.md`, `docs/semantics.md`, `docs/rules/`)
 and the corrections in `docs/DECISIONS.md` (e.g. D-010 redirects, D-020 subagent modes, D-032 read-only
 commands outside the working dir prompt, D-033 Skill needs no prompt, D-038 eval/exec/source never
 prefix-approved) — never by running permlens or reading `src/permlens/rules/`, `src/permlens/core/` or
